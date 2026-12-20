@@ -5,7 +5,7 @@
 **A Zero-Dependency, Single-File, Offline-First Virtual Tabletop (VTT) for D&D 5e**  
 *Built from scratch through **Vibe Coding** (AI-Assisted Development) — Crafted with an Obsidian & Gold aesthetic.*
 
-[🇬🇧 English](#-english) • [🇮🇷 فارسی](#-فارسی) • [🚀 Live Demo]([[LIVE_DEMO_URL]](https://soult2244.github.io/arcane-vtt/))
+[🇬🇧 English](#-english) • [🇮🇷 فارسی](#-فارسی) • [🚀 Live Demo]([LIVE_DEMO_URL])
 
 </div>
 

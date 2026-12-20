@@ -2320,7 +2320,8 @@
         #conditionsModal,
         #tacticalMapModal,
         #rulesCheatSheetModal,
-        #kickPlayerConfirmModal {
+        #kickPlayerConfirmModal,
+        #closeRoomConfirmModal {
             z-index: 108;
         }
         .btn-kick {
@@ -2358,6 +2359,67 @@
             border-color: #fbbf24;
             color: #fef3c7;
             box-shadow: 0 0 10px rgba(245, 158, 11, 0.28);
+        }
+        /* Synced Ambient Music Controls & Volume Slider */
+        .ambient-dm-card {
+            padding: 10px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, rgba(24, 19, 40, 0.92), rgba(14, 11, 24, 0.95));
+            border: 1px solid rgba(200, 162, 83, 0.42);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .ambient-track-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            align-items: center;
+        }
+        .ambient-track-btn {
+            flex: 1 1 auto;
+            min-width: 72px;
+            min-height: 32px !important;
+            padding: 4px 8px !important;
+            font-size: 11px !important;
+        }
+        .ambient-track-btn.is-active {
+            background: linear-gradient(135deg, #f0c96e 0%, #c8a253 60%, #9e7830 100%) !important;
+            color: #0b0912 !important;
+            border-color: #fef08a !important;
+            box-shadow: 0 0 14px rgba(240, 201, 110, 0.48) !important;
+            font-weight: 800;
+        }
+        .ambient-vol-cluster {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 3px 8px;
+            border-radius: 9px;
+            background: rgba(11, 9, 18, 0.78);
+            border: 1px solid rgba(200, 162, 83, 0.32);
+            flex-wrap: wrap;
+            max-width: 100%;
+        }
+        .ambient-vol-slider {
+            width: 74px;
+            height: 5px;
+            accent-color: var(--gold-bright);
+            cursor: pointer;
+            padding: 0 !important;
+            border: none !important;
+            background: transparent !important;
+            min-height: 0 !important;
+        }
+        .ambient-vol-pct {
+            font-size: 10.5px;
+            font-weight: 800;
+            color: var(--gold-bright);
+            min-width: 30px;
+            text-align: center;
+        }
+        .ambient-unlock-btn {
+            animation: hpPulse 1.8s infinite ease-in-out;
         }
         .dm-mod-alert-box {
             padding: 8px 10px;
@@ -3342,6 +3404,7 @@
                 <button type="button" class="btn btn-sm btn-surface" onclick="openTacticalMapModal()">🗺️ نقشه</button>
                 <button type="button" class="btn btn-sm btn-surface" onclick="syncActiveRoomNow(true)">🔄 همگام</button>
                 <button type="button" class="btn btn-sm btn-surface" onclick="closeDmDashboard()">📄 نمای شیت</button>
+                <button type="button" id="dmDashCloseRoomBtn" class="btn btn-sm btn-ruby" onclick="openCloseRoomConfirmModal()" title="پایان جلسه و بستن اتاق برای همه بازیکنان">🚪 پایان جلسه</button>
             </div>
         </div>
 
@@ -3855,6 +3918,17 @@
                 <button type="button" class="btn btn-sm btn-surface" onclick="closeKickPlayerConfirmModal()">✕</button>
             </div>
             <div id="kickPlayerConfirmBody" style="display:flex; flex-direction:column; gap:12px;"></div>
+        </div>
+    </div>
+
+    <!-- SESSION END: DM CLOSE ROOM CONFIRMATION MODAL -->
+    <div id="closeRoomConfirmModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeCloseRoomConfirmModal()">
+        <div class="card" style="max-width:450px; width:94%; margin:24px auto; padding:18px; border-color:rgba(251,113,133,0.75);">
+            <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:10px; border-bottom:1px solid rgba(251,113,133,0.32); margin-bottom:12px;">
+                <strong style="color:#fda4af; font-size:15px;">🚪 پایان جلسه و بستن اتاق</strong>
+                <button type="button" class="btn btn-sm btn-surface" onclick="closeCloseRoomConfirmModal()">✕</button>
+            </div>
+            <div id="closeRoomConfirmBody" style="display:flex; flex-direction:column; gap:12px;"></div>
         </div>
     </div>
 
@@ -7196,6 +7270,11 @@
                     showToast('اتاق پیدا نشد', `اتاقی با کد ${code} وجود ندارد`, '✕', 'nat1');
                     return;
                 }
+                if (Array.isArray(room.spectator_requests) && room.spectator_requests.some(r => r && r.status === 'room_closed')) {
+                    saveRoomSession();
+                    showToast('اتاق بسته شده', '🎲 این جلسه توسط DM به پایان رسیده و اتاق بسته شده است.', '🚪', 'gold', 'room_closed_join', 9000);
+                    return;
+                }
 
                 const playerToken = getOrCreateToken(PLAYER_TOKEN_KEY, 'pl');
                 if (typeof isTokenKickedFromRoom === 'function' && isTokenKickedFromRoom(room.spectator_requests, playerToken)) {
@@ -7243,6 +7322,9 @@
                     mapState: room.map_state,
                     roomLastActive: joinNowIso
                 });
+                if (Array.isArray(room.spectator_requests)) {
+                    applyIncomingSpectatorRequests(room.spectator_requests);
+                }
                 const char = getActiveChar();
                 await postFeedEvent('system', `⚔️ ${char.identity.name} وارد میز شد.`);
                 showToast('وارد میز شدی!', `اتاق ${code} • میزبان: ${room.dm_name || 'DM'}`, '✓', 'nat20');
@@ -7392,6 +7474,7 @@
                 try { sbClient.removeChannel(roomChannel); } catch (_) {}
             }
             roomChannel = null;
+            onlineState.channel = null;
             onlineState.realtimeStatus = 'disconnected';
             onlineState.syncInFlight = false;
         }
@@ -7487,6 +7570,7 @@
             if (typeof resetWhisperState === 'function') resetWhisperState();
             if (typeof dmModerationAlerts !== 'undefined') dmModerationAlerts.length = 0;
             if (typeof resetDmVoiceMuteState === 'function') resetDmVoiceMuteState();
+            if (typeof resetAmbientMusicOnLeave === 'function') resetAmbientMusicOnLeave();
             cleanupRoomChannel();
             onlineState.connected = false;
             onlineState.role = null;
@@ -7604,8 +7688,11 @@
                 .channel('arcane-room-' + code)
                 .on('postgres_changes', { event: '*', schema: 'public', table: 'rooms', filter: `code=eq.${code}` }, payload => {
                     if (payload.eventType === 'DELETE') {
-                        showToast('اتاق حذف شد', 'این میز توسط مدیر بسته شد', '✕', 'nat1');
-                        leaveRoom();
+                        if (onlineState.role !== 'dm' && typeof handleRoomClosedByDm === 'function') {
+                            handleRoomClosedByDm();
+                        } else if (onlineState.connected) {
+                            leaveRoom(true);
+                        }
                         return;
                     }
                     if (payload.new) {
@@ -7692,12 +7779,29 @@
                     if (!p || !onlineState.connected || onlineState.role !== 'player') return;
                     if (typeof handleIncomingDmVoiceMute === 'function') handleIncomingDmVoiceMute(p);
                 })
+                .on('broadcast', { event: 'dm_ambient_music' }, msg => {
+                    const p = msg && msg.payload ? msg.payload : null;
+                    if (!p || !onlineState.connected || onlineState.role === 'dm') return;
+                    if (typeof handleIncomingDmAmbientMusic === 'function') handleIncomingDmAmbientMusic(p);
+                })
+                .on('broadcast', { event: 'ambient_sync_req' }, () => {
+                    if (!onlineState.connected || onlineState.role !== 'dm') return;
+                    if (typeof dmBroadcastCurrentAmbientSync === 'function') dmBroadcastCurrentAmbientSync(true);
+                })
+                .on('broadcast', { event: 'room_closed' }, msg => {
+                    if (!onlineState.connected || onlineState.role === 'dm') return;
+                    const p = msg && msg.payload ? msg.payload : null;
+                    if (typeof handleRoomClosedByDm === 'function') handleRoomClosedByDm(p);
+                })
                 .subscribe(status => {
                     if (!onlineState.connected || onlineState.roomCode !== code) return;
                     if (status === 'SUBSCRIBED') {
                         const recovered = wasUnhealthy || onlineState.realtimeStatus === 'error';
                         onlineState.realtimeStatus = 'subscribed';
                         startRoomPollFallback();
+                        if (onlineState.role !== 'dm' && typeof requestAmbientSyncFromDm === 'function') {
+                            requestAmbientSyncFromDm();
+                        }
                         if (recovered) {
                             syncActiveRoomNow(false, { forceMap: true });
                         }
@@ -7708,6 +7812,7 @@
                         }
                     }
                 });
+            onlineState.channel = roomChannel;
         }
 
         function schedulePlayerSync() {
@@ -8078,11 +8183,15 @@
                     </button>
                 </div>
 
+                <button type="button" id="dmPanelCloseRoomBtn" class="btn btn-sm btn-ruby" style="width:100%; justify-content:center; padding:9px 12px;" onclick="openCloseRoomConfirmModal()">🚪 پایان جلسه و بستن اتاق</button>
+
                 ${classicPartyXpHtml}
 
                 ${typeof renderDmModerationAlertsHtml === 'function' ? renderDmModerationAlertsHtml() : ''}
 
                 ${typeof renderDmKickedListHtml === 'function' ? renderDmKickedListHtml() : ''}
+
+                ${typeof renderDmAmbientMusicSectionHtml === 'function' ? renderDmAmbientMusicSectionHtml() : ''}
 
                 ${renderDmSecretRollSection()}
 
@@ -13057,6 +13166,10 @@
 
         function applyIncomingSpectatorRequests(list) {
             onlineState.spectatorRequests = Array.isArray(list) ? list : [];
+            if (onlineState.connected && onlineState.role !== 'dm' && onlineState.spectatorRequests.some(r => r && r.status === 'room_closed')) {
+                if (typeof handleRoomClosedByDm === 'function') handleRoomClosedByDm();
+                return;
+            }
             if (onlineState.connected && onlineState.role === 'player') {
                 const myTok = getOrCreateToken(PLAYER_TOKEN_KEY, 'pl');
                 if (typeof isTokenKickedFromRoom === 'function' && isTokenKickedFromRoom(onlineState.spectatorRequests, myTok)) {
@@ -13072,6 +13185,9 @@
                     leaveRoom();
                     return;
                 }
+            }
+            if (onlineState.connected && onlineState.role !== 'dm' && typeof syncAmbientFromRoomMeta === 'function') {
+                syncAmbientFromRoomMeta(onlineState.spectatorRequests);
             }
             if (isDmDashboardOpen()) renderDmDashboard();
         }
@@ -13146,6 +13262,9 @@
             if (!msg || !checkChatAntiSpam(msg)) return;
             inp.value = '';
             await postFeedEvent('chat', msg);
+            if (onlineState.connected && onlineState.role !== 'dm' && typeof syncAmbientFromRoomMeta === 'function') {
+                syncAmbientFromRoomMeta(onlineState.spectatorRequests);
+            }
             if (isDmDashboardOpen()) renderDmDashboard();
         }
 
@@ -13322,6 +13441,7 @@
                 ` : '';
 
                 combatBody.innerHTML = `
+                    ${typeof renderDmAmbientMusicSectionHtml === 'function' ? renderDmAmbientMusicSectionHtml() : ''}
                     <div style="padding:10px; border-radius:10px; background:var(--bg-obsidian); border:1px solid var(--border-gold); display:flex; flex-direction:column; gap:8px;">
                         <div style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
                             <strong style="font-size:12px; color:var(--gold-bright);">🎲 تاس مخفی سریع DM (فقط خودت می‌بینی)</strong>
@@ -13508,6 +13628,7 @@
             bar.classList.remove('hidden');
 
             const isSpec = onlineState.role === 'spectator';
+            const ambientClusterHtml = (typeof renderAmbientVolumeClusterHtml === 'function') ? renderAmbientVolumeClusterHtml() : '';
             if (!voiceState.connected) {
                 bar.classList.add('voice-disconnected');
                 const btnLabel = voiceState.connecting
@@ -13519,7 +13640,11 @@
                         <span style="font-size:11px; color:var(--text-muted);">${isSpec ? 'حالت تماشاگر: فقط شنونده' : 'صدای شفاف LiveKit'}</span>
                         ${(!isSpec && typeof isMutedByDm !== 'undefined' && isMutedByDm) ? '<span class="tag tag-penalty">🔒🔇 بی‌صدا توسط DM</span>' : ''}
                     </div>
-                    <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">${onlineState.role === 'player' ? '<button type="button" class="btn btn-sm btn-surface" onclick="openPlayerWhisperDrawer()">🤫 پیام به DM</button>' : ''}<button type="button" class="btn btn-sm btn-emerald" ${voiceState.connecting ? 'disabled' : ''} onclick="connectVoiceChat()">${btnLabel}</button></div>
+                    <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                        ${ambientClusterHtml}
+                        ${onlineState.role === 'player' ? '<button type="button" class="btn btn-sm btn-surface" onclick="openPlayerWhisperDrawer()">🤫 پیام به DM</button>' : ''}
+                        <button type="button" class="btn btn-sm btn-emerald" ${voiceState.connecting ? 'disabled' : ''} onclick="connectVoiceChat()">${btnLabel}</button>
+                    </div>
                 `;
                 return;
             }
@@ -13549,6 +13674,7 @@
                     <div class="voice-participants">${chipsHtml}</div>
                 </div>
                 <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                    ${ambientClusterHtml}
                     ${unlockBtn}
                     ${micBtn}
                     <button type="button" class="btn btn-sm ${voiceState.deafened ? 'btn-ruby' : 'btn-surface'}" onclick="toggleVoiceDeafen()" title="قطع یا وصل کردن صدای دریافتی">${voiceState.deafened ? '🔈 صدای میز بسته' : '🔊 صدا روشن'}</button>
@@ -15206,6 +15332,7 @@
                 return !!(el && !el.classList.contains('hidden'));
             };
             const orderedClosers = [
+                ['closeRoomConfirmModal', () => typeof closeCloseRoomConfirmModal === 'function' && closeCloseRoomConfirmModal()],
                 ['kickPlayerConfirmModal', () => typeof closeKickPlayerConfirmModal === 'function' && closeKickPlayerConfirmModal()],
                 ['deleteCharConfirmModal', closeDeleteCharConfirmModal],
                 ['quickEditCharModal', closeQuickEditCharModal],
@@ -15257,7 +15384,7 @@
         function hasBlockingModalOpen() {
             const modalIds = [
                 'wizardModal', 'onlineModal', 'dmPanelModal', 'adminModal', 'setupModal',
-                'dmAuthModal', 'quickEditCharModal', 'deleteCharConfirmModal', 'kickPlayerConfirmModal', 'rulesCheatSheetModal',
+                'dmAuthModal', 'quickEditCharModal', 'deleteCharConfirmModal', 'kickPlayerConfirmModal', 'closeRoomConfirmModal', 'rulesCheatSheetModal',
                 'cloudSaveModal', 'bugReportModal', 'levelUpModal', 'dmXpGrantModal', 'dmLootModal',
                 'spellLibraryModal', 'shortRestModal', 'initiativeModal', 'conditionsModal',
                 'concentrationModal', 'diceStyleModal', 'pwaInstallModal', 'welcomeLandingModal', 'auditModal'
@@ -15773,6 +15900,568 @@
                 }
             }
         }
+
+        /* =====================================================================
+           SYNCED AMBIENT MUSIC ENGINE (2s DUAL-AUDIO CROSSFADE + REALTIME SYNC)
+           ===================================================================== */
+        const AMBIENT_PREFS_KEY = 'arcane_vtt_ambient_prefs_v1';
+        const AMBIENT_MUSIC_TRACKS = {
+            combat:    { id: 'combat',    label: 'مبارزه حماسی',   shortLabel: '⚔️ مبارزه',  src: 'audio/combat.mp3' },
+            tavern:    { id: 'tavern',    label: 'شهر و میخانه',   shortLabel: '🍺 میخانه',  src: 'audio/tavern.mp3' },
+            dungeon:   { id: 'dungeon',   label: 'دانجن و ترسناک', shortLabel: '🕯️ دانجن',   src: 'audio/dungeon.mp3' },
+            adventure: { id: 'adventure', label: 'ماجراجویی و سفر', shortLabel: '🌲 سفر',     src: 'audio/adventure.mp3' }
+        };
+
+        const ambientState = {
+            currentTrack: null,
+            volume: 0.2,
+            muted: false,
+            autoplayBlocked: false,
+            activeSlot: 0,
+            decks: [null, null],
+            fadeRaf: null,
+            fadeStart: 0,
+            fadeDuration: 2000,
+            fadeFromDeck: null,
+            fadeToDeck: null,
+            fadeFromStartVol: 0,
+            gestureHookBound: false
+        };
+
+        function loadAmbientPrefs() {
+            try {
+                const raw = localStorage.getItem(AMBIENT_PREFS_KEY);
+                if (!raw) return;
+                const parsed = JSON.parse(raw);
+                if (parsed && typeof parsed.volume === 'number' && Number.isFinite(parsed.volume)) {
+                    ambientState.volume = Math.max(0, Math.min(1, parsed.volume));
+                }
+                if (parsed && typeof parsed.muted === 'boolean') {
+                    ambientState.muted = parsed.muted;
+                }
+            } catch (_) {}
+        }
+
+        function saveAmbientPrefs() {
+            try {
+                localStorage.setItem(AMBIENT_PREFS_KEY, JSON.stringify({
+                    volume: Math.round(ambientState.volume * 100) / 100,
+                    muted: !!ambientState.muted
+                }));
+            } catch (_) {}
+        }
+
+        function getAmbientEffectiveVolume() {
+            return ambientState.muted ? 0 : Math.max(0, Math.min(1, ambientState.volume));
+        }
+
+        function ensureAmbientDecks() {
+            for (let i = 0; i < 2; i++) {
+                if (!ambientState.decks[i]) {
+                    const a = new Audio();
+                    a.loop = true;
+                    a.preload = 'none';
+                    a.volume = 0;
+                    a.addEventListener('error', () => {
+                        // Silently swallow missing/aborted media errors to keep console clean
+                    });
+                    ambientState.decks[i] = a;
+                }
+            }
+            return ambientState.decks;
+        }
+
+        function stopAmbientFadeRaf() {
+            if (ambientState.fadeRaf) {
+                cancelAnimationFrame(ambientState.fadeRaf);
+                ambientState.fadeRaf = null;
+            }
+        }
+
+        function bindAmbientAutoplayGesture() {
+            if (ambientState.gestureHookBound) return;
+            ambientState.gestureHookBound = true;
+            const onFirstGesture = () => {
+                ambientState.gestureHookBound = false;
+                document.removeEventListener('pointerdown', onFirstGesture, true);
+                document.removeEventListener('keydown', onFirstGesture, true);
+                if (ambientState.autoplayBlocked && ambientState.currentTrack) {
+                    unlockAmbientAutoplay(true);
+                }
+            };
+            document.addEventListener('pointerdown', onFirstGesture, true);
+            document.addEventListener('keydown', onFirstGesture, true);
+        }
+
+        function runAmbientCrossfade(fromDeck, toDeck, durationMs = 2000) {
+            stopAmbientFadeRaf();
+            ambientState.fadeFromDeck = fromDeck || null;
+            ambientState.fadeToDeck = toDeck || null;
+            ambientState.fadeFromStartVol = fromDeck ? Math.max(0, Math.min(1, fromDeck.volume || 0)) : 0;
+            ambientState.fadeDuration = Math.max(150, durationMs);
+            ambientState.fadeStart = performance.now();
+
+            const step = now => {
+                const elapsed = now - ambientState.fadeStart;
+                const rawP = Math.max(0, Math.min(1, elapsed / ambientState.fadeDuration));
+                // Smoothstep curve for natural musical crossfade
+                const p = rawP * rawP * (3 - 2 * rawP);
+                const targetVol = getAmbientEffectiveVolume();
+
+                if (ambientState.fadeFromDeck) {
+                    const nextOut = ambientState.fadeFromStartVol * (1 - p);
+                    ambientState.fadeFromDeck.volume = Math.max(0, Math.min(1, nextOut));
+                }
+                if (ambientState.fadeToDeck) {
+                    const nextIn = targetVol * p;
+                    ambientState.fadeToDeck.volume = Math.max(0, Math.min(1, nextIn));
+                }
+
+                if (rawP < 1) {
+                    ambientState.fadeRaf = requestAnimationFrame(step);
+                } else {
+                    ambientState.fadeRaf = null;
+                    if (ambientState.fadeFromDeck && ambientState.fadeFromDeck !== ambientState.fadeToDeck) {
+                        try {
+                            ambientState.fadeFromDeck.pause();
+                            ambientState.fadeFromDeck.currentTime = 0;
+                            ambientState.fadeFromDeck.volume = 0;
+                        } catch (_) {}
+                    }
+                    if (ambientState.fadeToDeck) {
+                        ambientState.fadeToDeck.volume = targetVol;
+                    }
+                    ambientState.fadeFromDeck = null;
+                    ambientState.fadeToDeck = null;
+                }
+            };
+            ambientState.fadeRaf = requestAnimationFrame(step);
+        }
+
+        function setAmbientTrackLocal(trackId, opts = {}) {
+            const nextId = (trackId && AMBIENT_MUSIC_TRACKS[trackId]) ? trackId : null;
+            const decks = ensureAmbientDecks();
+            const currentDeck = decks[ambientState.activeSlot];
+
+            if (!nextId) {
+                ambientState.currentTrack = null;
+                ambientState.autoplayBlocked = false;
+                if (currentDeck && !currentDeck.paused) {
+                    runAmbientCrossfade(currentDeck, null, opts.instant ? 150 : 2000);
+                } else {
+                    stopAmbientFadeRaf();
+                    decks.forEach(d => {
+                        try { d.pause(); d.currentTime = 0; d.volume = 0; } catch (_) {}
+                    });
+                }
+                refreshAmbientUiEverywhere();
+                return;
+            }
+
+            if (ambientState.currentTrack === nextId && !ambientState.autoplayBlocked && currentDeck && !currentDeck.paused) {
+                refreshAmbientUiEverywhere();
+                return;
+            }
+
+            const incomingSlot = 1 - ambientState.activeSlot;
+            const incomingDeck = decks[incomingSlot];
+            const outgoingDeck = (currentDeck && !currentDeck.paused) ? currentDeck : null;
+            const meta = AMBIENT_MUSIC_TRACKS[nextId];
+
+            ambientState.currentTrack = nextId;
+            ambientState.activeSlot = incomingSlot;
+
+            try {
+                incomingDeck.pause();
+                incomingDeck.src = meta.src;
+                incomingDeck.loop = true;
+                incomingDeck.currentTime = 0;
+                incomingDeck.volume = 0;
+            } catch (_) {}
+
+            let playPromise = null;
+            try {
+                playPromise = incomingDeck.play();
+            } catch (_) {
+                playPromise = Promise.reject(new Error('autoplay_blocked'));
+            }
+
+            if (playPromise && typeof playPromise.then === 'function') {
+                playPromise.then(() => {
+                    if (ambientState.currentTrack !== nextId) {
+                        try { incomingDeck.pause(); } catch (_) {}
+                        return;
+                    }
+                    ambientState.autoplayBlocked = false;
+                    runAmbientCrossfade(outgoingDeck, incomingDeck, 2000);
+                    refreshAmbientUiEverywhere();
+                }).catch(() => {
+                    if (ambientState.currentTrack !== nextId) return;
+                    ambientState.autoplayBlocked = true;
+                    if (outgoingDeck) {
+                        try { outgoingDeck.pause(); outgoingDeck.volume = 0; } catch (_) {}
+                    }
+                    bindAmbientAutoplayGesture();
+                    refreshAmbientUiEverywhere();
+                    if (!opts.silentBlockToast) {
+                        showToast('🔊 فعال‌سازی صدای محیط', 'مرورگر پخش خودکار موزیک را مسدود کرد؛ یک بار روی صفحه یا دکمه «فعال‌سازی صدای محیط» کلیک کن.', '🎵', 'gold', 'ambient_autoplay', 9000);
+                    }
+                });
+            } else {
+                ambientState.autoplayBlocked = false;
+                runAmbientCrossfade(outgoingDeck, incomingDeck, 2000);
+                refreshAmbientUiEverywhere();
+            }
+        }
+
+        function unlockAmbientAutoplay(silent = false) {
+            if (!ambientState.currentTrack) return;
+            const decks = ensureAmbientDecks();
+            const activeDeck = decks[ambientState.activeSlot];
+            if (!activeDeck) return;
+            const meta = AMBIENT_MUSIC_TRACKS[ambientState.currentTrack];
+            if (!meta) return;
+            try {
+                if (!activeDeck.src || !activeDeck.src.includes(meta.src)) {
+                    activeDeck.src = meta.src;
+                }
+                activeDeck.loop = true;
+                activeDeck.volume = 0;
+                const p = activeDeck.play();
+                if (p && typeof p.then === 'function') {
+                    p.then(() => {
+                        ambientState.autoplayBlocked = false;
+                        runAmbientCrossfade(null, activeDeck, 1400);
+                        refreshAmbientUiEverywhere();
+                        if (!silent) {
+                            showToast('🎵 صدای محیط فعال شد', `در حال پخش: ${meta.label}`, '🎵', 'emerald', 'ambient_unlocked', 5000);
+                        }
+                    }).catch(() => {});
+                }
+            } catch (_) {}
+        }
+
+        function setAmbientVolume(pctVal) {
+            const pct = Math.max(0, Math.min(100, parseInt(pctVal, 10) || 0));
+            ambientState.volume = pct / 100;
+            if (pct > 0 && ambientState.muted) {
+                ambientState.muted = false;
+            }
+            saveAmbientPrefs();
+            if (!ambientState.fadeRaf) {
+                const activeDeck = ambientState.decks[ambientState.activeSlot];
+                if (activeDeck && !activeDeck.paused) {
+                    activeDeck.volume = getAmbientEffectiveVolume();
+                }
+            }
+            document.querySelectorAll('.ambient-vol-slider').forEach(el => {
+                if (String(el.value) !== String(pct)) el.value = String(pct);
+            });
+            document.querySelectorAll('.ambient-vol-pct').forEach(el => {
+                el.textContent = `${pct}%`;
+            });
+            document.querySelectorAll('.ambient-mute-toggle-btn').forEach(btn => {
+                btn.textContent = (ambientState.muted || pct === 0) ? '🔇' : '🎵';
+                btn.classList.toggle('btn-ruby', ambientState.muted || pct === 0);
+                btn.classList.toggle('btn-surface', !(ambientState.muted || pct === 0));
+            });
+        }
+
+        function toggleAmbientMute() {
+            ambientState.muted = !ambientState.muted;
+            saveAmbientPrefs();
+            if (!ambientState.fadeRaf) {
+                const activeDeck = ambientState.decks[ambientState.activeSlot];
+                if (activeDeck && !activeDeck.paused) {
+                    activeDeck.volume = getAmbientEffectiveVolume();
+                }
+            }
+            refreshAmbientUiEverywhere();
+        }
+
+        function resetAmbientMusicOnLeave() {
+            onlineState.ambientTrack = null;
+            setAmbientTrackLocal(null, { instant: true });
+        }
+
+        function renderAmbientVolumeClusterHtml() {
+            const pct = Math.round(ambientState.volume * 100);
+            const isSilenced = ambientState.muted || pct === 0;
+            const trackMeta = ambientState.currentTrack ? AMBIENT_MUSIC_TRACKS[ambientState.currentTrack] : null;
+            const trackBadge = trackMeta
+                ? `<span class="tag tag-good" style="font-size:10px; padding:2px 6px;">${escapeHtml(trackMeta.shortLabel)}</span>`
+                : '';
+            const unlockBtn = (ambientState.autoplayBlocked && trackMeta)
+                ? `<button type="button" class="btn btn-sm btn-gold ambient-unlock-btn" style="min-height:26px; padding:2px 8px; font-size:10.5px;" onclick="unlockAmbientAutoplay()">🔊 فعال‌سازی صدای محیط</button>`
+                : '';
+            return `
+                <div class="ambient-vol-cluster" title="کنترل ولوم موسیقی محیط (مستقل از ویس‌چت)">
+                    ${trackBadge}
+                    ${unlockBtn}
+                    <button type="button" class="btn btn-sm ${isSilenced ? 'btn-ruby' : 'btn-surface'} ambient-mute-toggle-btn" style="min-height:26px; padding:2px 7px; font-size:11px;" onclick="toggleAmbientMute()" title="${isSilenced ? 'وصل کردن صدای موسیقی محیط' : 'بی‌صدا کردن موسیقی محیط'}">${isSilenced ? '🔇' : '🎵'}</button>
+                    <input type="range" class="ambient-vol-slider" min="0" max="100" step="1" value="${pct}" oninput="setAmbientVolume(this.value)" aria-label="ولوم موسیقی محیط">
+                    <span class="mono num-ltr ambient-vol-pct">${pct}%</span>
+                </div>
+            `;
+        }
+
+        function renderDmAmbientMusicSectionHtml() {
+            const cur = onlineState.ambientTrack || ambientState.currentTrack || null;
+            const curMeta = cur ? AMBIENT_MUSIC_TRACKS[cur] : null;
+            const pct = Math.round(ambientState.volume * 100);
+            const isSilenced = ambientState.muted || pct === 0;
+            const trackButtons = Object.values(AMBIENT_MUSIC_TRACKS).map(t => {
+                const active = cur === t.id;
+                return `<button type="button" class="btn btn-sm btn-surface ambient-track-btn ${active ? 'is-active' : ''}" onclick="dmSetAmbientMusic('${t.id}')">${t.shortLabel}</button>`;
+            }).join('');
+            return `
+                <div class="ambient-dm-card">
+                    <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap;">
+                        <strong style="font-size:12px; color:var(--gold-bright);">🎵 اتمسفر و موزیک میز</strong>
+                        <div style="display:flex; align-items:center; gap:5px;">
+                            <span class="tag ${curMeta ? 'tag-good' : 'tag-neutral'}" style="font-size:10px;">${curMeta ? escapeHtml(curMeta.label) : 'سکوت'}</span>
+                            ${curMeta ? `<button type="button" class="btn btn-sm btn-surface" style="min-height:24px; padding:1px 7px; font-size:10px;" onclick="dmBroadcastCurrentAmbientSync(false)" title="ارسال مجدد وضعیت موزیک برای همه بازیکنان">🔄 همگام</button>` : ''}
+                        </div>
+                    </div>
+                    <div class="ambient-track-row">
+                        ${trackButtons}
+                        <button type="button" class="btn btn-sm ${!cur ? 'btn-ruby' : 'btn-surface'} ambient-track-btn" onclick="dmSetAmbientMusic(null)">🔇 توقف</button>
+                    </div>
+                    <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap;">
+                        <span style="font-size:10.5px; color:var(--text-muted);">ولوم موزیک شما (جدا از ویس‌چت):</span>
+                        <div class="ambient-vol-cluster">
+                            <button type="button" class="btn btn-sm ${isSilenced ? 'btn-ruby' : 'btn-surface'} ambient-mute-toggle-btn" style="min-height:24px; padding:1px 7px; font-size:11px;" onclick="toggleAmbientMute()">${isSilenced ? '🔇' : '🎵'}</button>
+                            <input type="range" class="ambient-vol-slider" min="0" max="100" step="1" value="${pct}" oninput="setAmbientVolume(this.value)" aria-label="ولوم موسیقی محیط DM">
+                            <span class="mono num-ltr ambient-vol-pct">${pct}%</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function refreshAmbientUiEverywhere() {
+            if (typeof syncVoiceBarUi === 'function') syncVoiceBarUi();
+            if (typeof isDmDashboardOpen === 'function' && isDmDashboardOpen()) renderDmDashboard();
+            const dmPanelEl = document.getElementById('dmPanelModal');
+            if (dmPanelEl && !dmPanelEl.classList.contains('hidden') && !isUserTypingInModal('dmPanelModal')) {
+                renderDmPanel();
+            }
+        }
+
+        async function dmSetAmbientMusic(trackId) {
+            if (!onlineState.connected || onlineState.role !== 'dm') return;
+            const nextId = (trackId && AMBIENT_MUSIC_TRACKS[trackId]) ? trackId : null;
+            onlineState.ambientTrack = nextId;
+
+            // 1. Crossfade locally for DM
+            setAmbientTrackLocal(nextId);
+
+            // 2. Broadcast live over Supabase Realtime
+            await dmBroadcastCurrentAmbientSync(true);
+
+            // 3. Persist latest track in rooms.spectator_requests JSONB for late-joining players (no DB schema change)
+            if (sbClient && onlineState.roomCode) {
+                try {
+                    const curList = Array.isArray(onlineState.spectatorRequests) ? [...onlineState.spectatorRequests] : [];
+                    const cleaned = curList.filter(r => !(r && r.status === 'ambient_meta'));
+                    if (nextId) {
+                        cleaned.push({ status: 'ambient_meta', track: nextId, updated_at: new Date().toISOString() });
+                    }
+                    onlineState.spectatorRequests = cleaned;
+                    sbClient.from('rooms')
+                        .update({ spectator_requests: cleaned, last_active: new Date().toISOString() })
+                        .eq('code', onlineState.roomCode)
+                        .then(() => {});
+                } catch (_) {}
+            }
+
+            refreshAmbientUiEverywhere();
+            const meta = nextId ? AMBIENT_MUSIC_TRACKS[nextId] : null;
+            showToast(
+                meta ? '🎵 اتمسفر میز تغییر کرد' : '🔇 موزیک میز متوقف شد',
+                meta ? `در حال پخش برای کل میز: ${meta.shortLabel} (${meta.label})` : 'صدای محیط برای همه بازیکنان قطع شد.',
+                meta ? '🎵' : '🔇',
+                meta ? 'gold' : 'emerald',
+                'dm_ambient_set',
+                5000
+            );
+        }
+
+        async function dmBroadcastCurrentAmbientSync(silent = true) {
+            if (!onlineState.connected || onlineState.role !== 'dm') return;
+            if (!onlineState.channel || typeof onlineState.channel.send !== 'function') return;
+            const track = onlineState.ambientTrack || null;
+            try {
+                await onlineState.channel.send({
+                    type: 'broadcast',
+                    event: 'dm_ambient_music',
+                    payload: { track, isSync: !!silent, ts: new Date().toISOString() }
+                });
+                if (!silent) {
+                    showToast('🔄 همگام‌سازی موزیک', 'وضعیت فعلی موزیک برای همه بازیکنان ارسال شد.', '🎵', 'gold', 'ambient_resync', 4500);
+                }
+            } catch (_) {}
+        }
+
+        function requestAmbientSyncFromDm() {
+            if (!onlineState.connected || onlineState.role === 'dm') return;
+            if (!onlineState.channel || typeof onlineState.channel.send !== 'function') return;
+            try {
+                onlineState.channel.send({
+                    type: 'broadcast',
+                    event: 'ambient_sync_req',
+                    payload: { ts: new Date().toISOString() }
+                }).catch(() => {});
+            } catch (_) {}
+        }
+
+        function syncAmbientFromRoomMeta(list) {
+            if (!Array.isArray(list)) return;
+            const meta = list.find(r => r && r.status === 'ambient_meta');
+            const remoteTrack = (meta && meta.track && AMBIENT_MUSIC_TRACKS[meta.track]) ? meta.track : null;
+            if (remoteTrack !== onlineState.ambientTrack) {
+                onlineState.ambientTrack = remoteTrack;
+                setAmbientTrackLocal(remoteTrack, { fromRemote: true, silentBlockToast: false });
+            }
+        }
+
+        function handleIncomingDmAmbientMusic(payload) {
+            if (!payload || !onlineState.connected || onlineState.role === 'dm') return;
+            const nextId = (payload.track && AMBIENT_MUSIC_TRACKS[payload.track]) ? payload.track : null;
+            const prevId = onlineState.ambientTrack || null;
+            onlineState.ambientTrack = nextId;
+            setAmbientTrackLocal(nextId, { fromRemote: true });
+            if (nextId !== prevId && !payload.isSync) {
+                const meta = nextId ? AMBIENT_MUSIC_TRACKS[nextId] : null;
+                showToast(
+                    meta ? '🎵 اتمسفر جدید از DM' : '🔇 موزیک متوقف شد',
+                    meta ? `${meta.shortLabel} • ${meta.label}` : 'DM موسیقی محیط را متوقف کرد.',
+                    meta ? '🎵' : '🔇',
+                    'gold',
+                    'ambient_rx',
+                    5000
+                );
+            }
+        }
+
+        /* =====================================================================
+           END SESSION & CLOSE ROOM (DM BROADCAST + DB CLEANUP + LOBBY RETURN)
+           ===================================================================== */
+        function getActiveRoomChannel() {
+            return (typeof roomChannel !== 'undefined' && roomChannel) ? roomChannel : (onlineState.channel || null);
+        }
+
+        function openCloseRoomConfirmModal() {
+            if (!onlineState.connected || onlineState.role !== 'dm') return;
+            const body = document.getElementById('closeRoomConfirmBody');
+            if (!body) return;
+            const pCount = Array.isArray(onlineState.players) ? onlineState.players.length : 0;
+            body.innerHTML = `
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:10px 12px; border-radius:11px; background:rgba(11,9,18,0.88); border:1px solid rgba(251,113,133,0.4);">
+                    <div>
+                        <div style="font-size:11px; color:var(--text-muted);">اتاق فعال</div>
+                        <div class="mono num-ltr" style="font-size:18px; font-weight:900; color:var(--gold-bright);">#${escapeHtml(onlineState.roomCode)}</div>
+                    </div>
+                    <span class="tag tag-penalty">${pCount} بازیکن آنلاین</span>
+                </div>
+                <p style="font-size:12.5px; color:#fecdd3; line-height:1.75;">
+                    آیا از <strong>پایان جلسه و بستن اتاق</strong> مطمئن هستی؟
+                    با این کار جلسه برای همه بازیکن‌ها به پایان می‌رسد، اتصال ویس‌چت (LiveKit) و موسیقی محیط برای همه قطع می‌شود، لیست بازیکنان پاک‌سازی شده و اتاق بسته می‌شود.
+                </p>
+                <div style="display:flex; justify-content:flex-end; gap:8px; flex-wrap:wrap;">
+                    <button type="button" class="btn btn-sm btn-surface" onclick="closeCloseRoomConfirmModal()">انصراف</button>
+                    <button type="button" id="confirmCloseRoomBtn" class="btn btn-sm btn-ruby" onclick="confirmCloseRoomByDm()">🚪 بله، پایان جلسه و بستن اتاق</button>
+                </div>
+            `;
+            document.getElementById('closeRoomConfirmModal').classList.remove('hidden');
+        }
+
+        function closeCloseRoomConfirmModal() {
+            const m = document.getElementById('closeRoomConfirmModal');
+            if (m) m.classList.add('hidden');
+        }
+
+        async function confirmCloseRoomByDm() {
+            if (!onlineState.connected || onlineState.role !== 'dm') {
+                closeCloseRoomConfirmModal();
+                return;
+            }
+            const code = onlineState.roomCode;
+            const btn = document.getElementById('confirmCloseRoomBtn');
+            if (btn) {
+                btn.disabled = true;
+                btn.textContent = '⏳ در حال بستن اتاق...';
+            }
+
+            try {
+                // 1. Broadcast room_closed over Supabase Realtime first so all connected players/spectators exit cleanly
+                const ch = getActiveRoomChannel();
+                if (ch && typeof ch.send === 'function') {
+                    try {
+                        await ch.send({
+                            type: 'broadcast',
+                            event: 'room_closed',
+                            payload: {
+                                room_code: code,
+                                dm_name: onlineState.dmName || 'DM',
+                                closed_at: new Date().toISOString()
+                            }
+                        });
+                    } catch (_) {}
+                }
+
+                // Brief yield so the Realtime frame flushes before DB cleanup & channel teardown
+                await new Promise(resolve => setTimeout(resolve, 100));
+
+                // 2. Clean up players, feed, and close/remove the room in Supabase (without touching RLS/schema)
+                if (sbClient && code) {
+                    try { await sbClient.from('room_players').delete().eq('room_code', code); } catch (_) {}
+                    try { await sbClient.from('room_feed').delete().eq('room_code', code); } catch (_) {}
+                    let roomDeleted = false;
+                    try {
+                        const { error: delErr } = await sbClient.from('rooms').delete().eq('code', code);
+                        if (!delErr) roomDeleted = true;
+                    } catch (_) {}
+                    if (!roomDeleted) {
+                        // Fallback if room deletion is restricted: mark closed inside existing JSONB metadata
+                        try {
+                            await sbClient.from('rooms')
+                                .update({
+                                    global_lock: true,
+                                    spectator_requests: [{ status: 'room_closed', closed_at: new Date().toISOString() }],
+                                    last_active: new Date().toISOString()
+                                })
+                                .eq('code', code);
+                        } catch (_) {}
+                    }
+                }
+
+                // 3. Disconnect DM voice/music/channel and return cleanly to lobby
+                closeCloseRoomConfirmModal();
+                leaveRoom(true);
+                showToast('🚪 پایان جلسه', 'اتاق با موفقیت بسته شد', '✓', 'gold', 'dm_room_closed', 7500);
+            } catch (err) {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.textContent = '🚪 بله، پایان جلسه و بستن اتاق';
+                }
+                showToast('خطای بستن اتاق', (err && err.message) || 'عملیات بستن اتاق ناموفق بود.', '✕', 'nat1');
+            }
+        }
+
+        function handleRoomClosedByDm() {
+            if (!onlineState.connected) return;
+            if (typeof disconnectVoiceChat === 'function') {
+                try { disconnectVoiceChat(true); } catch (_) {}
+            }
+            if (typeof resetAmbientMusicOnLeave === 'function') {
+                try { resetAmbientMusicOnLeave(); } catch (_) {}
+            }
+            leaveRoom(true);
+            showToast('🎲 پایان جلسه بازی', '🎲 جلسه بازی توسط DM به پایان رسید و اتاق بسته شد.', '🎲', 'gold', 'room_closed_player', 12000);
+        }
+
+        loadAmbientPrefs();
 
         if (document.readyState === 'loading') {
             document.addEventListener('DOMContentLoaded', initApp);
