@@ -2321,7 +2321,8 @@
         #tacticalMapModal,
         #rulesCheatSheetModal,
         #kickPlayerConfirmModal,
-        #closeRoomConfirmModal {
+        #closeRoomConfirmModal,
+        #dmRestOfferModal {
             z-index: 108;
         }
         .btn-kick {
@@ -2910,9 +2911,438 @@
                 transition-duration: 0.01ms !important;
             }
         }
+
+        /* =====================================================================
+           AAA SANDBOX EDITION — EMBERS, FILIGREE, BLOOD VIGNETTE,
+           BG3 ACTION HOTBAR, NAT 20/1 CINEMA & COMMAND PALETTE (Ctrl+K)
+           ===================================================================== */
+        #ambientEmbersCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.78;
+            transition: opacity 0.4s ease;
+        }
+        body.fx-embers-off #ambientEmbersCanvas {
+            opacity: 0;
+        }
+        .app-main,
+        .app-footer-bar,
+        .voice-bar,
+        .turn-banner,
+        .spectator-banner {
+            position: relative;
+        }
+        .app-main,
+        .app-footer-bar {
+            z-index: 2;
+        }
+
+        /* Diablo IV Low-HP Peripheral Blood-Pulse Vignette */
+        #bloodVignetteLayer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 14;
+            opacity: 0;
+            background: radial-gradient(ellipse at center, transparent 52%, rgba(136, 19, 55, 0.32) 82%, rgba(159, 18, 57, 0.62) 100%);
+            transition: opacity 0.45s ease;
+        }
+        body.hp-vignette-critical #bloodVignetteLayer {
+            opacity: 1;
+            animation: diabloBloodPulse 2.1s ease-in-out infinite;
+        }
+        @keyframes diabloBloodPulse {
+            0%, 100% { opacity: 0.62; }
+            50% { opacity: 1; }
+        }
+
+        /* BG3 Ornate Filigree Corner Accents on Workspace Cards */
+        .app-main .card {
+            position: relative;
+        }
+        .app-main .card::before,
+        .app-main .card::after {
+            content: "";
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            pointer-events: none;
+            border-color: rgba(240, 201, 110, 0.52);
+            border-style: solid;
+            opacity: 0.75;
+            transition: opacity 0.22s ease, border-color 0.22s ease;
+        }
+        .app-main .card::before {
+            top: 6px;
+            right: 6px;
+            border-width: 1.5px 1.5px 0 0;
+            border-top-right-radius: 5px;
+        }
+        .app-main .card::after {
+            bottom: 6px;
+            left: 6px;
+            border-width: 0 0 1.5px 1.5px;
+            border-bottom-left-radius: 5px;
+        }
+        @media (hover: hover) {
+            .app-main .card:hover::before,
+            .app-main .card:hover::after {
+                opacity: 1;
+                border-color: rgba(250, 224, 148, 0.85);
+            }
+        }
+
+        /* Live Portrait HP Halo States */
+        .portrait-frame.hp-state-healthy {
+            border-color: var(--gold);
+        }
+        .portrait-frame.hp-state-bloodied {
+            border-color: #f59e0b;
+            box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.35), 0 14px 32px -8px rgba(0, 0, 0, 0.92), 0 0 26px -4px rgba(245, 158, 11, 0.42);
+        }
+        .portrait-frame.hp-state-critical {
+            border-color: #fb7185;
+            box-shadow: 0 0 0 1px rgba(251, 113, 133, 0.48), 0 14px 32px -8px rgba(0, 0, 0, 0.92), 0 0 30px -2px rgba(225, 29, 72, 0.62);
+            animation: hpPulse 1.5s infinite ease-in-out;
+        }
+
+        /* Cinematic Nat 20 / Nat 1 Fullscreen VFX Banner */
+        #natCinemaOverlay {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 145;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+        #natCinemaOverlay.active {
+            opacity: 1;
+        }
+        .nat-cinema-flash {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+        }
+        #natCinemaOverlay.nat20 .nat-cinema-flash {
+            background: radial-gradient(circle at 50% 48%, rgba(250, 224, 148, 0.36) 0%, rgba(16, 185, 129, 0.16) 42%, transparent 74%);
+            animation: natFlashBurst 1.65s ease-out forwards;
+        }
+        #natCinemaOverlay.nat1 .nat-cinema-flash {
+            background: radial-gradient(circle at 50% 48%, rgba(225, 29, 72, 0.42) 0%, rgba(63, 12, 27, 0.28) 46%, transparent 78%);
+            animation: natFlashBurst 1.65s ease-out forwards;
+        }
+        .nat-cinema-banner {
+            position: relative;
+            padding: 14px 34px;
+            border-radius: 16px;
+            text-align: center;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transform: scale(0.84) translateY(10px);
+            animation: natBannerIn 1.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        #natCinemaOverlay.nat20 .nat-cinema-banner {
+            background: linear-gradient(135deg, rgba(24, 20, 12, 0.92), rgba(6, 46, 36, 0.92));
+            border: 1.5px solid #fde047;
+            box-shadow: 0 0 48px rgba(240, 201, 110, 0.55), 0 0 18px rgba(52, 211, 153, 0.4), inset 0 1px 0 rgba(255, 250, 224, 0.55);
+        }
+        #natCinemaOverlay.nat1 .nat-cinema-banner {
+            background: linear-gradient(135deg, rgba(44, 8, 18, 0.94), rgba(16, 6, 14, 0.96));
+            border: 1.5px solid #fb7185;
+            box-shadow: 0 0 48px rgba(225, 29, 72, 0.58), inset 0 1px 0 rgba(254, 205, 211, 0.35);
+        }
+        .nat-cinema-title {
+            font-size: 20px;
+            font-weight: 900;
+            letter-spacing: 0.4px;
+        }
+        #natCinemaOverlay.nat20 .nat-cinema-title {
+            color: #fef08a;
+            text-shadow: 0 0 18px rgba(250, 204, 21, 0.72);
+        }
+        #natCinemaOverlay.nat1 .nat-cinema-title {
+            color: #fda4af;
+            text-shadow: 0 0 18px rgba(244, 63, 94, 0.75);
+        }
+        .nat-cinema-sub {
+            font-size: 11.5px;
+            font-weight: 700;
+            margin-top: 3px;
+            color: var(--text-main);
+            opacity: 0.9;
+        }
+        .nat-cinema-ring {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            animation: natRingExpand 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        #natCinemaOverlay.nat20 .nat-cinema-ring {
+            border-color: rgba(250, 224, 148, 0.85);
+            box-shadow: 0 0 28px rgba(52, 211, 153, 0.6);
+        }
+        #natCinemaOverlay.nat1 .nat-cinema-ring {
+            border-color: rgba(251, 113, 133, 0.85);
+            box-shadow: 0 0 28px rgba(225, 29, 72, 0.65);
+        }
+        @keyframes natFlashBurst {
+            0% { opacity: 0; }
+            18% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+        @keyframes natBannerIn {
+            0% { opacity: 0; transform: scale(0.76) translateY(16px); }
+            16% { opacity: 1; transform: scale(1.04) translateY(0); }
+            28% { opacity: 1; transform: scale(1) translateY(0); }
+            78% { opacity: 1; transform: scale(1) translateY(0); }
+            100% { opacity: 0; transform: scale(0.96) translateY(-10px); }
+        }
+        @keyframes natRingExpand {
+            0% { opacity: 0.95; transform: scale(0.4); }
+            100% { opacity: 0; transform: scale(5.4); }
+        }
+        @keyframes aaaScreenShake {
+            0%, 100% { transform: translate3d(0, 0, 0); }
+            15% { transform: translate3d(-5px, 2px, 0); }
+            30% { transform: translate3d(5px, -2px, 0); }
+            45% { transform: translate3d(-4px, -1px, 0); }
+            65% { transform: translate3d(3px, 1px, 0); }
+            82% { transform: translate3d(-2px, 0, 0); }
+        }
+        .fx-screen-shake {
+            animation: aaaScreenShake 0.42s ease-out;
+        }
+
+        /* Baldur's Gate 3 Desktop Floating Action Hotbar */
+        .bg3-hotbar-dock {
+            display: none;
+        }
+        @media (max-width: 819px) {
+            body {
+                padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+            }
+            .app-main {
+                padding-bottom: 16px;
+            }
+            .app-footer-bar {
+                margin: 8px 12px 0;
+            }
+        }
+        @media (min-width: 820px) {
+            body {
+                padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+            }
+            .app-main {
+                padding-bottom: 24px;
+            }
+            .app-footer-bar {
+                margin-bottom: 0;
+            }
+            .bg3-hotbar-dock {
+                display: flex;
+                position: fixed;
+                bottom: 12px;
+                left: 50%;
+                transform: translateX(-50%);
+                z-index: 38;
+                align-items: center;
+                gap: 6px;
+                max-width: min(96vw, 1180px);
+                padding: 6px 9px;
+                border-radius: 16px;
+                background: linear-gradient(180deg, rgba(24, 19, 40, 0.92) 0%, rgba(11, 9, 20, 0.96) 100%);
+                backdrop-filter: blur(16px) saturate(130%);
+                -webkit-backdrop-filter: blur(16px) saturate(130%);
+                border: 1px solid rgba(240, 201, 110, 0.45);
+                box-shadow:
+                    0 16px 40px rgba(0, 0, 0, 0.92),
+                    0 0 24px -8px rgba(200, 162, 83, 0.32),
+                    inset 0 1px 0 rgba(255, 236, 178, 0.28);
+                transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+            }
+            .bg3-hotbar-dock.collapsed .bg3-hotbar-slots {
+                display: none;
+            }
+            .bg3-hotbar-slots {
+                display: flex;
+                align-items: center;
+                gap: 5px;
+                overflow-x: auto;
+                max-width: min(91vw, 1120px);
+                scrollbar-width: none;
+            }
+            .bg3-hotbar-slots::-webkit-scrollbar { display: none; }
+            .bg3-slot {
+                position: relative;
+                display: inline-flex;
+                align-items: center;
+                gap: 5px;
+                padding: 5px 9px;
+                min-height: 34px;
+                border-radius: 10px;
+                background: linear-gradient(180deg, rgba(32, 26, 52, 0.9), rgba(16, 13, 28, 0.94));
+                border: 1px solid rgba(218, 178, 92, 0.28);
+                color: var(--text-main);
+                font-size: 11.5px;
+                font-weight: 700;
+                white-space: nowrap;
+                flex-shrink: 0;
+                transition: transform 0.15s ease, border-color 0.18s ease, box-shadow 0.2s ease;
+            }
+            .bg3-slot:hover {
+                transform: translateY(-2px);
+                border-color: rgba(245, 214, 130, 0.8);
+                box-shadow: 0 6px 16px -6px rgba(240, 201, 110, 0.45);
+            }
+            .bg3-slot:active {
+                transform: scale(0.95);
+            }
+            .bg3-slot.slot-atk {
+                border-color: rgba(251, 113, 133, 0.42);
+                background: linear-gradient(180deg, rgba(68, 18, 34, 0.72), rgba(22, 10, 18, 0.94));
+                color: #fecdd3;
+            }
+            .bg3-slot.slot-gold {
+                background: linear-gradient(135deg, #f5d682 0%, #c8a253 60%, #9b7328 100%);
+                color: #0b0912;
+                border-color: #fef08a;
+            }
+            .bg3-slot.slot-heal {
+                border-color: rgba(52, 211, 153, 0.45);
+                color: #6ee7b7;
+            }
+            .bg3-slot-sep {
+                width: 1px;
+                height: 22px;
+                background: rgba(218, 178, 92, 0.24);
+                flex-shrink: 0;
+                margin: 0 2px;
+            }
+            .bg3-slot-kbd {
+                font-family: var(--font-mono);
+                font-size: 9.5px;
+                font-weight: 800;
+                padding: 1px 4px;
+                border-radius: 4px;
+                background: rgba(0, 0, 0, 0.42);
+                border: 1px solid rgba(255, 255, 255, 0.14);
+                color: var(--gold-bright);
+                direction: ltr;
+            }
+            .bg3-slot.slot-gold .bg3-slot-kbd {
+                background: rgba(11, 9, 18, 0.22);
+                border-color: rgba(11, 9, 18, 0.35);
+                color: #0b0912;
+            }
+        }
+
+        /* Spotlight / Foundry VTT Command Palette (Ctrl+K) */
+        #commandPaletteOverlay {
+            position: fixed;
+            inset: 0;
+            z-index: 112;
+            background: rgba(5, 4, 11, 0.76);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding: max(48px, 10vh) 12px 16px;
+        }
+        .cmd-palette-box {
+            width: 100%;
+            max-width: 560px;
+            max-height: 74dvh;
+            display: flex;
+            flex-direction: column;
+            border-radius: 18px;
+            background: linear-gradient(172deg, rgba(28, 22, 46, 0.96) 0%, rgba(12, 10, 22, 0.98) 100%);
+            border: 1.5px solid rgba(240, 201, 110, 0.58);
+            box-shadow:
+                0 28px 68px rgba(0, 0, 0, 0.96),
+                0 0 36px -8px rgba(200, 162, 83, 0.32),
+                inset 0 1px 0 rgba(255, 236, 178, 0.3);
+            overflow: hidden;
+            animation: slideUp 0.18s ease;
+        }
+        .cmd-palette-head {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 14px;
+            border-bottom: 1px solid rgba(218, 178, 92, 0.24);
+            background: rgba(10, 8, 18, 0.55);
+        }
+        .cmd-palette-input {
+            flex: 1;
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            padding: 4px 2px !important;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-main);
+            min-height: 32px;
+        }
+        .cmd-palette-input:focus {
+            outline: none !important;
+            box-shadow: none !important;
+        }
+        .cmd-palette-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .cmd-item {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 9px 11px;
+            border-radius: 10px;
+            text-align: right;
+            background: transparent;
+            border: 1px solid transparent;
+            transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.12s ease;
+        }
+        .cmd-item:hover,
+        .cmd-item.selected {
+            background: linear-gradient(90deg, rgba(200, 162, 83, 0.22), rgba(200, 162, 83, 0.08));
+            border-color: rgba(240, 201, 110, 0.5);
+        }
+        .cmd-palette-foot {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 8px 14px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 10.5px;
+            color: var(--text-dim);
+            background: rgba(8, 6, 15, 0.72);
+        }
     </style>
 </head>
 <body>
+    <!-- AAA ATMOSPHERIC EMBERS CANVAS + DIABLO LOW-HP VIGNETTE + NAT 20/1 CINEMA -->
+    <canvas id="ambientEmbersCanvas" aria-hidden="true"></canvas>
+    <div id="bloodVignetteLayer" aria-hidden="true"></div>
+    <div id="natCinemaOverlay" aria-hidden="true"></div>
+
     <!-- GLOBAL SITE ANNOUNCEMENT BANNER (PHASE 3) -->
     <div id="globalSiteBanner" class="global-announcement-banner hidden">
         <div class="global-banner-inner">
@@ -2954,6 +3384,10 @@
                     <span id="roomFeedUnread" class="mono num-ltr">0</span>
                 </button>
                 <select id="characterSelect" class="char-select" onchange="switchCharacter(this.value)" aria-label="انتخاب کاراکتر"></select>
+                <button type="button" id="headerCmdBtn" class="btn btn-surface desktop-only" onclick="openCommandPalette()" title="فرمان سریع و جستجوی تاس‌ها (Ctrl+K)">
+                    <span>🔍</span>
+                    <span class="mono num-ltr" style="font-size:10px; opacity:0.8;">Ctrl+K</span>
+                </button>
                 <button type="button" id="headerMapBtn" class="btn btn-surface desktop-only" onclick="openTacticalMapModal()" title="نقشه تاکتیکی دوبعدی">🗺️ نقشه</button>
                 <button type="button" class="btn btn-surface" onclick="toggleHistoryDrawer()" title="تاریخچه تاس‌ها">
                     <span>🎲</span>
@@ -2989,6 +3423,8 @@
                     </button>
                     <button type="button" id="headerDiceStyleBtn" class="btn btn-surface" onclick="closeToolsMenu(); openDiceStyleModal();">🎨 تم و صدای تاس</button>
                     <button type="button" id="headerSoundBtn" class="btn btn-surface" onclick="toggleSound()">🔊 صدا: روشن</button>
+                    <button type="button" id="toolsCmdPaletteBtn" class="btn btn-arcane" onclick="closeToolsMenu(); openCommandPalette();">🔍 فرمان سریع</button>
+                    <button type="button" id="toolsEmbersToggleBtn" class="btn btn-surface" onclick="toggleAmbientEmbers()">✨ ذرات: روشن</button>
                     <button type="button" id="headerMotionBtn" class="btn btn-surface btn-wide" onclick="requestMotionSensor()" title="فعال‌سازی سنسور تکان گوشی">
                         <span>📱</span>
                         <span id="headerMotionLabel">سنسور تکان گوشی</span>
@@ -3018,6 +3454,7 @@
 
             <div class="kbd-hint-bar" aria-label="میانبرهای کیبورد دسکتاپ">
                 <span>میانبر دسکتاپ:</span>
+                <span><span class="kbd-chip">Ctrl+K</span> فرمان سریع</span>
                 <span><span class="kbd-chip">R</span> تاس سه‌بعدی</span>
                 <span><span class="kbd-chip">M</span> نقشه</span>
                 <span><span class="kbd-chip">H</span> تاریخچه</span>
@@ -4312,6 +4749,39 @@
         </div>
     </div>
 
+    <!-- DM-CONTROLLED REST OFFER MODAL (FOR ONLINE PLAYERS) -->
+    <div id="dmRestOfferModal" class="modal-backdrop hidden">
+        <div class="card" style="max-width:460px; width:94%; margin:28px auto; padding:18px; border-color:var(--gold-bright);">
+            <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:10px; border-bottom:1px solid rgba(200,162,83,0.32); margin-bottom:12px; gap:8px;">
+                <strong id="dmRestOfferTitle" style="color:var(--gold-bright); font-size:15px;">🏕️ اعلام استراحت توسط DM</strong>
+                <span id="dmRestOfferBadge" class="tag tag-good">D&amp;D 5e</span>
+            </div>
+            <div id="dmRestOfferBody" style="display:flex; flex-direction:column; gap:12px;"></div>
+        </div>
+    </div>
+
+    <!-- AAA: SPOTLIGHT / FOUNDRY VTT COMMAND PALETTE (Ctrl+K) -->
+    <div id="commandPaletteOverlay" class="hidden" onclick="if(event.target===this) closeCommandPalette()">
+        <div class="cmd-palette-box" role="dialog" aria-label="فرمان سریع Arcane VTT">
+            <div class="cmd-palette-head">
+                <span style="font-size:16px; color:var(--gold-bright);">✦</span>
+                <input id="cmdPaletteInput" type="text" class="cmd-palette-input" placeholder="جستجوی سریع هر تاس، مهارت، حمله، جادو یا ابزار (مثلاً ادراک، Stealth، نقشه، استراحت)..." oninput="renderCommandPaletteList()" onkeydown="handleCommandPaletteKeydown(event)" autocomplete="off">
+                <button type="button" class="btn btn-sm btn-surface" style="min-height:28px; padding:2px 8px; font-size:10.5px;" onclick="closeCommandPalette()">Esc</button>
+            </div>
+            <div id="cmdPaletteList" class="cmd-palette-list"></div>
+            <div class="cmd-palette-foot">
+                <span>اجرای سریع با <span class="kbd-chip">Enter</span> • جابه‌جایی <span class="kbd-chip">↑</span> <span class="kbd-chip">↓</span></span>
+                <span id="cmdPaletteCount" class="mono num-ltr">0 مورد</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- AAA: BALDUR'S GATE 3 DESKTOP FLOATING ACTION HOTBAR -->
+    <aside id="bg3ActionHotbar" class="bg3-hotbar-dock" aria-label="نوار اکشن سریع بازی">
+        <button type="button" id="hotbarToggleBtn" class="btn btn-sm btn-surface" style="min-height:34px; padding:4px 8px; flex-shrink:0;" onclick="toggleBg3Hotbar()" title="جمع کردن یا باز کردن نوار اکشن">⚔️</button>
+        <div id="bg3HotbarSlots" class="bg3-hotbar-slots"></div>
+    </aside>
+
     <!-- WAVE 2 QoL: 5E RULES CHEAT-SHEET MODAL -->
     <div id="rulesCheatSheetModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeRulesCheatSheetModal()">
         <div class="card" style="max-width:720px; width:100%; margin:16px auto; max-height:90dvh; overflow-y:auto; padding:18px; border-color:var(--gold);">
@@ -4981,6 +5451,8 @@
 
         function triggerHpFeedback(delta) {
             if (!delta) return;
+            if (delta < 0 && typeof playHpDamageSfx === 'function') playHpDamageSfx();
+            else if (delta > 0 && typeof playHpHealSfx === 'function') playHpHealSfx();
             const hub = document.getElementById('sec-combat-hub');
             if (hub) {
                 hub.classList.remove('fx-hp-damage', 'fx-hp-heal');
@@ -4999,6 +5471,7 @@
         }
 
         function pulseSpellCrystal(slotIdx) {
+            if (typeof playSpellCastSfx === 'function') playSpellCastSfx();
             const list = document.getElementById('spellSlotsList');
             if (!list) return;
             const row = list.children[slotIdx];
@@ -5012,6 +5485,7 @@
         }
 
         function triggerLevelUpCelebration() {
+            if (typeof playLevelUpFanfareSfx === 'function') playLevelUpFanfareSfx();
             const layer = document.createElement('div');
             layer.className = 'levelup-celebration-layer';
             const colors = ['#f0c96e', '#fde047', '#34d399', '#c084fc', '#fff6d6'];
@@ -6280,13 +6754,21 @@
         /* =====================================================================
            7. REST SYSTEM (SHORT REST WITH 3D HIT DIE + LONG REST)
            ===================================================================== */
-        function openShortRestModal() {
+        function openShortRestModal(fromDmOffer = false) {
             if (typeof blockSpectatorAction === 'function' && blockSpectatorAction()) return;
+            if (!fromDmOffer && typeof isOnlinePlayerRestBlocked === 'function' && isOnlinePlayerRestBlocked()) {
+                if (typeof requestRestFromDm === 'function') requestRestFromDm('short');
+                return;
+            }
+            shortRestFromDmOffer = !!fromDmOffer;
             shortRestHealLog = [];
             renderShortRestModal();
             document.getElementById('shortRestModal').classList.remove('hidden');
         }
-        function closeShortRestModal() { document.getElementById('shortRestModal').classList.add('hidden'); }
+        function closeShortRestModal() {
+            shortRestFromDmOffer = false;
+            document.getElementById('shortRestModal').classList.add('hidden');
+        }
 
         function renderShortRestModal() {
             const char = getActiveChar();
@@ -6370,6 +6852,7 @@
 
         function completeShortRest() {
             const char = getActiveChar();
+            const wasDmOffer = !!shortRestFromDmOffer;
             let msg = 'استراحت کوتاه تکمیل شد.';
             if (char.identity.class === 'Warlock') {
                 (char.combat.spellSlots || []).forEach(s => { s.used = 0; });
@@ -6378,11 +6861,19 @@
             safeSave();
             renderSheet();
             closeShortRestModal();
+            schedulePlayerSync();
+            if (wasDmOffer && onlineState.connected && typeof postFeedEvent === 'function') {
+                postFeedEvent('system', `🏕️ ${char.identity.name} استراحت کوتاه انجام داد.`).catch(() => {});
+            }
             showToast('استراحت کوتاه', msg, '⛺', 'gold');
         }
 
-        function performLongRest() {
+        function performLongRest(fromDmOffer = false) {
             if (typeof blockSpectatorAction === 'function' && blockSpectatorAction()) return;
+            if (!fromDmOffer && typeof isOnlinePlayerRestBlocked === 'function' && isOnlinePlayerRestBlocked()) {
+                if (typeof requestRestFromDm === 'function') requestRestFromDm('long');
+                return;
+            }
             const char = getActiveChar();
             recordHpUndoSnapshot(char);
             const totalDice = char.identity.level;
@@ -6392,6 +6883,7 @@
             char.combat.hpCurrent = char.combat.hpMax;
             char.combat.hpTemp = 0;
             char.combat.concentrationSpell = '';
+            if (char.combat.deathSaves) char.combat.deathSaves = { successes: 0, failures: 0 };
             (char.combat.spellSlots || []).forEach(s => { s.used = 0; });
             char.combat.hitDiceUsed = Math.max(0, prevUsed - recoverDice);
             const regainedDice = prevUsed - char.combat.hitDiceUsed;
@@ -6400,6 +6892,9 @@
             renderSheet();
             const summary = `جان کامل (${char.combat.hpMax}/${char.combat.hpMax}) • اسلات‌های جادو پر شد` + (regainedDice > 0 ? ` • +${regainedDice} تاس جان` : '');
             schedulePlayerSync();
+            if (fromDmOffer && onlineState.connected && typeof postFeedEvent === 'function') {
+                postFeedEvent('system', `🌙 ${char.identity.name} استراحت طولانی انجام داد.`).catch(() => {});
+            }
             showToast('استراحت طولانی', summary, '🌙', 'gold');
         }
 
@@ -6620,6 +7115,9 @@
 
             if (typeof renderInventoryAndCoins === 'function') renderInventoryAndCoins(char);
             document.getElementById('inventoryTextarea').value = char.notes.inventory || '';
+            if (typeof syncBloodVignetteAndPortraitHalo === 'function') syncBloodVignetteAndPortraitHalo(char);
+            if (typeof syncPlayerRestButtonsUi === 'function') syncPlayerRestButtonsUi();
+            if (typeof renderBg3ActionHotbar === 'function') renderBg3ActionHotbar(char);
             applyMobileTabs();
         }
 
@@ -7951,6 +8449,7 @@
             if (typeof dmModerationAlerts !== 'undefined') dmModerationAlerts.length = 0;
             if (typeof resetDmVoiceMuteState === 'function') resetDmVoiceMuteState();
             if (typeof resetAmbientMusicOnLeave === 'function') resetAmbientMusicOnLeave();
+            if (typeof closeDmRestOfferModal === 'function') closeDmRestOfferModal();
             cleanupRoomChannel();
             onlineState.connected = false;
             onlineState.role = null;
@@ -8172,6 +8671,16 @@
                     if (!onlineState.connected || onlineState.role === 'dm') return;
                     const p = msg && msg.payload ? msg.payload : null;
                     if (typeof handleRoomClosedByDm === 'function') handleRoomClosedByDm(p);
+                })
+                .on('broadcast', { event: 'player_rest_request' }, msg => {
+                    if (!onlineState.connected || onlineState.role !== 'dm') return;
+                    const p = msg && msg.payload ? msg.payload : null;
+                    if (typeof handleIncomingPlayerRestRequest === 'function') handleIncomingPlayerRestRequest(p);
+                })
+                .on('broadcast', { event: 'dm_rest_offer' }, msg => {
+                    if (!onlineState.connected || onlineState.role !== 'player') return;
+                    const p = msg && msg.payload ? msg.payload : null;
+                    if (typeof openDmRestOfferModal === 'function') openDmRestOfferModal(p);
                 })
                 .subscribe(status => {
                     if (!onlineState.connected || onlineState.roomCode !== code) return;
@@ -8561,6 +9070,11 @@
                         <span>${typeof dmMuteAllActive !== 'undefined' && dmMuteAllActive ? '🔊 رفع سکوت جمعی (Unmute All)' : '🔇 سکوت جمعی (Mute All)'}</span>
                         <span class="tag ${typeof dmMuteAllActive !== 'undefined' && dmMuteAllActive ? 'tag-good' : 'tag-neutral'}">${typeof dmMuteAllActive !== 'undefined' && dmMuteAllActive ? 'فعال' : 'ویس‌چت'}</span>
                     </button>
+                </div>
+
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                    <button type="button" id="dmPanelShortRestBtn" class="btn btn-sm btn-arcane" style="width:100%;" onclick="dmOfferPartyRest('short')">🏕️ اعلام استراحت کوتاه</button>
+                    <button type="button" id="dmPanelLongRestBtn" class="btn btn-sm btn-gold" style="width:100%;" onclick="dmOfferPartyRest('long')">🌙 اعلام استراحت طولانی</button>
                 </div>
 
                 <button type="button" id="dmPanelCloseRoomBtn" class="btn btn-sm btn-ruby" style="width:100%; justify-content:center; padding:9px 12px;" onclick="openCloseRoomConfirmModal()">🚪 پایان جلسه و بستن اتاق</button>
@@ -11802,13 +12316,18 @@
            ===================================================================== */
         function triggerArenaNatFx(kind) {
             const wrap = document.querySelector('.dice-canvas-wrap');
-            if (!wrap) return;
-            wrap.classList.remove('fx-nat20', 'fx-nat1');
-            void wrap.offsetWidth;
-            wrap.classList.add(kind === 'nat20' ? 'fx-nat20' : 'fx-nat1');
-            setTimeout(() => {
+            if (wrap) {
                 wrap.classList.remove('fx-nat20', 'fx-nat1');
-            }, 1000);
+                void wrap.offsetWidth;
+                wrap.classList.add(kind === 'nat20' ? 'fx-nat20' : 'fx-nat1');
+                setTimeout(() => {
+                    wrap.classList.remove('fx-nat20', 'fx-nat1');
+                }, 1000);
+            }
+            if (typeof triggerNatCinemaVfx === 'function') {
+                const lbl = (typeof arena !== 'undefined' && arena && arena.context && arena.context.label) ? arena.context.label : '';
+                triggerNatCinemaVfx(kind, lbl);
+            }
         }
 
         function renderArenaThemeStrip() {
@@ -13714,8 +14233,14 @@
             const playersBody = document.getElementById('dmDashPlayersBody');
             if (playersBody) {
                 const kickedHtml = typeof renderDmKickedListHtml === 'function' ? renderDmKickedListHtml() : '';
+                const dmRestBarIfEmpty = `
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:8px;">
+                        <button type="button" id="dmDashShortRestBtn" class="btn btn-sm btn-arcane" onclick="dmOfferPartyRest('short')">🏕️ اعلام استراحت کوتاه</button>
+                        <button type="button" id="dmDashLongRestBtn" class="btn btn-sm btn-gold" onclick="dmOfferPartyRest('long')">🌙 اعلام استراحت طولانی</button>
+                    </div>
+                `;
                 if (onlineState.players.length === 0) {
-                    playersBody.innerHTML = `<div style="text-align:center; padding:24px; color:var(--text-dim); font-size:12px;">هنوز بازیکنی وارد میز #${escapeHtml(onlineState.roomCode)} نشده است.</div>` + kickedHtml;
+                    playersBody.innerHTML = dmRestBarIfEmpty + `<div style="text-align:center; padding:24px; color:var(--text-dim); font-size:12px;">هنوز بازیکنی وارد میز #${escapeHtml(onlineState.roomCode)} نشده است.</div>` + kickedHtml;
                 } else {
                     const partyXpBarHtml = `
                         <div style="padding:10px; border-radius:10px; background:linear-gradient(135deg, rgba(212,175,55,0.12), rgba(16,185,129,0.08)); border:1px solid rgba(212,175,55,0.45); display:flex; flex-direction:column; gap:8px; margin-bottom:8px;">
@@ -13729,6 +14254,10 @@
                                 <button type="button" class="btn btn-sm btn-surface mono num-ltr" onclick="openDmXpGrantModal('__party__', 500)">+500 XP</button>
                                 <button type="button" class="btn btn-sm btn-gold" onclick="openDmXpGrantModal('__party__', 0)">⭐ XP دلخواه گروهی</button>
                                 <button type="button" class="btn btn-sm btn-emerald" onclick="dmGrantMilestone('__party__')">⬆️ لول‌آپ کل گروه (Milestone)</button>
+                            </div>
+                            <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; padding-top:4px; border-top:1px solid rgba(255,255,255,0.08);">
+                                <button type="button" id="dmDashShortRestBtn" class="btn btn-sm btn-arcane" onclick="dmOfferPartyRest('short')">🏕️ اعلام استراحت کوتاه</button>
+                                <button type="button" id="dmDashLongRestBtn" class="btn btn-sm btn-gold" onclick="dmOfferPartyRest('long')">🌙 اعلام استراحت طولانی</button>
                             </div>
                         </div>
                     `;
@@ -15712,7 +16241,9 @@
                 return !!(el && !el.classList.contains('hidden'));
             };
             const orderedClosers = [
+                ['commandPaletteOverlay', () => typeof closeCommandPalette === 'function' && closeCommandPalette()],
                 ['closeRoomConfirmModal', () => typeof closeCloseRoomConfirmModal === 'function' && closeCloseRoomConfirmModal()],
+                ['dmRestOfferModal', () => typeof closeDmRestOfferModal === 'function' && closeDmRestOfferModal()],
                 ['kickPlayerConfirmModal', () => typeof closeKickPlayerConfirmModal === 'function' && closeKickPlayerConfirmModal()],
                 ['deleteCharConfirmModal', closeDeleteCharConfirmModal],
                 ['quickEditCharModal', closeQuickEditCharModal],
@@ -15764,7 +16295,7 @@
         function hasBlockingModalOpen() {
             const modalIds = [
                 'wizardModal', 'onlineModal', 'dmPanelModal', 'adminModal', 'setupModal',
-                'dmAuthModal', 'quickEditCharModal', 'deleteCharConfirmModal', 'kickPlayerConfirmModal', 'closeRoomConfirmModal', 'rulesCheatSheetModal',
+                'dmAuthModal', 'quickEditCharModal', 'deleteCharConfirmModal', 'kickPlayerConfirmModal', 'closeRoomConfirmModal', 'dmRestOfferModal', 'commandPaletteOverlay', 'rulesCheatSheetModal',
                 'cloudSaveModal', 'bugReportModal', 'levelUpModal', 'dmXpGrantModal', 'dmLootModal',
                 'spellLibraryModal', 'shortRestModal', 'initiativeModal', 'conditionsModal',
                 'concentrationModal', 'diceStyleModal', 'pwaInstallModal', 'welcomeLandingModal', 'auditModal'
@@ -15776,6 +16307,11 @@
         }
 
         document.addEventListener('keydown', e => {
+            if ((e.ctrlKey || e.metaKey) && !e.altKey && ((e.key || '').toLowerCase() === 'k' || e.code === 'KeyK')) {
+                e.preventDefault();
+                if (typeof toggleCommandPalette === 'function') toggleCommandPalette();
+                return;
+            }
             if (e.key === 'Escape') {
                 if (closeTopmostOverlayOnEscape()) {
                     e.preventDefault();
@@ -16839,6 +17375,794 @@
             }
             leaveRoom(true);
             showToast('🎲 پایان جلسه بازی', '🎲 جلسه بازی توسط DM به پایان رسید و اتاق بسته شد.', '🎲', 'gold', 'room_closed_player', 12000);
+        }
+
+        /* =====================================================================
+           AAA SANDBOX EDITION ENGINE:
+           1. Procedural Web Audio UI Foley SFX
+           2. Cinematic Nat 20 / Nat 1 Fullscreen VFX + Screen Shake
+           3. Diablo IV Blood Vignette & Live Portrait HP Halo
+           4. Atmospheric Floating Golden Embers Canvas
+           5. Baldur's Gate 3 Dynamic Desktop Floating Action Hotbar
+           6. Spotlight / Foundry VTT Command Palette (Ctrl+K)
+           ===================================================================== */
+
+        /* ----- 1. PROCEDURAL WEB AUDIO UI FOLEY SFX ----- */
+        function playUiClickSfx() {
+            try {
+                const ctx = ensureAudio();
+                if (!ctx) return;
+                const now = ctx.currentTime;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(520, now);
+                osc.frequency.exponentialRampToValueAtTime(210, now + 0.045);
+                gain.gain.setValueAtTime(0.045, now);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.05);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.055);
+            } catch (_) {}
+        }
+
+        function playUiOpenSfx() {
+            try {
+                const ctx = ensureAudio();
+                if (!ctx) return;
+                const now = ctx.currentTime;
+                [440, 659.25].forEach((freq, idx) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    const t0 = now + idx * 0.045;
+                    osc.frequency.setValueAtTime(freq, t0);
+                    osc.frequency.exponentialRampToValueAtTime(freq * 1.06, t0 + 0.12);
+                    gain.gain.setValueAtTime(0.032, t0);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.14);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(t0);
+                    osc.stop(t0 + 0.15);
+                });
+            } catch (_) {}
+        }
+
+        function playHpDamageSfx() {
+            try {
+                const ctx = ensureAudio();
+                if (!ctx) return;
+                const now = ctx.currentTime;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(145, now);
+                osc.frequency.exponentialRampToValueAtTime(48, now + 0.18);
+                gain.gain.setValueAtTime(0.085, now);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.2);
+                const filt = ctx.createBiquadFilter();
+                filt.type = 'lowpass';
+                filt.frequency.setValueAtTime(340, now);
+                osc.connect(filt);
+                filt.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.21);
+            } catch (_) {}
+        }
+
+        function playHpHealSfx() {
+            try {
+                const ctx = ensureAudio();
+                if (!ctx) return;
+                const now = ctx.currentTime;
+                [523.25, 659.25, 783.99].forEach((freq, idx) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    const t0 = now + idx * 0.055;
+                    osc.frequency.setValueAtTime(freq, t0);
+                    gain.gain.setValueAtTime(0.045, t0);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.24);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(t0);
+                    osc.stop(t0 + 0.26);
+                });
+            } catch (_) {}
+        }
+
+        function playSpellCastSfx() {
+            try {
+                const ctx = ensureAudio();
+                if (!ctx) return;
+                const now = ctx.currentTime;
+                [587.33, 880, 1174.66].forEach((freq, idx) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'triangle';
+                    const t0 = now + idx * 0.04;
+                    osc.frequency.setValueAtTime(freq, t0);
+                    osc.frequency.exponentialRampToValueAtTime(freq * 1.12, t0 + 0.18);
+                    gain.gain.setValueAtTime(0.036, t0);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.2);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(t0);
+                    osc.stop(t0 + 0.22);
+                });
+            } catch (_) {}
+        }
+
+        function playLevelUpFanfareSfx() {
+            try {
+                const ctx = ensureAudio();
+                if (!ctx) return;
+                const now = ctx.currentTime;
+                [392, 523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'triangle';
+                    const t0 = now + idx * 0.085;
+                    osc.frequency.setValueAtTime(freq, t0);
+                    gain.gain.setValueAtTime(0.06, t0);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.42);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(t0);
+                    osc.stop(t0 + 0.45);
+                });
+            } catch (_) {}
+        }
+
+        /* ----- 2. CINEMATIC NAT 20 / NAT 1 FULLSCREEN VFX ----- */
+        let natCinemaTimer = null;
+        function triggerNatCinemaVfx(kind, rollLabel = '') {
+            const ov = document.getElementById('natCinemaOverlay');
+            if (!ov) return;
+            const is20 = kind === 'nat20';
+            clearTimeout(natCinemaTimer);
+            ov.className = '';
+            ov.innerHTML = '';
+            void ov.offsetWidth;
+
+            const safeSub = rollLabel ? escapeHtml(String(rollLabel).slice(0, 64)) : (is20 ? 'ضربه یا مهارت بی‌نقص!' : 'تاس روی ۱ نشست!');
+            ov.className = `active ${is20 ? 'nat20' : 'nat1'}`;
+            ov.innerHTML = `
+                <div class="nat-cinema-flash"></div>
+                <div class="nat-cinema-ring"></div>
+                <div class="nat-cinema-banner">
+                    <div class="nat-cinema-title">${is20 ? '✨ موفقیت بحرانی • NATURAL 20 ✨' : '💀 شکست بحرانی • NATURAL 1 💀'}</div>
+                    <div class="nat-cinema-sub">${safeSub}</div>
+                </div>
+            `;
+
+            // Spawn radiant sparks burst
+            const cx = window.innerWidth * 0.5;
+            const cy = window.innerHeight * 0.48;
+            const palette = is20 ? ['#fef08a', '#f0c96e', '#34d399', '#fffbeb'] : ['#fb7185', '#e11d48', '#9f1239', '#fca5a5'];
+            const sparkCount = window.innerWidth < 640 ? 18 : 30;
+            for (let i = 0; i < sparkCount; i++) {
+                const sp = document.createElement('div');
+                sp.className = 'levelup-spark';
+                const ang = (Math.PI * 2 * i) / sparkCount + (Math.random() - 0.5) * 0.35;
+                const dist = 75 + Math.random() * 195;
+                sp.style.left = `${cx}px`;
+                sp.style.top = `${cy}px`;
+                sp.style.background = palette[i % palette.length];
+                sp.style.setProperty('--dx', `${Math.round(Math.cos(ang) * dist)}px`);
+                sp.style.setProperty('--dy', `${Math.round(Math.sin(ang) * dist)}px`);
+                ov.appendChild(sp);
+            }
+
+            if (!is20) {
+                const mainEl = document.querySelector('.app-main');
+                if (mainEl) {
+                    mainEl.classList.remove('fx-screen-shake');
+                    void mainEl.offsetWidth;
+                    mainEl.classList.add('fx-screen-shake');
+                    setTimeout(() => mainEl.classList.remove('fx-screen-shake'), 460);
+                }
+            }
+
+            natCinemaTimer = setTimeout(() => {
+                ov.className = '';
+                ov.innerHTML = '';
+            }, 1820);
+        }
+
+        /* ----- 3. DIABLO IV BLOOD VIGNETTE & PORTRAIT HP HALO ----- */
+        function syncBloodVignetteAndPortraitHalo(char) {
+            if (!char || !char.combat) return;
+            const cur = Number(char.combat.hpCurrent) || 0;
+            const max = Math.max(1, Number(char.combat.hpMax) || 1);
+            const pct = Math.round((cur / max) * 100);
+            const isCrit = pct <= 25;
+            const isBloodied = pct > 25 && pct <= 50;
+
+            document.body.classList.toggle('hp-vignette-critical', isCrit);
+
+            const frame = document.querySelector('.portrait-frame');
+            if (frame) {
+                frame.classList.toggle('hp-state-critical', isCrit);
+                frame.classList.toggle('hp-state-bloodied', isBloodied);
+                frame.classList.toggle('hp-state-healthy', !isCrit && !isBloodied);
+            }
+        }
+
+        /* ----- 4. ATMOSPHERIC FLOATING GOLDEN EMBERS CANVAS ----- */
+        const EMBERS_PREF_KEY = 'arcane_vtt_embers_v1';
+        let embersEnabled = true;
+        let embersRafId = null;
+        let embersParticles = [];
+
+        function loadEmbersPref() {
+            try {
+                const saved = localStorage.getItem(EMBERS_PREF_KEY);
+                if (saved === '0') embersEnabled = false;
+            } catch (_) {}
+            if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                embersEnabled = false;
+            }
+        }
+
+        function syncEmbersToggleUi() {
+            document.body.classList.toggle('fx-embers-off', !embersEnabled);
+            const btn = document.getElementById('toolsEmbersToggleBtn');
+            if (btn) {
+                btn.textContent = embersEnabled ? '✨ ذرات: روشن' : '✨ ذرات: خاموش';
+                btn.className = embersEnabled ? 'btn btn-locked' : 'btn btn-surface';
+            }
+        }
+
+        function toggleAmbientEmbers() {
+            embersEnabled = !embersEnabled;
+            try { localStorage.setItem(EMBERS_PREF_KEY, embersEnabled ? '1' : '0'); } catch (_) {}
+            playUiClickSfx();
+            syncEmbersToggleUi();
+            if (embersEnabled) startAmbientEmbersLoop();
+            else stopAmbientEmbersLoop();
+        }
+
+        function stopAmbientEmbersLoop() {
+            if (embersRafId) {
+                cancelAnimationFrame(embersRafId);
+                embersRafId = null;
+            }
+            const cvs = document.getElementById('ambientEmbersCanvas');
+            if (cvs) {
+                const ctx = cvs.getContext('2d');
+                if (ctx) ctx.clearRect(0, 0, cvs.width, cvs.height);
+            }
+        }
+
+        function startAmbientEmbersLoop() {
+            if (!embersEnabled || embersRafId) return;
+            const cvs = document.getElementById('ambientEmbersCanvas');
+            if (!cvs) return;
+            const ctx = cvs.getContext('2d');
+            if (!ctx) return;
+
+            const resize = () => {
+                const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+                cvs.width = Math.floor(window.innerWidth * dpr);
+                cvs.height = Math.floor(window.innerHeight * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            };
+            resize();
+            if (!cvs.dataset.resizeBound) {
+                cvs.dataset.resizeBound = '1';
+                window.addEventListener('resize', resize, { passive: true });
+            }
+
+            const targetCount = window.innerWidth < 820 ? 14 : 26;
+            if (embersParticles.length !== targetCount) {
+                embersParticles = Array.from({ length: targetCount }, (_, idx) => ({
+                    x: Math.random() * window.innerWidth,
+                    y: Math.random() * window.innerHeight,
+                    r: 1.1 + Math.random() * 2.1,
+                    vy: -(0.14 + Math.random() * 0.34),
+                    vx: (Math.random() - 0.5) * 0.22,
+                    phase: Math.random() * Math.PI * 2,
+                    hue: idx % 5 === 0 ? 'arcane' : 'gold'
+                }));
+            }
+
+            let lastTs = performance.now();
+            const tick = now => {
+                if (!embersEnabled) {
+                    embersRafId = null;
+                    return;
+                }
+                if (document.hidden) {
+                    embersRafId = requestAnimationFrame(tick);
+                    return;
+                }
+                const dt = Math.min(48, now - lastTs) / 16.67;
+                lastTs = now;
+                const w = window.innerWidth;
+                const h = window.innerHeight;
+                ctx.clearRect(0, 0, w, h);
+
+                for (const p of embersParticles) {
+                    p.phase += 0.02 * dt;
+                    p.x += (p.vx + Math.sin(p.phase) * 0.18) * dt;
+                    p.y += p.vy * dt;
+                    if (p.y < -12) {
+                        p.y = h + 12;
+                        p.x = Math.random() * w;
+                    }
+                    if (p.x < -12) p.x = w + 12;
+                    else if (p.x > w + 12) p.x = -12;
+
+                    const alpha = 0.22 + 0.38 * (0.5 + 0.5 * Math.sin(p.phase * 1.4));
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = p.hue === 'arcane'
+                        ? `rgba(196, 181, 253, ${alpha.toFixed(3)})`
+                        : `rgba(245, 214, 130, ${alpha.toFixed(3)})`;
+                    ctx.fill();
+                }
+                embersRafId = requestAnimationFrame(tick);
+            };
+            embersRafId = requestAnimationFrame(tick);
+        }
+
+        /* ----- 5. BALDUR'S GATE 3 FLOATING ACTION HOTBAR (DESKTOP) ----- */
+        let bg3HotbarCollapsed = false;
+        function toggleBg3Hotbar() {
+            bg3HotbarCollapsed = !bg3HotbarCollapsed;
+            playUiClickSfx();
+            const dock = document.getElementById('bg3ActionHotbar');
+            const btn = document.getElementById('hotbarToggleBtn');
+            if (dock) dock.classList.toggle('collapsed', bg3HotbarCollapsed);
+            if (btn) btn.title = bg3HotbarCollapsed ? 'باز کردن نوار اکشن سریع' : 'جمع کردن نوار اکشن سریع';
+        }
+
+        function renderBg3ActionHotbar(char) {
+            const container = document.getElementById('bg3HotbarSlots');
+            if (!container || !char) return;
+            const prof = getProf(char.identity.level);
+            const wisMod = getMod(char.abilities.wis.base + char.abilities.wis.bonus);
+            const percVal = wisMod + (char.proficiencies.skills.includes('perception') ? prof : 0);
+            const attacks = (char.notes && Array.isArray(char.notes.attacks)) ? char.notes.attacks.slice(0, 2) : [];
+
+            const atkSlots = attacks.map((a, idx) => `
+                <button type="button" class="bg3-slot slot-atk" onclick="playUiClickSfx(); rollAttackHit(${idx});" title="پرتاب حمله ${escapeHtml(a.name)} (${escapeHtml(a.hitBonus)})">
+                    <span>⚔️ ${escapeHtml(a.name.slice(0, 14))}</span>
+                    <span class="mono num-ltr" style="font-size:10.5px; opacity:0.88;">${escapeHtml(a.hitBonus)}</span>
+                </button>
+            `).join('');
+
+            container.innerHTML = `
+                ${atkSlots}
+                ${atkSlots ? '<span class="bg3-slot-sep"></span>' : ''}
+                <button type="button" class="bg3-slot slot-gold" onclick="playUiClickSfx(); openFreeDiceTray();" title="سینی تاس سه‌بعدی آزاد">
+                    <span>🎲 سینی تاس</span>
+                    <span class="bg3-slot-kbd">R</span>
+                </button>
+                <button type="button" class="bg3-slot" onclick="playUiClickSfx(); rollInitiative();" title="پرتاب آغازگر نبرد">
+                    <span>⚡ آغازگر</span>
+                </button>
+                <button type="button" class="bg3-slot" onclick="playUiClickSfx(); triggerRoll('Perception • ادراک', ${percVal}, '1d20');" title="پرتاب ادراک">
+                    <span>👁️ ادراک</span>
+                    <span class="mono num-ltr" style="color:var(--gold-bright);">${fmtMod(percVal)}</span>
+                </button>
+                <span class="bg3-slot-sep"></span>
+                <button type="button" class="bg3-slot" style="color:#fda4af; border-color:rgba(251,113,133,0.4);" onclick="adjustHp(-1)" title="کاهش ۱ HP">
+                    <span class="mono num-ltr">-1 HP</span>
+                </button>
+                <button type="button" class="bg3-slot slot-heal" onclick="adjustHp(1)" title="افزایش ۱ HP">
+                    <span class="mono num-ltr">+1 HP</span>
+                </button>
+                <button type="button" class="bg3-slot" onclick="playUiClickSfx(); openShortRestModal();" title="${typeof isOnlinePlayerRestBlocked === 'function' && isOnlinePlayerRestBlocked() ? 'در میز آنلاین با اعلام DM — کلیک برای درخواست استراحت کوتاه' : 'استراحت کوتاه'}">
+                    <span>${typeof isOnlinePlayerRestBlocked === 'function' && isOnlinePlayerRestBlocked() ? '🔒⛺ استراحت' : '⛺ استراحت'}</span>
+                </button>
+                <span class="bg3-slot-sep"></span>
+                <button type="button" class="bg3-slot" onclick="playUiClickSfx(); openTacticalMapModal();" title="نقشه تاکتیکی">
+                    <span>🗺️ نقشه</span>
+                    <span class="bg3-slot-kbd">M</span>
+                </button>
+                <button type="button" class="bg3-slot" onclick="playUiClickSfx(); openRulesCheatSheetModal();" title="برگه تقلب قوانین ۵e">
+                    <span>📚 ۵e</span>
+                </button>
+                <button type="button" class="bg3-slot" onclick="openCommandPalette();" title="جستجوی سریع فرمان‌ها و تاس‌ها">
+                    <span>🔍 فرمان</span>
+                    <span class="bg3-slot-kbd">Ctrl+K</span>
+                </button>
+            `;
+        }
+
+        /* ----- 6. SPOTLIGHT / FOUNDRY VTT COMMAND PALETTE (Ctrl+K) ----- */
+        let cmdPaletteItems = [];
+        let cmdPaletteSelectedIdx = 0;
+
+        function buildCommandPaletteCatalog() {
+            const c = getActiveChar();
+            const items = [];
+            if (c) {
+                const prof = getProf(c.identity.level);
+                // Attacks first
+                (c.notes.attacks || []).forEach((a, idx) => {
+                    items.push({
+                        icon: '⚔️',
+                        title: `حمله: ${a.name}`,
+                        sub: `Attack Roll (${a.hitBonus}) • Damage ${a.damage}`,
+                        badge: String(a.hitBonus || '+0'),
+                        keywords: `attack حمله ${a.name} ${a.damage}`,
+                        run: () => rollAttackHit(idx)
+                    });
+                    items.push({
+                        icon: '💥',
+                        title: `آسیب: ${a.name}`,
+                        sub: `Damage Roll (${a.damage})`,
+                        badge: String(a.damage || '1d6').split(/\s+/)[0],
+                        keywords: `damage آسیب دمیج ${a.name} ${a.damage}`,
+                        run: () => rollAttackDmg(idx)
+                    });
+                });
+
+                // Core Actions
+                items.push(
+                    { icon: '⚡', title: 'پرتاب آغازگر نبرد (Initiative)', sub: 'تاس شروع مبارزه', badge: fmtMod(getMod(c.abilities.dex.base + c.abilities.dex.bonus)), keywords: 'initiative آغازگر شروع نبرد init', run: () => rollInitiative() },
+                    { icon: '🎲', title: 'باز کردن سینی تاس سه‌بعدی آزاد', sub: 'پرتاب هر ترکیب تاس دلخواه', badge: 'R', keywords: 'dice roll تاس سینی آزاد d20', run: () => openFreeDiceTray() },
+                    { icon: '🗺️', title: 'نقشه تاکتیکی دوبعدی', sub: 'توکن‌ها، خط‌کش و مه جنگ', badge: 'M', keywords: 'map نقشه تاکتیکی token', run: () => openTacticalMapModal() },
+                    { icon: '📜', title: 'تاریخچه تاس‌ها', sub: 'مشاهده پرتاب‌های اخیر', badge: 'H', keywords: 'history تاریخچه تاس', run: () => toggleHistoryDrawer() },
+                    { icon: '📚', title: 'برگه تقلب قوانین D&D 5e', sub: 'جدول DC، پناه، خستگی و اکشن‌ها', badge: '5e', keywords: 'rules cheat dc cover exhaustion قوانین برگه تقلب', run: () => openRulesCheatSheetModal() },
+                    { icon: '⛺', title: 'استراحت کوتاه (Short Rest)', sub: (typeof isOnlinePlayerRestBlocked === 'function' && isOnlinePlayerRestBlocked()) ? '🔒 درخواست استراحت کوتاه از DM' : 'مصرف تاس جان برای درمان', badge: (typeof isOnlinePlayerRestBlocked === 'function' && isOnlinePlayerRestBlocked()) ? 'DM' : 'Rest', keywords: 'short rest استراحت کوتاه درمان', run: () => openShortRestModal() },
+                    { icon: '🌙', title: 'استراحت طولانی (Long Rest)', sub: (typeof isOnlinePlayerRestBlocked === 'function' && isOnlinePlayerRestBlocked()) ? '🔒 درخواست استراحت طولانی از DM' : 'بازیابی کامل HP و اسلات‌های جادو', badge: (typeof isOnlinePlayerRestBlocked === 'function' && isOnlinePlayerRestBlocked()) ? 'DM' : 'Rest', keywords: 'long rest استراحت طولانی', run: () => performLongRest() },
+                    { icon: '✏️', title: 'ویرایش سریع کاراکتر فعلی', sub: 'تغییر نام، ساب‌کلاس و پرتره', badge: 'Edit', keywords: 'edit character ویرایش کاراکتر نام پرتره', run: () => openQuickEditCharModal() },
+                    { icon: '✨', title: 'ساخت کاراکتر جدید (ویزارد)', sub: 'شروع ساخت قهرمان جدید', badge: '+', keywords: 'new character wizard ساخت کاراکتر جدید', run: () => openWizard() },
+                    { icon: '🎨', title: 'تم و افکت صدای تاس سه‌بعدی', sub: 'تغییر رنگ و جنس تاس‌ها', badge: 'Theme', keywords: 'theme dice style تم تاس رنگ', run: () => openDiceStyleModal() },
+                    { icon: '🌟', title: embersEnabled ? 'خاموش کردن ذرات جادویی پس‌زمینه' : 'روشن کردن ذرات جادویی پس‌زمینه', sub: 'تنظیم افکت ذرات طلایی صفحه', badge: embersEnabled ? 'ON' : 'OFF', keywords: 'particles embers ذرات افکت گرافیک', run: () => toggleAmbientEmbers() }
+                );
+
+                // All 18 Skills
+                SKILLS.forEach(sk => {
+                    const isProf = c.proficiencies.skills.includes(sk.id);
+                    const val = getMod(c.abilities[sk.ab].base + c.abilities[sk.ab].bonus) + (isProf ? prof : 0);
+                    items.push({
+                        icon: isProf ? '★' : '🎯',
+                        title: `${sk.fa} • ${sk.en}`,
+                        sub: `مهارت (${sk.ab.toUpperCase()})${isProf ? ' • تخصصی' : ''}`,
+                        badge: fmtMod(val),
+                        keywords: `skill مهارت ${sk.fa} ${sk.en} ${sk.ab}`,
+                        run: () => triggerRoll(`${sk.en} • ${sk.fa}`, val, '1d20')
+                    });
+                });
+
+                // All 6 Abilities & Saving Throws
+                ABILITIES.forEach(ab => {
+                    const mod = getMod(c.abilities[ab.key].base + c.abilities[ab.key].bonus);
+                    const saveProf = c.proficiencies.savingThrows.includes(ab.key);
+                    const saveVal = mod + (saveProf ? prof : 0);
+                    items.push({
+                        icon: '⬡',
+                        title: `چک ویژگی: ${ab.fa} (${ab.code})`,
+                        sub: 'Ability Check (1d20)',
+                        badge: fmtMod(mod),
+                        keywords: `ability check ویژگی ${ab.fa} ${ab.code}`,
+                        run: () => triggerRoll(`${ab.code} • ${ab.fa}`, mod, '1d20')
+                    });
+                    items.push({
+                        icon: '🛡️',
+                        title: `پرتاب نجات: ${ab.fa} (${ab.code})`,
+                        sub: `Saving Throw${saveProf ? ' • تخصصی' : ''}`,
+                        badge: fmtMod(saveVal),
+                        keywords: `saving throw save پرتاب نجات ${ab.fa} ${ab.code}`,
+                        run: () => triggerRoll(`پرتاب نجات ${ab.code} • ${ab.fa}`, saveVal, '1d20')
+                    });
+                });
+            }
+            return items;
+        }
+
+        function openCommandPalette() {
+            const ov = document.getElementById('commandPaletteOverlay');
+            const inp = document.getElementById('cmdPaletteInput');
+            if (!ov) return;
+            playUiOpenSfx();
+            closeToolsMenu();
+            ov.classList.remove('hidden');
+            cmdPaletteSelectedIdx = 0;
+            if (inp) inp.value = '';
+            renderCommandPaletteList();
+            if (inp) setTimeout(() => inp.focus(), 30);
+        }
+
+        function closeCommandPalette() {
+            const ov = document.getElementById('commandPaletteOverlay');
+            if (ov) ov.classList.add('hidden');
+        }
+
+        function toggleCommandPalette() {
+            const ov = document.getElementById('commandPaletteOverlay');
+            if (!ov) return;
+            if (ov.classList.contains('hidden')) openCommandPalette();
+            else closeCommandPalette();
+        }
+
+        function renderCommandPaletteList() {
+            const inp = document.getElementById('cmdPaletteInput');
+            const listEl = document.getElementById('cmdPaletteList');
+            const countEl = document.getElementById('cmdPaletteCount');
+            if (!listEl) return;
+
+            const q = normalizeModerationText(inp ? inp.value : '');
+            const all = buildCommandPaletteCatalog();
+            cmdPaletteItems = q
+                ? all.filter(it => normalizeModerationText(`${it.title} ${it.sub} ${it.keywords}`).includes(q)).slice(0, 24)
+                : all.slice(0, 14);
+
+            if (cmdPaletteSelectedIdx >= cmdPaletteItems.length) cmdPaletteSelectedIdx = 0;
+            if (countEl) countEl.textContent = `${cmdPaletteItems.length} مورد`;
+
+            if (!cmdPaletteItems.length) {
+                listEl.innerHTML = `<div style="text-align:center; padding:20px; font-size:12px; color:var(--text-muted);">موردی با این عبارت پیدا نشد.</div>`;
+                return;
+            }
+
+            listEl.innerHTML = cmdPaletteItems.map((it, idx) => `
+                <button type="button" class="cmd-item ${idx === cmdPaletteSelectedIdx ? 'selected' : ''}" onmouseenter="cmdPaletteSelectedIdx=${idx}" onclick="executeCommandPaletteItem(${idx})">
+                    <span style="display:flex; align-items:center; gap:9px; min-width:0;">
+                        <span style="font-size:15px; width:22px; text-align:center; flex-shrink:0;">${it.icon}</span>
+                        <span style="min-width:0;">
+                            <div class="truncate" style="font-size:12.5px; font-weight:800; color:var(--text-main);">${escapeHtml(it.title)}</div>
+                            <div class="truncate" style="font-size:10.5px; color:var(--text-muted);">${escapeHtml(it.sub)}</div>
+                        </span>
+                    </span>
+                    <span class="tag tag-good mono num-ltr" style="flex-shrink:0;">${escapeHtml(it.badge)}</span>
+                </button>
+            `).join('');
+        }
+
+        function handleCommandPaletteKeydown(e) {
+            if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                if (cmdPaletteItems.length) {
+                    cmdPaletteSelectedIdx = (cmdPaletteSelectedIdx + 1) % cmdPaletteItems.length;
+                    renderCommandPaletteList();
+                }
+            } else if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                if (cmdPaletteItems.length) {
+                    cmdPaletteSelectedIdx = (cmdPaletteSelectedIdx - 1 + cmdPaletteItems.length) % cmdPaletteItems.length;
+                    renderCommandPaletteList();
+                }
+            } else if (e.key === 'Enter') {
+                e.preventDefault();
+                if (cmdPaletteItems.length) {
+                    executeCommandPaletteItem(cmdPaletteSelectedIdx);
+                }
+            } else if (e.key === 'Escape') {
+                e.preventDefault();
+                closeCommandPalette();
+            }
+        }
+
+        function executeCommandPaletteItem(idx) {
+            const it = cmdPaletteItems[idx];
+            if (!it || typeof it.run !== 'function') return;
+            playUiClickSfx();
+            closeCommandPalette();
+            it.run();
+        }
+
+        /* =====================================================================
+           DM-CONTROLLED SHORT & LONG REST SYSTEM (D&D 5e — ZERO DB MIGRATION)
+           ===================================================================== */
+        let shortRestFromDmOffer = false;
+        let activeDmRestOffer = null;
+        let lastRestRequestSentAt = 0;
+
+        function isOnlinePlayerRestBlocked() {
+            return !!(onlineState && onlineState.connected && onlineState.role === 'player');
+        }
+
+        function syncPlayerRestButtonsUi() {
+            const blocked = isOnlinePlayerRestBlocked();
+            const shortBtn = document.getElementById('shortRestBtn');
+            const longBtn = document.getElementById('longRestBtn');
+            if (shortBtn) {
+                shortBtn.innerHTML = blocked
+                    ? '<span>🔒⛺</span><span>استراحت کوتاه</span>'
+                    : '<span>⛺</span><span>استراحت کوتاه</span>';
+                shortBtn.title = blocked
+                    ? 'در میز آنلاین، استراحت فقط با اعلام DM انجام می‌شود (کلیک برای ارسال درخواست)'
+                    : 'استراحت کوتاه (مصرف تاس جان)';
+            }
+            if (longBtn) {
+                longBtn.innerHTML = blocked
+                    ? '<span>🔒🌙</span><span>استراحت طولانی</span>'
+                    : '<span>🌙</span><span>استراحت طولانی</span>';
+                longBtn.title = blocked
+                    ? 'در میز آنلاین، استراحت فقط با اعلام DM انجام می‌شود (کلیک برای ارسال درخواست)'
+                    : 'استراحت طولانی (بازیابی کامل)';
+            }
+        }
+
+        function requestRestFromDm(restType = 'short') {
+            if (!isOnlinePlayerRestBlocked()) return;
+            const kind = restType === 'long' ? 'long' : 'short';
+            showToast(
+                '🏕️ کنترل استراحت با DM',
+                '🏕️ در میز آنلاین، استراحت فقط با اعلام DM انجام می‌شود',
+                kind === 'long' ? '🌙' : '🏕️',
+                'gold',
+                'rest_dm_only',
+                7500
+            );
+            const now = Date.now();
+            if (now - lastRestRequestSentAt < 4000) return;
+            lastRestRequestSentAt = now;
+            const ch = typeof getActiveRoomChannel === 'function' ? getActiveRoomChannel() : null;
+            if (ch && typeof ch.send === 'function') {
+                const char = getActiveChar();
+                const playerName = (char && char.identity && char.identity.name) ? char.identity.name : 'بازیکن';
+                const myTok = getOrCreateToken(PLAYER_TOKEN_KEY, 'pl');
+                try {
+                    ch.send({
+                        type: 'broadcast',
+                        event: 'player_rest_request',
+                        payload: {
+                            type: kind,
+                            player_name: String(playerName).slice(0, 60),
+                            player_token: myTok,
+                            ts: new Date().toISOString()
+                        }
+                    }).catch(() => {});
+                } catch (_) {}
+            }
+        }
+
+        function handleIncomingPlayerRestRequest(payload) {
+            if (!payload || !onlineState.connected || onlineState.role !== 'dm') return;
+            const pName = String(payload.player_name || 'بازیکن').trim() || 'بازیکن';
+            const isLong = payload.type === 'long';
+            if (typeof playUiOpenSfx === 'function') playUiOpenSfx();
+            showToast(
+                isLong ? '🌙 درخواست استراحت طولانی' : '🏕️ درخواست استراحت کوتاه',
+                isLong
+                    ? `${pName} درخواست استراحت طولانی داد`
+                    : `${pName} درخواست استراحت کوتاه داد`,
+                isLong ? '🌙' : '🏕️',
+                'gold',
+                'dm_rest_req',
+                8500
+            );
+        }
+
+        async function dmOfferPartyRest(restType = 'short') {
+            if (!onlineState.connected || onlineState.role !== 'dm') return;
+            const kind = restType === 'long' ? 'long' : 'short';
+            const ch = typeof getActiveRoomChannel === 'function' ? getActiveRoomChannel() : null;
+            const offerId = 'rest_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+            if (ch && typeof ch.send === 'function') {
+                try {
+                    await ch.send({
+                        type: 'broadcast',
+                        event: 'dm_rest_offer',
+                        payload: {
+                            type: kind,
+                            dm_name: onlineState.dmName || 'DM',
+                            room_code: onlineState.roomCode || '',
+                            offer_id: offerId,
+                            ts: new Date().toISOString()
+                        }
+                    });
+                } catch (_) {}
+            }
+            if (typeof postFeedEvent === 'function') {
+                try {
+                    await postFeedEvent(
+                        'system',
+                        kind === 'long'
+                            ? '🌙 DM استراحت طولانی (Long Rest) را برای گروه اعلام کرد.'
+                            : '🏕️ DM استراحت کوتاه (Short Rest) را برای گروه اعلام کرد.'
+                    );
+                } catch (_) {}
+            }
+            if (typeof playUiOpenSfx === 'function') playUiOpenSfx();
+            showToast(
+                kind === 'long' ? '🌙 استراحت طولانی اعلام شد' : '🏕️ استراحت کوتاه اعلام شد',
+                'پنجره انتخاب استراحت یا نگهبانی برای همه بازیکنان اتاق باز شد.',
+                kind === 'long' ? '🌙' : '🏕️',
+                'emerald',
+                'dm_rest_offer_sent',
+                6000
+            );
+        }
+
+        function openDmRestOfferModal(payload) {
+            if (!payload || !onlineState.connected || onlineState.role !== 'player') return;
+            const kind = payload.type === 'long' ? 'long' : 'short';
+            activeDmRestOffer = {
+                type: kind,
+                dmName: String(payload.dm_name || onlineState.dmName || 'DM'),
+                offerId: String(payload.offer_id || Date.now())
+            };
+            const titleEl = document.getElementById('dmRestOfferTitle');
+            const badgeEl = document.getElementById('dmRestOfferBadge');
+            const bodyEl = document.getElementById('dmRestOfferBody');
+            if (!bodyEl) return;
+
+            const isLong = kind === 'long';
+            if (titleEl) {
+                titleEl.textContent = isLong
+                    ? '🌙 DM استراحت طولانی را اعلام کرد'
+                    : '🏕️ DM استراحت کوتاه را اعلام کرد';
+            }
+            if (badgeEl) {
+                badgeEl.textContent = isLong ? 'Long Rest (8h)' : 'Short Rest (1h)';
+            }
+
+            const desc = isLong
+                ? 'با استراحت طولانی، جان (HP) کاملاً پر می‌شود، تمام اسلات‌های جادو بازیابی می‌شوند و تا نیمی از تاس‌های جان (Hit Dice) برمی‌گردد.'
+                : 'با استراحت کوتاه، می‌توانی تاس جان (Hit Dice) بیندازی تا درمان شوی (و اگر وارلاک هستی اسلات‌های جادو نیز بازیابی می‌شوند).';
+
+            bodyEl.innerHTML = `
+                <div style="padding:11px 12px; border-radius:11px; background:rgba(11,9,18,0.86); border:1px solid rgba(200,162,83,0.34); font-size:12.5px; color:var(--text-main); line-height:1.75;">
+                    ${desc}
+                </div>
+                <div style="font-size:11.5px; color:var(--text-muted); line-height:1.6;">
+                    اگر کاراکترت قصد نگهبانی، کشیک یا انجام کار دیگری دارد، می‌توانی از استراحت صرف‌نظر کنی تا HP و اسلات‌ها بدون تغییر بمانند.
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:2px;">
+                    <button type="button" id="dmRestAcceptBtn" class="btn btn-emerald" style="width:100%;" onclick="acceptDmRestOffer()">✅ استراحت می‌کنم</button>
+                    <button type="button" id="dmRestDeclineBtn" class="btn btn-surface" style="width:100%;" onclick="declineDmRestOffer()">🛡️ صرف‌نظر / نگهبانی</button>
+                </div>
+            `;
+
+            if (typeof playUiOpenSfx === 'function') playUiOpenSfx();
+            document.getElementById('dmRestOfferModal').classList.remove('hidden');
+        }
+
+        function closeDmRestOfferModal() {
+            activeDmRestOffer = null;
+            const m = document.getElementById('dmRestOfferModal');
+            if (m) m.classList.add('hidden');
+        }
+
+        function acceptDmRestOffer() {
+            if (!activeDmRestOffer) {
+                closeDmRestOfferModal();
+                return;
+            }
+            const kind = activeDmRestOffer.type;
+            closeDmRestOfferModal();
+            if (kind === 'long') {
+                performLongRest(true);
+            } else {
+                openShortRestModal(true);
+            }
+        }
+
+        async function declineDmRestOffer() {
+            if (!activeDmRestOffer) {
+                closeDmRestOfferModal();
+                return;
+            }
+            const char = getActiveChar();
+            const charName = (char && char.identity && char.identity.name) ? char.identity.name : 'بازیکن';
+            closeDmRestOfferModal();
+            if (onlineState.connected && typeof postFeedEvent === 'function') {
+                try {
+                    await postFeedEvent('system', `🛡️ ${charName} از استراحت صرف‌نظر کرد و نگهبانی داد.`);
+                } catch (_) {}
+            }
+            showToast('🛡️ نگهبانی ثبت شد', `${charName} از استراحت صرف‌نظر کرد و نگهبانی داد (HP و اسلات‌ها بدون تغییر ماندند).`, '🛡️', 'gold', 'rest_declined', 6500);
+        }
+
+        // Boot atmospheric embers on startup
+        loadEmbersPref();
+        document.addEventListener('DOMContentLoaded', () => {
+            syncEmbersToggleUi();
+            if (embersEnabled) startAmbientEmbersLoop();
+        });
+        if (document.readyState !== 'loading') {
+            syncEmbersToggleUi();
+            if (embersEnabled) startAmbientEmbersLoop();
         }
 
         loadAmbientPrefs();
