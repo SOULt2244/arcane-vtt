@@ -1451,7 +1451,7 @@
                 box-shadow: 0 20px 48px rgba(0, 0, 0, 0.92);
             }
             .toast-container {
-                bottom: 18px;
+                bottom: 72px;
             }
             .app-main {
                 padding: 16px 14px 40px;
@@ -2322,7 +2322,8 @@
         #rulesCheatSheetModal,
         #kickPlayerConfirmModal,
         #closeRoomConfirmModal,
-        #dmRestOfferModal {
+        #dmRestOfferModal,
+        #spellUpcastModal {
             z-index: 108;
         }
         .btn-kick {
@@ -3335,6 +3336,367 @@
             color: var(--text-dim);
             background: rgba(8, 6, 15, 0.72);
         }
+        .spell-dmg-roll-btn {
+            cursor: pointer;
+            transition: transform 0.14s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+        }
+        .spell-dmg-roll-btn:hover {
+            border-color: #6ee7b7;
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.42);
+            transform: translateY(-1px);
+        }
+        .spell-dmg-roll-btn:active {
+            transform: scale(0.96);
+        }
+        .tools-danger-zone {
+            margin-top: 4px;
+            padding-top: 9px;
+            border-top: 1px dashed rgba(251, 113, 133, 0.36);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .short-rest-confirm-bar {
+            padding: 10px 12px;
+            border-radius: 11px;
+            background: rgba(63, 12, 27, 0.42);
+            border: 1px solid rgba(251, 113, 133, 0.55);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 12px;
+            color: #fecdd3;
+        }
+
+        /* PHASE 2: DM DASHBOARD LIVE TURN STRIP, COLLAPSIBLE PARTY BAR, MORE MENU & INLINE ENEMIES */
+        .dm-dash-turn-strip {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 4px 9px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, rgba(200, 162, 83, 0.22), rgba(16, 185, 129, 0.14));
+            border: 1px solid rgba(240, 201, 110, 0.55);
+            font-size: 11.5px;
+            flex-wrap: wrap;
+        }
+        .dm-party-tools-box {
+            border-radius: 10px;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.11), rgba(16, 185, 129, 0.07));
+            border: 1px solid rgba(212, 175, 55, 0.42);
+            overflow: hidden;
+            margin-bottom: 6px;
+            flex-shrink: 0;
+        }
+        .dm-party-tools-toggle {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            padding: 8px 10px;
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--gold-bright);
+            text-align: right;
+            cursor: pointer;
+        }
+        .dm-party-tools-toggle:hover {
+            background: rgba(240, 201, 110, 0.08);
+        }
+        .dm-party-tools-body {
+            padding: 0 10px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+        .dm-dash-pcard {
+            padding: 8px 10px;
+            border-radius: 10px;
+            background: var(--bg-obsidian);
+            border: 1px solid var(--border-gold);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            position: relative;
+        }
+        .dm-card-menu-wrap {
+            position: relative;
+            flex-shrink: 0;
+        }
+        .dm-card-more-btn {
+            min-height: 26px !important;
+            min-width: 28px !important;
+            padding: 2px 6px !important;
+            font-size: 13px !important;
+            line-height: 1 !important;
+            border-radius: 7px !important;
+        }
+        .dm-card-menu {
+            position: absolute;
+            top: calc(100% + 4px);
+            left: 0;
+            min-width: 162px;
+            z-index: 30;
+            padding: 6px;
+            border-radius: 10px;
+            background: linear-gradient(175deg, rgba(26, 21, 44, 0.98), rgba(11, 9, 20, 0.99));
+            border: 1px solid var(--gold);
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.95);
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .dm-card-menu .btn {
+            width: 100%;
+            justify-content: flex-start;
+            min-height: 30px !important;
+            padding: 4px 8px !important;
+            font-size: 11px !important;
+        }
+        .dm-dash-hp-row {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex-wrap: wrap;
+        }
+        .dm-dash-hp-row .btn-sm {
+            min-height: 28px;
+            padding: 3px 7px;
+            font-size: 10.5px;
+        }
+        .dm-dash-hp-inp {
+            width: 48px !important;
+            min-height: 28px !important;
+            padding: 2px 4px !important;
+            font-size: 11px !important;
+            text-align: center;
+        }
+        .dm-dash-enemy-form {
+            display: grid;
+            grid-template-columns: 1.5fr 54px 48px auto;
+            gap: 5px;
+            padding: 8px;
+            border-radius: 10px;
+            background: rgba(11, 9, 18, 0.85);
+            border: 1px dashed rgba(251, 113, 133, 0.42);
+        }
+        .dm-dash-enemy-form input {
+            min-height: 32px !important;
+            padding: 4px 6px !important;
+            font-size: 11.5px !important;
+        }
+
+        /* =====================================================================
+           PHASE 3 — V2.0 TABLETOP: ACTION ECONOMY, RESOURCES, BESTIARY, UPCAST, AOE
+           ===================================================================== */
+        .action-econ-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            flex-wrap: wrap;
+            padding: 8px 10px;
+            margin-bottom: 12px;
+            border-radius: 11px;
+            background: linear-gradient(135deg, rgba(16, 13, 26, 0.92), rgba(26, 20, 42, 0.86));
+            border: 1px solid rgba(200, 162, 83, 0.34);
+            box-shadow: inset 0 1px 0 rgba(255, 232, 168, 0.08);
+        }
+        .action-econ-pills {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+            flex: 1;
+            min-width: 0;
+        }
+        .ae-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            min-height: 30px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: transform 0.14s ease, border-color 0.16s ease, background 0.16s ease, opacity 0.16s ease;
+            border: 1px solid rgba(200, 162, 83, 0.45);
+            background: rgba(200, 162, 83, 0.14);
+            color: var(--text-main);
+        }
+        .ae-pill:hover {
+            transform: translateY(-1px);
+            border-color: var(--gold-bright);
+        }
+        .ae-pill:active {
+            transform: scale(0.97);
+        }
+        .ae-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            box-shadow: 0 0 8px currentColor;
+        }
+        .ae-pill[data-ae="action"] .ae-dot { background: #10b981; color: #10b981; }
+        .ae-pill[data-ae="bonus"] .ae-dot { background: #f59e0b; color: #f59e0b; }
+        .ae-pill[data-ae="reaction"] .ae-dot { background: #a855f7; color: #a855f7; }
+        .ae-pill[data-ae="movement"] .ae-dot { background: #38bdf8; color: #38bdf8; }
+        .ae-pill.used {
+            opacity: 0.48;
+            background: rgba(15, 12, 24, 0.65);
+            border-color: rgba(255, 255, 255, 0.12);
+            color: var(--text-dim);
+            text-decoration: line-through;
+        }
+        .ae-pill.used .ae-dot {
+            background: #475569;
+            color: transparent;
+            box-shadow: none;
+        }
+
+        .res-row {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            padding: 9px 10px;
+            border-radius: 10px;
+            background: var(--bg-obsidian);
+            border: 1px solid rgba(200, 162, 83, 0.28);
+        }
+        .res-pips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            align-items: center;
+        }
+        .res-pip {
+            width: 18px;
+            height: 18px;
+            border-radius: 5px;
+            border: 1px solid rgba(200, 162, 83, 0.55);
+            background: rgba(200, 162, 83, 0.12);
+            cursor: pointer;
+            transition: transform 0.14s ease, background 0.16s ease, box-shadow 0.16s ease;
+        }
+        .res-pip.avail {
+            background: linear-gradient(135deg, #f0c96e, #c8a253);
+            border-color: #fff6d6;
+            box-shadow: 0 0 8px rgba(240, 201, 110, 0.42);
+        }
+        .res-pip.used {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.16);
+        }
+        .res-pip:hover { transform: scale(1.1); }
+        .res-add-form {
+            display: grid;
+            grid-template-columns: 1.4fr 58px 94px auto;
+            gap: 5px;
+            margin-top: 6px;
+        }
+        @media (max-width: 520px) {
+            .res-add-form { grid-template-columns: 1fr 56px; }
+        }
+
+        .bestiary-box {
+            border-radius: 10px;
+            background: rgba(11, 9, 18, 0.86);
+            border: 1px solid rgba(244, 63, 94, 0.34);
+            overflow: hidden;
+        }
+        .bestiary-toggle {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 8px 10px;
+            background: rgba(136, 19, 55, 0.24);
+            border: none;
+            color: #fecdd3;
+            font-weight: 800;
+            font-size: 11.5px;
+            cursor: pointer;
+            text-align: right;
+        }
+        .bestiary-toggle:hover {
+            background: rgba(159, 18, 57, 0.34);
+        }
+        .bestiary-body {
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+        }
+        .bestiary-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            max-height: 240px;
+            overflow-y: auto;
+        }
+        .bestiary-card {
+            padding: 7px 9px;
+            border-radius: 8px;
+            background: rgba(22, 16, 32, 0.88);
+            border: 1px solid rgba(200, 162, 83, 0.22);
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .enemy-atk-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 7px;
+            border-radius: 6px;
+            font-size: 10px;
+            font-weight: 700;
+            background: rgba(225, 29, 72, 0.16);
+            border: 1px solid rgba(251, 113, 133, 0.38);
+            color: #fecdd3;
+            cursor: pointer;
+            transition: background 0.15s ease, transform 0.12s ease;
+        }
+        .enemy-atk-chip:hover {
+            background: rgba(225, 29, 72, 0.34);
+            border-color: #fb7185;
+            color: #fff;
+            transform: translateY(-1px);
+        }
+
+        .upcast-slot-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            background: rgba(20, 16, 36, 0.9);
+            border: 1px solid rgba(167, 139, 250, 0.42);
+            color: var(--text-main);
+            cursor: pointer;
+            text-align: right;
+            transition: border-color 0.16s ease, background 0.16s ease, transform 0.12s ease;
+        }
+        .upcast-slot-btn:hover:not(:disabled) {
+            border-color: var(--gold-bright);
+            background: rgba(124, 77, 255, 0.22);
+            transform: translateY(-1px);
+        }
+        .upcast-slot-btn.upcast-boost {
+            border-color: rgba(240, 201, 110, 0.55);
+            background: linear-gradient(135deg, rgba(124, 77, 255, 0.18), rgba(200, 162, 83, 0.14));
+        }
+        .upcast-slot-btn:disabled {
+            opacity: 0.42;
+            cursor: not-allowed;
+        }
     </style>
 </head>
 <body>
@@ -3414,21 +3776,23 @@
                 <div class="tools-grid">
                     <button type="button" id="headerNewCharBtn" class="btn btn-gold btn-wide" onclick="closeToolsMenu(); openWizard();">+ ساخت کاراکتر جدید (ویزارد)</button>
                     <button type="button" id="toolsQuickEditBtn" class="btn btn-surface" onclick="closeToolsMenu(); openQuickEditCharModal();">✏️ ویرایش کاراکتر</button>
-                    <button type="button" id="toolsDeleteCharBtn" class="btn btn-ruby" onclick="closeToolsMenu(); openDeleteCharConfirmModal();">🗑️ حذف کاراکتر</button>
                     <button type="button" class="btn btn-surface" onclick="closeToolsMenu(); openTacticalMapModal();">🗺️ نقشه تاکتیکی</button>
                     <button type="button" id="rulesCheatSheetBtn" class="btn btn-arcane" onclick="closeToolsMenu(); openRulesCheatSheetModal();">📚 قوانین ۵e</button>
+                    <button type="button" id="toolsCmdPaletteBtn" class="btn btn-arcane" onclick="closeToolsMenu(); openCommandPalette();">🔍 فرمان سریع</button>
                     <button type="button" id="dmLockBtn" class="btn btn-surface" onclick="toggleDmLock()">
                         <span id="dmLockIcon">🔓</span>
                         <span id="dmLockLabel">قفل DM</span>
                     </button>
                     <button type="button" id="headerDiceStyleBtn" class="btn btn-surface" onclick="closeToolsMenu(); openDiceStyleModal();">🎨 تم و صدای تاس</button>
                     <button type="button" id="headerSoundBtn" class="btn btn-surface" onclick="toggleSound()">🔊 صدا: روشن</button>
-                    <button type="button" id="toolsCmdPaletteBtn" class="btn btn-arcane" onclick="closeToolsMenu(); openCommandPalette();">🔍 فرمان سریع</button>
                     <button type="button" id="toolsEmbersToggleBtn" class="btn btn-surface" onclick="toggleAmbientEmbers()">✨ ذرات: روشن</button>
                     <button type="button" id="headerMotionBtn" class="btn btn-surface btn-wide" onclick="requestMotionSensor()" title="فعال‌سازی سنسور تکان گوشی">
                         <span>📱</span>
                         <span id="headerMotionLabel">سنسور تکان گوشی</span>
                     </button>
+                </div>
+                <div class="tools-danger-zone">
+                    <button type="button" id="toolsDeleteCharBtn" class="btn btn-sm btn-ruby" style="width:100%;" onclick="closeToolsMenu(); openDeleteCharConfirmModal();">🗑️ حذف کاراکتر فعلی (منطقه خطر)</button>
                 </div>
             </div>
 
@@ -3617,6 +3981,24 @@
 
                 <!-- COMBAT HUB -->
                 <section id="sec-combat-hub" class="card" style="padding:14px;">
+                    <!-- ACTION ECONOMY BAR (AUTO-RESETS ON PLAYER TURN) -->
+                    <div id="actionEconomyBar" class="action-econ-bar" aria-label="نوار اقتصاد اکشن (Action Economy)">
+                        <div class="action-econ-pills">
+                            <button type="button" class="ae-pill" data-ae="action" onclick="toggleActionEconomy('action')" title="کلیک برای مصرف یا بازیابی اکشن اصلی">
+                                <span class="ae-dot"></span><span>اکشن</span><span class="mono" style="font-size:9.5px; opacity:0.75;">Action</span>
+                            </button>
+                            <button type="button" class="ae-pill" data-ae="bonus" onclick="toggleActionEconomy('bonus')" title="کلیک برای مصرف یا بازیابی اکشن فرعی">
+                                <span class="ae-dot"></span><span>فرعی</span><span class="mono" style="font-size:9.5px; opacity:0.75;">Bonus</span>
+                            </button>
+                            <button type="button" class="ae-pill" data-ae="reaction" onclick="toggleActionEconomy('reaction')" title="کلیک برای مصرف یا بازیابی واکنش">
+                                <span class="ae-dot"></span><span>واکنش</span><span class="mono" style="font-size:9.5px; opacity:0.75;">Reaction</span>
+                            </button>
+                            <button type="button" class="ae-pill" data-ae="movement" onclick="toggleActionEconomy('movement')" title="کلیک برای مصرف یا بازیابی حرکت">
+                                <span class="ae-dot"></span><span>حرکت</span><span class="mono" style="font-size:9.5px; opacity:0.75;">Move</span>
+                            </button>
+                        </div>
+                        <button type="button" id="actionEconResetBtn" class="btn btn-sm btn-surface" style="min-height:26px; padding:2px 8px; font-size:10px;" onclick="resetActionEconomy(false)" title="ریست دستی هر ۴ چراغ">↺ ریست نوبت</button>
+                    </div>
                     <div class="combat-hub">
                         <div>
                             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:8px; flex-wrap:wrap;">
@@ -3723,6 +4105,27 @@
                 <!-- SPELL SLOTS, ATTACKS, FEATURES & INVENTORY -->
                 <section id="sec-details" class="details-grid" style="display:grid; gap:16px;">
                     <div id="sub-combat" class="card" style="padding:14px; display:flex; flex-direction:column; gap:14px;">
+                        <!-- CLASS RESOURCES TRACKER -->
+                        <div id="classResourcesSection">
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:6px; flex-wrap:wrap;">
+                                <h3 style="font-size:13px; font-weight:800; color:var(--gold-bright);">⚡ منابع کلاسی • Class Resources</h3>
+                                <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                                    <button type="button" id="autoSyncResourcesBtn" class="btn btn-sm btn-gold" style="min-height:28px; padding:3px 8px; font-size:11px;" onclick="autoSyncClassResources()" title="تنظیم خودکار منابع بر اساس کلاس و لول">⚡ خودکار کلاس</button>
+                                    <button type="button" id="toggleAddResourceBtn" class="btn btn-sm btn-surface" style="min-height:28px; padding:3px 8px; font-size:11px;" onclick="toggleAddResourceForm()">+ منبع جدید</button>
+                                </div>
+                            </div>
+                            <div id="addResourceForm" class="res-add-form hidden">
+                                <input id="newResName" class="field" placeholder="نام (مثلاً Ki / Rage)" style="min-height:32px; padding:4px 8px; font-size:11.5px;">
+                                <input id="newResMax" type="number" min="1" max="99" value="2" class="field mono num-ltr" placeholder="سقف" style="min-height:32px; padding:4px; text-align:center; font-size:11.5px;">
+                                <select id="newResRest" class="field" style="min-height:32px; padding:4px 6px; font-size:11px;">
+                                    <option value="short">استراحت کوتاه</option>
+                                    <option value="long">استراحت طولانی</option>
+                                </select>
+                                <button type="button" class="btn btn-sm btn-gold" style="min-height:32px; padding:4px 10px;" onclick="addCustomResource()">ثبت</button>
+                            </div>
+                            <div id="classResourcesList" style="display:flex; flex-direction:column; gap:7px; margin-top:6px;"></div>
+                        </div>
+
                         <div>
                             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:6px; flex-wrap:wrap;">
                                 <h3 style="font-size:13px; font-weight:800; color:#c4b5fd;">اسلات‌های جادو • Spell Slots</h3>
@@ -4212,6 +4615,7 @@
                 <strong style="font-size:15px; color:var(--gold-bright);">👑 داشبورد تمام‌صفحه DM</strong>
                 <span id="dmDashRoomBadge" class="tag tag-good mono" style="cursor:pointer;" onclick="if(onlineState.roomCode) copyTextSafe(onlineState.roomCode, 'کد میز کپی شد')" title="کپی کد اتاق">#0000</span>
                 <span id="dmDashAccountBadge" style="font-size:11px; color:var(--text-muted);"></span>
+                <div id="dmDashTurnStrip" class="dm-dash-turn-strip hidden"></div>
             </div>
             <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
                 <button type="button" id="dmDashVoiceBtn" class="btn btn-sm btn-surface" onclick="handleDmDashVoiceClick()">🎙️ ویس</button>
@@ -4438,6 +4842,10 @@
                 <button type="button" class="tmap-tool-btn active" data-tmap-tool="move" onclick="setTmapTool('move')">👆 جابه‌جایی مهره</button>
                 <button type="button" class="tmap-tool-btn" data-tmap-tool="ruler" onclick="setTmapTool('ruler')">📏 خط‌کش (5ft)</button>
                 <button type="button" class="tmap-tool-btn" data-tmap-tool="pan" onclick="setTmapTool('pan')">✋ حرکت نقشه</button>
+                <button type="button" class="tmap-tool-btn" data-tmap-tool="aoe_circle" onclick="setTmapTool('aoe_circle')" title="شابلون دایره شعاع ۲۰ فوت (Fireball)">🔴 دایره 20ft</button>
+                <button type="button" class="tmap-tool-btn" data-tmap-tool="aoe_cone" onclick="setTmapTool('aoe_cone')" title="شابلون مخروط ۱۵ فوت (Burning Hands)">🔺 مخروط 15ft</button>
+                <button type="button" class="tmap-tool-btn" data-tmap-tool="aoe_line" onclick="setTmapTool('aoe_line')" title="شابلون خط ۳۰ فوت (Lightning Bolt)">⚡ خط 30ft</button>
+                <button type="button" id="tmapClearAoeBtn" class="btn btn-sm btn-surface hidden" onclick="tmapClearAllAoes()" title="پاک کردن تمام شابلون‌های AoE">🧹 پاک AoE</button>
                 <button type="button" id="tmapFogPaintBtn" class="tmap-tool-btn hidden" data-tmap-tool="fog_hide" onclick="setTmapTool('fog_hide')">🌫️ کشیدن مه</button>
                 <button type="button" id="tmapFogRevealBtn" class="tmap-tool-btn hidden" data-tmap-tool="fog_reveal" onclick="setTmapTool('fog_reveal')">✨ پاک کردن مه</button>
                 <button type="button" id="tmapImportPlayersBtn" class="btn btn-sm btn-surface hidden" onclick="tmapImportRoomPlayers()">👥 بازیکنان میز</button>
@@ -4509,6 +4917,7 @@
             <!-- Selected Token Quick Actions -->
             <div id="tmapSelectedBar" class="tmap-drawer hidden" style="justify-content:space-between;">
                 <div id="tmapSelectedInfo" style="font-weight:800; color:var(--gold-bright);"></div>
+                <div id="tmapSelectedHpControls" class="hidden" style="display:flex; align-items:center; gap:4px; flex-wrap:wrap;"></div>
                 <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
                     <button type="button" id="tmapToggleHiddenBtn" class="btn btn-sm btn-surface hidden" onclick="toggleSelectedTmapTokenHidden()">👁️ مخفی/آشکار</button>
                     <button type="button" id="tmapCycleSizeBtn" class="btn btn-sm btn-surface" onclick="cycleSelectedTmapTokenSize()">📐 اندازه</button>
@@ -4757,6 +5166,20 @@
                 <span id="dmRestOfferBadge" class="tag tag-good">D&amp;D 5e</span>
             </div>
             <div id="dmRestOfferBody" style="display:flex; flex-direction:column; gap:12px;"></div>
+        </div>
+    </div>
+
+    <!-- SPELL UPCASTING SLOT PICKER MODAL -->
+    <div id="spellUpcastModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeSpellUpcastModal()">
+        <div class="card" style="max-width:430px; width:94%; margin:28px auto; padding:18px; border-color:rgba(167,139,250,0.65);">
+            <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:10px; border-bottom:1px solid rgba(167,139,250,0.28); margin-bottom:12px; gap:8px;">
+                <div>
+                    <strong id="spellUpcastTitle" style="color:#e9d5ff; font-size:15px;">✨ انتخاب سطح اسلات جادو (Upcasting)</strong>
+                    <div id="spellUpcastSub" style="font-size:11px; color:var(--text-muted); margin-top:2px;"></div>
+                </div>
+                <button type="button" class="btn btn-sm btn-surface" onclick="closeSpellUpcastModal()">✕</button>
+            </div>
+            <div id="spellUpcastBody" style="display:flex; flex-direction:column; gap:8px;"></div>
         </div>
     </div>
 
@@ -5814,6 +6237,16 @@
         }
 
         function closeDiceArena() {
+            if (arena.open && arena.state === 'rolling' && arena.context && arena.dice.length) {
+                arena.dice.forEach(d => {
+                    if (!d.settled || d.result == null) {
+                        d.result = 1 + Math.floor(Math.random() * Math.max(2, d.sides || 20));
+                        d.settled = true;
+                    }
+                });
+                arena.state = 'settled';
+                try { onDiceSettled(true); } catch (_) {}
+            }
             arena.open = false;
             arena.dragging = false;
             arena.dragTarget = null;
@@ -6124,7 +6557,7 @@
             }
         }
 
-        function onDiceSettled() {
+        function onDiceSettled(earlyClosed = false) {
             const ctx = arena.context;
             const rawVals = arena.dice.map(d => d.result);
             const isAdvDis = (ctx.sides === 20 && ctx.count === 1 && (ctx.mode === 'adv' || ctx.mode === 'dis'));
@@ -6200,12 +6633,33 @@
                 ? `<div style="font-size:11px; font-weight:800; color:#fda4af; margin-bottom:2px;">💀 شکست بحرانی — NATURAL 1 💀</div>`
                 : '';
 
+            let followUpHtml = '';
+            if (ctx && ctx.damageRaw && typeof parseDamageFormula === 'function') {
+                const cleanDmg = parseDamageFormula(ctx.damageRaw);
+                const critDmg = typeof doubleDiceForCrit === 'function' ? doubleDiceForCrit(cleanDmg) : cleanDmg;
+                if (isNat20) {
+                    followUpHtml = `
+                        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:6px; margin-top:8px;">
+                            <button type="button" id="arenaCritDmgBtn" class="btn btn-sm btn-gold" style="min-height:32px; padding:4px 12px;" onclick="rollFollowUpDamageFromArena(true)">✨ آسیب کریتیکال ×2 (<span class="mono num-ltr">${escapeHtml(critDmg)}</span>)</button>
+                            <button type="button" id="arenaNormDmgBtn" class="btn btn-sm btn-ruby" style="min-height:32px; padding:4px 10px;" onclick="rollFollowUpDamageFromArena(false)">💥 آسیب عادی (<span class="mono num-ltr">${escapeHtml(cleanDmg)}</span>)</button>
+                        </div>
+                    `;
+                } else {
+                    followUpHtml = `
+                        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:6px; margin-top:8px;">
+                            <button type="button" id="arenaNormDmgBtn" class="btn btn-sm btn-ruby" style="min-height:32px; padding:4px 12px;" onclick="rollFollowUpDamageFromArena(false)">💥 پرتاب آسیب (<span class="mono num-ltr">${escapeHtml(cleanDmg)}</span>)</button>
+                        </div>
+                    `;
+                }
+            }
+
             plaque.innerHTML = `
                 ${natTag}
                 <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px;">
                     <span style="font-size:12px; color:var(--text-muted); word-break:break-word;">تاس: ${diceDetailHtml}${modStr ? ` <span class="mono">${modStr}</span>` : ''} =</span>
                     <span class="mono" style="font-size:28px; font-weight:900; color:${isNat20?'#6ee7b7':isNat1?'#fda4af':'var(--gold-bright)'}; line-height:1;">${finalTotal}</span>
                 </div>
+                ${followUpHtml}
             `;
             plaque.classList.remove('hidden');
             document.getElementById('arenaThrowBtn').textContent = '🎲 پرتاب مجدد';
@@ -6215,9 +6669,26 @@
             logRollHistory(ctx.label, breakdown, finalTotal, state);
             broadcastRollToRoom(ctx.label, breakdown, finalTotal, state);
 
+            if (earlyClosed) {
+                showToast('🎲 تاس نهایی و ثبت شد', `${ctx.label}: ${breakdown} = ${finalTotal}`, String(finalTotal), state || 'gold', 'dice_early_settle', 6500);
+            }
+
             if (typeof ctx.onSettled === 'function') {
                 ctx.onSettled(finalTotal, rawVals[0], breakdown);
             }
+        }
+
+        function rollFollowUpDamageFromArena(isCrit = false) {
+            const ctx = arena.context;
+            if (!ctx || !ctx.damageRaw) return;
+            const cleanDmg = parseDamageFormula(ctx.damageRaw);
+            const finalFormula = isCrit ? doubleDiceForCrit(cleanDmg) : cleanDmg;
+            const atkName = ctx.attackName || String(ctx.label || '').replace(/^حمله:\s*/, '').trim() || 'حمله';
+            const label = isCrit ? `✨ آسیب کریتیکال (×2): ${atkName}` : `آسیب: ${atkName}`;
+            triggerRoll(label, 0, finalFormula);
+            setTimeout(() => {
+                if (arena.open && arena.state === 'ready') instantThrowDice();
+            }, 60);
         }
 
         function project3D(wx, wy, wz) {
@@ -6569,7 +7040,7 @@
             syncArenaRollModeButtons(mode);
         }
 
-        function triggerRoll(label, modifier = 0, formula = '1d20', onSettled = null) {
+        function triggerRoll(label, modifier = 0, formula = '1d20', onSettled = null, extraMeta = null) {
             if (typeof blockSpectatorAction === 'function' && blockSpectatorAction()) return;
             let count = 1;
             let sides = 20;
@@ -6637,7 +7108,9 @@
                 lockedByCondition,
                 lockReason,
                 isFree: false,
-                onSettled
+                onSettled,
+                attackName: extraMeta && extraMeta.attackName ? extraMeta.attackName : '',
+                damageRaw: extraMeta && extraMeta.damageRaw ? extraMeta.damageRaw : ''
             });
         }
 
@@ -6765,9 +7238,46 @@
             renderShortRestModal();
             document.getElementById('shortRestModal').classList.remove('hidden');
         }
-        function closeShortRestModal() {
+        function closeShortRestModal(forceDiscard = false) {
+            const modalEl = document.getElementById('shortRestModal');
+            if (!modalEl || modalEl.classList.contains('hidden')) {
+                shortRestFromDmOffer = false;
+                return;
+            }
+            if (!forceDiscard && shortRestFromDmOffer) {
+                if (shortRestHealLog.length > 0) {
+                    completeShortRest();
+                    return;
+                }
+                const body = document.getElementById('shortRestBody');
+                if (body && !document.getElementById('shortRestCloseConfirmBar')) {
+                    const bar = document.createElement('div');
+                    bar.id = 'shortRestCloseConfirmBar';
+                    bar.className = 'short-rest-confirm-bar';
+                    bar.innerHTML = `
+                        <div>هنوز استراحت کوتاه اعلام‌شده توسط DM را تکمیل نکرده‌ای. چطور می‌خواهی ببندی؟</div>
+                        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                            <button type="button" class="btn btn-sm btn-emerald" style="flex:1;" onclick="completeShortRest()">✅ تکمیل استراحت کوتاه</button>
+                            <button type="button" class="btn btn-sm btn-surface" style="flex:1;" onclick="abandonDmShortRestOffer()">🛡️ صرف‌نظر / نگهبانی</button>
+                        </div>
+                    `;
+                    body.prepend(bar);
+                    return;
+                }
+            }
+            shortRestFromDmOffer = false;
+            modalEl.classList.add('hidden');
+        }
+
+        function abandonDmShortRestOffer() {
+            const char = getActiveChar();
+            const charName = (char && char.identity && char.identity.name) ? char.identity.name : 'بازیکن';
             shortRestFromDmOffer = false;
             document.getElementById('shortRestModal').classList.add('hidden');
+            if (onlineState.connected && typeof postFeedEvent === 'function') {
+                postFeedEvent('system', `🛡️ ${charName} از استراحت کوتاه صرف‌نظر کرد و نگهبانی داد.`).catch(() => {});
+            }
+            showToast('🛡️ صرف‌نظر از استراحت', 'تغییری در اسلات‌ها اعمال نشد.', '🛡️', 'gold', 'short_rest_skip', 5000);
         }
 
         function renderShortRestModal() {
@@ -6858,9 +7368,13 @@
                 (char.combat.spellSlots || []).forEach(s => { s.used = 0; });
                 msg = 'اسلات‌های جادوی وارلاک با استراحت کوتاه بازیابی شدند.';
             }
+            const resRec = typeof recoverClassResourcesOnRest === 'function' ? recoverClassResourcesOnRest(char, 'short') : [];
+            if (resRec.length) {
+                msg += ` • بازیابی منابع: ${resRec.join('، ')}`;
+            }
             safeSave();
             renderSheet();
-            closeShortRestModal();
+            closeShortRestModal(true);
             schedulePlayerSync();
             if (wasDmOffer && onlineState.connected && typeof postFeedEvent === 'function') {
                 postFeedEvent('system', `🏕️ ${char.identity.name} استراحت کوتاه انجام داد.`).catch(() => {});
@@ -6887,10 +7401,14 @@
             (char.combat.spellSlots || []).forEach(s => { s.used = 0; });
             char.combat.hitDiceUsed = Math.max(0, prevUsed - recoverDice);
             const regainedDice = prevUsed - char.combat.hitDiceUsed;
+            const resRec = typeof recoverClassResourcesOnRest === 'function' ? recoverClassResourcesOnRest(char, 'long') : [];
+            if (typeof resetActionEconomy === 'function') resetActionEconomy(true, char);
 
             safeSave();
             renderSheet();
-            const summary = `جان کامل (${char.combat.hpMax}/${char.combat.hpMax}) • اسلات‌های جادو پر شد` + (regainedDice > 0 ? ` • +${regainedDice} تاس جان` : '');
+            const summary = `جان کامل (${char.combat.hpMax}/${char.combat.hpMax}) • اسلات‌های جادو پر شد`
+                + (regainedDice > 0 ? ` • +${regainedDice} تاس جان` : '')
+                + (resRec.length ? ` • منابع کلاسی بازیابی شد` : '');
             schedulePlayerSync();
             if (fromDmOffer && onlineState.connected && typeof postFeedEvent === 'function') {
                 postFeedEvent('system', `🌙 ${char.identity.name} استراحت طولانی انجام داد.`).catch(() => {});
@@ -7035,6 +7553,8 @@
             speedEl.style.color = speedLocked ? '#fda4af' : '#fff';
             if (typeof updateHpUndoButton === 'function') updateHpUndoButton(char);
             if (typeof renderDeathSavesPanel === 'function') renderDeathSavesPanel(char);
+            if (typeof renderActionEconomyBar === 'function') renderActionEconomyBar(char);
+            if (typeof renderClassResources === 'function') renderClassResources(char);
             renderConditionsStrip(char);
 
             document.getElementById('savingThrowsList').innerHTML = ABILITIES.map(ab => {
@@ -7172,18 +7692,35 @@
             schedulePlayerSync();
         }
         function updateAc(v) { if (typeof blockSpectatorAction === 'function' && blockSpectatorAction()) return; const c = getActiveChar(); if (isSheetLocked(c)) return; c.combat.ac = Math.max(1, parseInt(v, 10) || 10); safeSave(); renderSheet(); schedulePlayerSync(); }
+        function parseDamageFormula(rawStr) {
+            const cleaned = String(rawStr || '').trim();
+            const m = cleaned.match(/(\d+\s*d\s*\d+(?:\s*[+-]\s*\d+)?)/i);
+            if (!m) return '1d6';
+            return m[1].replace(/\s+/g, '');
+        }
+        function doubleDiceForCrit(formulaStr) {
+            const f = parseDamageFormula(formulaStr);
+            const m = f.match(/^(\d+)d(\d+)([+-]\d+)?$/i);
+            if (!m) return f;
+            const doubledCount = Math.min(20, Math.max(2, parseInt(m[1], 10) * 2));
+            return `${doubledCount}d${m[2]}${m[3] || ''}`;
+        }
         function rollAttackHit(idx) {
             const c = getActiveChar();
             const a = c && c.notes && c.notes.attacks && c.notes.attacks[idx];
             if (!a) return;
-            triggerRoll(`حمله: ${a.name}`, parseInt(a.hitBonus, 10) || 0, '1d20');
+            triggerRoll(`حمله: ${a.name}`, parseInt(a.hitBonus, 10) || 0, '1d20', null, {
+                attackName: a.name,
+                damageRaw: a.damage || ''
+            });
         }
-        function rollAttackDmg(idx) {
+        function rollAttackDmg(idx, isCrit = false) {
             const c = getActiveChar();
             const a = c && c.notes && c.notes.attacks && c.notes.attacks[idx];
             if (!a) return;
-            const dmgForm = String(a.damage || '1d6').trim().split(/\s+/)[0] || '1d6';
-            triggerRoll(`آسیب: ${a.name}`, 0, dmgForm);
+            const baseForm = parseDamageFormula(a.damage);
+            const dmgForm = isCrit ? doubleDiceForCrit(baseForm) : baseForm;
+            triggerRoll(isCrit ? `✨ آسیب کریتیکال (×2): ${a.name}` : `آسیب: ${a.name}`, 0, dmgForm);
         }
         function rollInitiative() {
             const c = getActiveChar();
@@ -7719,6 +8256,9 @@
             combatState: { active: false, round: 1, turn_index: 0, entries: [] },
             mapState: null,
             spectatorRequests: [],
+            kickedPlayers: [],
+            ambientMeta: {},
+            isClosed: false,
             spectatorName: '',
             lastNotifiedTurnKey: '',
             realtimeStatus: 'disconnected', // 'disconnected' | 'connecting' | 'subscribed' | 'error'
@@ -8148,14 +8688,14 @@
                     showToast('اتاق پیدا نشد', `اتاقی با کد ${code} وجود ندارد`, '✕', 'nat1');
                     return;
                 }
-                if (Array.isArray(room.spectator_requests) && room.spectator_requests.some(r => r && r.status === 'room_closed')) {
+                if (normalizeRoomIsClosed(room.is_closed)) {
                     saveRoomSession();
                     showToast('اتاق بسته شده', '🎲 این جلسه توسط DM به پایان رسیده و اتاق بسته شده است.', '🚪', 'gold', 'room_closed_join', 9000);
                     return;
                 }
 
                 const playerToken = getOrCreateToken(PLAYER_TOKEN_KEY, 'pl');
-                if (typeof isTokenKickedFromRoom === 'function' && isTokenKickedFromRoom(room.spectator_requests, playerToken)) {
+                if (typeof isTokenKickedFromRoom === 'function' && isTokenKickedFromRoom(room.kicked_players, playerToken)) {
                     saveRoomSession();
                     showToast('ورود مسدود است', 'شما توسط DM از این میز اخراج شده‌اید و امکان ورود مجدد ندارید.', '🚫', 'nat1', 'kick_rejoin_block', 12000);
                     return;
@@ -8198,11 +8738,12 @@
                     playerRowId: rowId,
                     combatState: room.combat_state,
                     mapState: room.map_state,
+                    spectatorRequests: room.spectator_requests,
+                    kickedPlayers: room.kicked_players,
+                    ambientMeta: room.ambient_meta,
+                    isClosed: room.is_closed,
                     roomLastActive: joinNowIso
                 });
-                if (Array.isArray(room.spectator_requests)) {
-                    applyIncomingSpectatorRequests(room.spectator_requests);
-                }
                 const char = getActiveChar();
                 await postFeedEvent('system', `⚔️ ${char.identity.name} وارد میز شد.`);
                 showToast('وارد میز شدی!', `اتاق ${code} • میزبان: ${room.dm_name || 'DM'}`, '✓', 'nat20');
@@ -8223,7 +8764,7 @@
                     .select('*')
                     .eq('code', prev.roomCode)
                     .maybeSingle();
-                if (!room) {
+                if (!room || normalizeRoomIsClosed(room.is_closed)) {
                     saveRoomSession();
                     showToast('اتاق بسته شده', `اتاق ${prev.roomCode} دیگر فعال نیست`, '!', 'gold');
                     renderOnlineModal();
@@ -8243,6 +8784,10 @@
                         playerRowId: null,
                         combatState: room.combat_state,
                         mapState: room.map_state,
+                        spectatorRequests: room.spectator_requests,
+                        kickedPlayers: room.kicked_players,
+                        ambientMeta: room.ambient_meta,
+                        isClosed: room.is_closed,
                         roomLastActive: room.last_active || ''
                     });
                     closeOnlineModal();
@@ -8305,7 +8850,27 @@
             }
         }
 
-        async function enterRoomState({ roomCode, role, dmName, globalLock, playerRowId, combatState, mapState, roomLastActive = '' }) {
+        /* ----- ISOLATED ROOM COLUMN NORMALIZERS (BACKWARD-COMPATIBLE SAFE DEFAULTS) ----- */
+        function normalizeSpectatorRequests(raw) {
+            if (!Array.isArray(raw)) return [];
+            return raw.filter(r => r && typeof r === 'object' && r.token && ['pending', 'approved', 'denied'].includes(r.status));
+        }
+
+        function normalizeKickedPlayers(raw) {
+            if (!Array.isArray(raw)) return [];
+            return raw.filter(r => r && typeof r === 'object' && r.token);
+        }
+
+        function normalizeAmbientMeta(raw) {
+            if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
+            return { ...raw };
+        }
+
+        function normalizeRoomIsClosed(raw) {
+            return Boolean(raw);
+        }
+
+        async function enterRoomState({ roomCode, role, dmName, globalLock, playerRowId, combatState, mapState, spectatorRequests = [], kickedPlayers = [], ambientMeta = {}, isClosed = false, roomLastActive = '' }) {
             cleanupRoomChannel();
             onlineState.connected = true;
             onlineState.roomCode = roomCode;
@@ -8318,7 +8883,10 @@
             onlineState.unreadFeed = 0;
             onlineState.combatState = normalizeCombatState(combatState);
             onlineState.mapState = normalizeMapState(mapState);
-            onlineState.spectatorRequests = Array.isArray(onlineState.spectatorRequests) ? onlineState.spectatorRequests : [];
+            onlineState.spectatorRequests = normalizeSpectatorRequests(spectatorRequests);
+            onlineState.kickedPlayers = normalizeKickedPlayers(kickedPlayers);
+            onlineState.ambientMeta = normalizeAmbientMeta(ambientMeta);
+            onlineState.isClosed = normalizeRoomIsClosed(isClosed);
             onlineState.lastNotifiedTurnKey = '';
             onlineState.realtimeStatus = 'connecting';
             onlineState.lastRoomActiveAt = roomLastActive || '';
@@ -8329,6 +8897,9 @@
             onlineState.feedInitialized = false;
             if (typeof tmapUi !== 'undefined' && mapState) {
                 tmapUi.lastStateJson = JSON.stringify(onlineState.mapState);
+            }
+            if (typeof applyIncomingAmbientMeta === 'function') {
+                applyIncomingAmbientMeta(onlineState.ambientMeta);
             }
             saveRoomSession();
             updateOnlineHeaderUi();
@@ -8402,15 +8973,22 @@
                 try {
                     const { data: room } = await sbClient
                         .from('rooms')
-                        .select('last_active, global_lock, combat_state, spectator_requests')
+                        .select('last_active, global_lock, combat_state, spectator_requests, kicked_players, ambient_meta, is_closed')
                         .eq('code', onlineState.roomCode)
                         .maybeSingle();
                     if (room) {
+                        if (typeof applyIncomingRoomClosed === 'function' && applyIncomingRoomClosed(room.is_closed)) {
+                            return;
+                        }
+                        if (typeof applyIncomingKickedPlayers === 'function' && applyIncomingKickedPlayers(room.kicked_players)) {
+                            return;
+                        }
                         const prevLock = onlineState.globalLock;
                         onlineState.globalLock = onlineState.role === 'spectator' ? true : !!room.global_lock;
                         if (prevLock !== onlineState.globalLock) renderSheet();
                         if (room.combat_state) applyIncomingCombatState(room.combat_state);
-                        if (Array.isArray(room.spectator_requests)) applyIncomingSpectatorRequests(room.spectator_requests);
+                        if (typeof applyIncomingSpectatorRequests === 'function') applyIncomingSpectatorRequests(room.spectator_requests);
+                        if (typeof applyIncomingAmbientMeta === 'function') applyIncomingAmbientMeta(room.ambient_meta);
 
                         const roomLastActive = room.last_active || '';
                         const roomChangedSinceMapSync = !!roomLastActive && roomLastActive !== onlineState.lastMapSyncedAt;
@@ -8462,6 +9040,9 @@
             onlineState.combatState = defaultCombatState();
             onlineState.mapState = null;
             onlineState.spectatorRequests = [];
+            onlineState.kickedPlayers = [];
+            onlineState.ambientMeta = {};
+            onlineState.isClosed = false;
             onlineState.spectatorName = '';
             onlineState.lastNotifiedTurnKey = '';
             onlineState.lastRoomActiveAt = '';
@@ -8578,6 +9159,16 @@
                         if (payload.new.last_active) {
                             onlineState.lastRoomActiveAt = payload.new.last_active;
                         }
+                        if (Object.prototype.hasOwnProperty.call(payload.new, 'is_closed')) {
+                            if (typeof applyIncomingRoomClosed === 'function' && applyIncomingRoomClosed(payload.new.is_closed)) {
+                                return;
+                            }
+                        }
+                        if (Object.prototype.hasOwnProperty.call(payload.new, 'kicked_players')) {
+                            if (typeof applyIncomingKickedPlayers === 'function' && applyIncomingKickedPlayers(payload.new.kicked_players)) {
+                                return;
+                            }
+                        }
                         const prevLock = onlineState.globalLock;
                         onlineState.globalLock = onlineState.role === 'spectator' ? true : !!payload.new.global_lock;
                         if (prevLock !== onlineState.globalLock) {
@@ -8599,8 +9190,13 @@
                             onlineState.lastMapSyncedAt = payload.new.last_active || new Date().toISOString();
                             onlineState.mapDirty = false;
                         }
-                        if (Array.isArray(payload.new.spectator_requests)) {
+                        if (Object.prototype.hasOwnProperty.call(payload.new, 'spectator_requests')) {
                             applyIncomingSpectatorRequests(payload.new.spectator_requests);
+                        }
+                        if (Object.prototype.hasOwnProperty.call(payload.new, 'ambient_meta')) {
+                            if (typeof applyIncomingAmbientMeta === 'function') {
+                                applyIncomingAmbientMeta(payload.new.ambient_meta);
+                            }
                         }
                         if (isDmDashboardOpen()) renderDmDashboard();
                         if (!document.getElementById('dmPanelModal').classList.contains('hidden') && !isUserTypingInModal('dmPanelModal')) {
@@ -8681,6 +9277,11 @@
                     if (!onlineState.connected || onlineState.role !== 'player') return;
                     const p = msg && msg.payload ? msg.payload : null;
                     if (typeof openDmRestOfferModal === 'function') openDmRestOfferModal(p);
+                })
+                .on('broadcast', { event: 'tmap_ping' }, msg => {
+                    if (!onlineState.connected) return;
+                    const p = msg && msg.payload ? msg.payload : null;
+                    if (typeof handleIncomingTmapPing === 'function') handleIncomingTmapPing(p);
                 })
                 .subscribe(status => {
                     if (!onlineState.connected || onlineState.roomCode !== code) return;
@@ -8854,11 +9455,14 @@
             openDmDashboard();
         }
 
+        let dmPanelOpenedFromDashboard = false;
+
         function openDmPanelClassic() {
             if (!onlineState.connected || onlineState.role !== 'dm') {
                 openOnlineModal();
                 return;
             }
+            dmPanelOpenedFromDashboard = typeof isDmDashboardOpen === 'function' && isDmDashboardOpen();
             closeDmDashboard();
             document.getElementById('dmPanelModal').classList.remove('hidden');
             renderDmPanel();
@@ -8867,6 +9471,10 @@
 
         function closeDmPanel() {
             document.getElementById('dmPanelModal').classList.add('hidden');
+            if (dmPanelOpenedFromDashboard && onlineState.connected && onlineState.role === 'dm') {
+                dmPanelOpenedFromDashboard = false;
+                openDmDashboard();
+            }
         }
 
         async function refreshDmPlayers() {
@@ -8921,6 +9529,9 @@
                 p.hp_temp = newTemp;
                 renderDmPanel();
                 if (typeof isDmDashboardOpen === 'function' && isDmDashboardOpen()) renderDmDashboard();
+                if (typeof tmapUi !== 'undefined' && tmapUi.open && typeof renderTmapAll === 'function') renderTmapAll();
+                const initModalEl = document.getElementById('initiativeModal');
+                if (initModalEl && !initModalEl.classList.contains('hidden')) renderInitiativeModal();
                 const sign = delta > 0 ? `+${delta}` : `${delta}`;
                 const tempNote = newTemp !== prevTemp ? ` (Temp ${prevTemp}→${newTemp})` : '';
                 await postFeedEvent('system', `👑 DM جان «${p.char_name}» را تغییر داد (${sign} → ${newHp}/${p.hp_max}${tempNote})`);
@@ -8946,6 +9557,9 @@
                 onlineState.players = onlineState.players.filter(x => String(x.id) !== String(playerId));
                 renderDmPanel();
                 if (typeof isDmDashboardOpen === 'function' && isDmDashboardOpen()) renderDmDashboard();
+                if (typeof tmapUi !== 'undefined' && tmapUi.open && typeof renderTmapAll === 'function') renderTmapAll();
+                const initModalEl = document.getElementById('initiativeModal');
+                if (initModalEl && !initModalEl.classList.contains('hidden')) renderInitiativeModal();
                 showToast('بازیکن حذف شد', 'از لیست میز خارج شد', '✓', 'gold');
             } catch (err) {
                 showToast('خطای حذف بازیکن', (err && err.message) || 'ناموفق', '✕', 'nat1');
@@ -9581,6 +10195,10 @@
             if (!document.getElementById('initiativeModal').classList.contains('hidden') && !isUserTypingInModal('initiativeModal')) {
                 renderInitiativeModal();
             }
+            if (typeof tmapUi !== 'undefined' && tmapUi.open && typeof renderTmapCanvas === 'function') {
+                renderTmapCanvas();
+                if (typeof ensureTmapAnimLoop === 'function') ensureTmapAnimLoop();
+            }
             checkAndNotifyMyTurn(next);
         }
 
@@ -9595,8 +10213,9 @@
             if (onlineState.role === 'player') {
                 const myToken = getOrCreateToken(PLAYER_TOKEN_KEY, 'pl');
                 if (current.id === myToken) {
+                    if (typeof resetActionEconomy === 'function') resetActionEconomy(true);
                     playTurnAlertChime();
-                    showToast('⚔️ نوبت توست!', `راند ${cs.round} — ${current.name}، حرکتت را انجام بده!`, 'نوبت تو', 'nat20', 'my_turn');
+                    showToast('⚔️ نوبت توست!', `راند ${cs.round} — ${current.name}، اکشن‌ها ریست شدند؛ حرکتت را انجام بده!`, 'نوبت تو', 'nat20', 'my_turn');
                 }
             }
         }
@@ -9922,6 +10541,18 @@
                     const avatar = entry.type === 'enemy'
                         ? `<div style="width:36px; height:36px; border-radius:9px; background:rgba(158,27,50,0.35); border:1px solid rgba(225,29,72,0.55); display:flex; align-items:center; justify-content:center; font-size:17px; flex-shrink:0;">👹</div>`
                         : `<div style="width:36px; height:36px; border-radius:9px; overflow:hidden; border:1px solid var(--gold); flex-shrink:0;">${portraitHtml(entry.portrait_url)}</div>`;
+                    const linkedDmEnemy = (isDm && entry.type === 'enemy' && Array.isArray(dmEnemies))
+                        ? dmEnemies.find(e => e.id === entry.id)
+                        : null;
+                    const dmEnemyHpHtml = linkedDmEnemy ? `
+                        <div style="display:flex; align-items:center; gap:4px; flex-wrap:wrap; margin-top:4px;">
+                            <span class="tag tag-penalty mono num-ltr" style="font-size:10px;">HP ${Number(linkedDmEnemy.hp_current) || 0}/${Number(linkedDmEnemy.hp_max) || 0}</span>
+                            <button type="button" class="btn btn-sm btn-ruby mono num-ltr" style="min-height:22px; padding:1px 6px; font-size:10px;" onclick="dmAdjustEnemyHp('${escapeHtml(linkedDmEnemy.id)}', -5)">-5</button>
+                            <button type="button" class="btn btn-sm btn-ruby mono num-ltr" style="min-height:22px; padding:1px 6px; font-size:10px;" onclick="dmAdjustEnemyHp('${escapeHtml(linkedDmEnemy.id)}', -1)">-1</button>
+                            <button type="button" class="btn btn-sm btn-emerald mono num-ltr" style="min-height:22px; padding:1px 6px; font-size:10px;" onclick="dmAdjustEnemyHp('${escapeHtml(linkedDmEnemy.id)}', 1)">+1</button>
+                            <button type="button" class="btn btn-sm btn-emerald mono num-ltr" style="min-height:22px; padding:1px 6px; font-size:10px;" onclick="dmAdjustEnemyHp('${escapeHtml(linkedDmEnemy.id)}', 5)">+5</button>
+                        </div>
+                    ` : '';
                     return `
                         <div class="${rowCls}">
                             <div style="display:flex; align-items:center; gap:9px; min-width:0; flex:1;">
@@ -9934,11 +10565,12 @@
                                     <div class="truncate" style="font-size:13px; font-weight:800; color:${isActive ? (isMe ? '#6ee7b7' : 'var(--gold-bright)') : 'var(--text-main)'};">
                                         ${isActive ? '▶ ' : ''}${escapeHtml(entry.name)}
                                     </div>
-                                    <div style="display:flex; gap:5px; align-items:center; margin-top:2px;">
+                                    <div style="display:flex; gap:5px; align-items:center; margin-top:2px; flex-wrap:wrap;">
                                         <span class="tag ${entry.type === 'enemy' ? 'tag-penalty' : 'tag-high'}" style="font-size:9px;">${entry.type === 'enemy' ? 'دشمن / NPC' : 'بازیکن'}</span>
                                         ${isActive ? `<span class="tag tag-good" style="font-size:9px;">${isMe ? '✨ نوبت توست' : 'نوبت فعلی'}</span>` : ''}
                                         ${renderInitEntryStatusIcons(entry)}
                                     </div>
+                                    ${dmEnemyHpHtml}
                                 </div>
                             </div>
                             ${isDm ? `
@@ -10907,6 +11539,7 @@
             if (!e) return;
             e.hp_current = Math.max(0, Math.min(Number(e.hp_max) || 999, (Number(e.hp_current) || 0) + delta));
             saveDmEnemies();
+            if (typeof syncEnemyHpToMapAndInit === 'function') syncEnemyHpToMapAndInit(e);
             if (!document.getElementById('dmPanelModal').classList.contains('hidden')) {
                 renderDmPanel();
             }
@@ -11080,10 +11713,16 @@
                                     <label style="font-size:9px; color:var(--text-muted); display:flex; align-items:center; gap:3px;">Init
                                         <input type="number" min="-5" max="40" value="${escapeHtml(e.initiative)}" onchange="dmUpdateEnemyInit('${escapeHtml(e.id)}', this.value)" class="field mono" style="width:44px; min-height:28px; padding:2px 4px; text-align:center; font-size:12px;">
                                     </label>
-                                    <button type="button" class="btn btn-sm btn-emerald" style="min-height:28px; padding:2px 7px; font-size:10px;" onclick="dmPushEnemyToInit('${escapeHtml(e.id)}')" title="ارسال نام و نوبت به لیست مبارزه (بدون HP/AC)">⚔️ نوبت</button>
+                                    <button type="button" class="btn btn-sm btn-emerald" style="min-height:28px; padding:2px 7px; font-size:10px;" onclick="dmDeployEnemyToCombat('${escapeHtml(e.id)}')" title="افزودن یک‌کلیکی به نوبت‌دهی و نقشه تاکتیکی">⚔️🗺️ نبرد+نقشه</button>
                                     <button type="button" class="btn btn-sm btn-surface" style="min-height:28px; padding:2px 7px; font-size:10px; color:var(--text-dim);" onclick="dmRemoveEnemy('${escapeHtml(e.id)}')" title="حذف">✕</button>
                                 </div>
                             </div>
+                            ${Array.isArray(e.attacks) && e.attacks.length ? `
+                                <div style="display:flex; flex-wrap:wrap; gap:4px; align-items:center;">
+                                    ${e.speed ? `<span class="tag mono num-ltr" style="font-size:9.5px;">🏃 ${escapeHtml(e.speed)}</span>` : ''}
+                                    ${e.attacks.map((atk, aIdx) => `<button type="button" class="enemy-atk-chip" onclick="dmRollEnemyAttack('${escapeHtml(e.id)}', ${aIdx})" title="کلیک برای پرتاب حمله و آسیب مخفی DM">⚔️ ${escapeHtml(atk.name)} <span class="mono num-ltr">(${escapeHtml(atk.hit)} / ${escapeHtml(atk.dmg)})</span></button>`).join('')}
+                                </div>
+                            ` : ''}
                             <div>
                                 <div style="display:flex; justify-content:space-between; font-size:10px; margin-bottom:3px;">
                                     <span style="color:#fda4af;">${dead ? 'شکست‌خورده' : 'جان دشمن (مخفی)'}</span>
@@ -11111,10 +11750,11 @@
                     <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
                         <strong style="font-size:12px; color:#fecdd3;">👹 ردیاب خصوصی دشمنان و NPCها (${dmEnemies.length})</strong>
                         <div style="display:flex; gap:5px; flex-wrap:wrap;">
-                            ${dmEnemies.length ? `<button type="button" class="btn btn-sm btn-gold" style="min-height:28px; padding:3px 9px; font-size:10px;" onclick="dmPushAllEnemiesToInit()">⚔️ افزودن همه به نوبت</button>` : ''}
+                            ${dmEnemies.length ? `<button type="button" class="btn btn-sm btn-gold" style="min-height:28px; padding:3px 9px; font-size:10px;" onclick="dmDeployAllEnemiesToCombat()">⚔️🗺️ همه به نبرد و نقشه</button>` : ''}
                             <button type="button" class="btn btn-sm ${dmConfirmClearEnemies ? 'btn-ruby' : 'btn-surface'}" style="min-height:28px; padding:3px 9px; font-size:10px;" onclick="dmClearAllEnemies()">${dmConfirmClearEnemies ? 'تایید پاک کردن همه؟' : '🗑️ پاک کردن همه'}</button>
                         </div>
                     </div>
+                    ${typeof renderDmBestiaryDrawerHtml === 'function' ? renderDmBestiaryDrawerHtml('panel') : ''}
                     <div style="display:flex; flex-wrap:wrap; gap:4px; align-items:center;">
                         <span style="font-size:10px; color:var(--text-muted);">قالب سریع:</span>
                         <button type="button" class="btn btn-sm btn-surface" style="min-height:26px; padding:2px 7px; font-size:10px;" onclick="dmFillEnemyTemplate('گابلین', 7, 15, 'حمله: +4 / 1d6+2')">گابلین</button>
@@ -11300,7 +11940,12 @@
             listEl.innerHTML = sorted.map(sp => {
                 const lvlBadge = sp.level === 0 ? 'Cantrip' : `سطح ${sp.level}`;
                 const concBadge = sp.concentration ? `<span class="tag" style="font-size:9px; background:rgba(124,58,237,0.3); border-color:#c084fc; color:#f3e8ff;">🧠 C</span>` : '';
-                const dmgTag = sp.damage ? `<span class="tag tag-high mono" style="font-size:9px;">${escapeHtml(sp.damage)} ${escapeHtml(sp.damageType || '')}</span>` : '';
+                const hasDmgDice = !!(sp.damage && /\d+\s*d\s*\d+/i.test(String(sp.damage)));
+                const dmgTag = sp.damage
+                    ? (hasDmgDice
+                        ? `<button type="button" class="tag tag-high mono num-ltr spell-dmg-roll-btn" style="font-size:10px; padding:3px 7px;" onclick="rollSpellDamage('${escapeHtml(sp.id)}')" title="کلیک برای پرتاب تاس جادو">🎲 ${escapeHtml(sp.damage)} ${escapeHtml(sp.damageType || '')}</button>`
+                        : `<span class="tag tag-high mono num-ltr" style="font-size:9px;">${escapeHtml(sp.damage)} ${escapeHtml(sp.damageType || '')}</span>`)
+                    : '';
                 const saveTag = sp.saveStat ? `<span class="tag tag-neutral mono" style="font-size:9px;">نجات ${escapeHtml(sp.saveStat)} DC ${info.saveDC}</span>` : '';
                 return `
                     <div class="spell-row">
@@ -11438,8 +12083,83 @@
             showToast('✨ جادوی اختصاصی ثبت شد', `${fa} (سطح ${level}) به کتابچه اضافه شد`, '📖', 'nat20');
         }
 
-        function castKnownSpell(spellId) {
+        let pendingUpcastSpellId = null;
+
+        function scaleFormulaForUpcast(dmgRaw, extraLevels) {
+            const raw = String(dmgRaw || '').trim();
+            if (!raw || !extraLevels || extraLevels <= 0) return raw;
+            const parsed = parseDamageFormula(raw);
+            const m = parsed.match(/^(\d+)d(\d+)([+-]\d+)?$/i);
+            if (!m) return raw;
+            const newCount = Number(m[1]) + extraLevels;
+            const sides = m[2];
+            const mod = m[3] || '';
+            return `${newCount}d${sides}${mod}`;
+        }
+
+        function closeSpellUpcastModal() {
+            pendingUpcastSpellId = null;
+            const m = document.getElementById('spellUpcastModal');
+            if (m) m.classList.add('hidden');
+        }
+
+        function openSpellUpcastModal(spellId) {
+            const c = getActiveChar();
+            const sp = getCharKnownSpells(c).find(s => s.id === spellId);
+            if (!sp || sp.level <= 0) return;
+            const slots = (c.combat.spellSlots || [])
+                .map((s, idx) => ({ s, idx, avail: Math.max(0, (Number(s.max) || 0) - (Number(s.used) || 0)) }))
+                .filter(x => x.s.level >= sp.level)
+                .sort((a, b) => a.s.level - b.s.level);
+            const hasAnyAvail = slots.some(x => x.avail > 0);
+            if (!hasAnyAvail) {
+                showToast('اسلات جادو کافی نیست!', `اسلات سطح ${sp.level} یا بالاتر خالی نداری — استراحت کن یا «⚡ خودکار کلاس» را بزن.`, '✕', 'nat1');
+                return;
+            }
+            pendingUpcastSpellId = spellId;
+            const titleEl = document.getElementById('spellUpcastTitle');
+            const subEl = document.getElementById('spellUpcastSub');
+            const bodyEl = document.getElementById('spellUpcastBody');
+            if (titleEl) titleEl.textContent = `✨ اجرای ${sp.fa} (${sp.en})`;
+            if (subEl) subEl.textContent = `سطح پایه: ${sp.level}${sp.concentration ? ' • 🧠 تمرکز' : ''} — سطح اسلات مصرفی را انتخاب کن:`;
+            if (bodyEl) {
+                bodyEl.innerHTML = slots.map(x => {
+                    const extra = x.s.level - sp.level;
+                    const upcastFormula = (sp.damage && extra > 0) ? scaleFormulaForUpcast(sp.damage, extra) : (sp.damage ? parseDamageFormula(sp.damage) : '');
+                    const upcastTag = extra > 0
+                        ? `<span class="tag tag-good mono" style="font-size:10px;">⚡ Upcast +${extra}${upcastFormula ? ` (${escapeHtml(upcastFormula)})` : ''}</span>`
+                        : `<span class="tag tag-neutral mono" style="font-size:10px;">سطح پایه${upcastFormula ? ` (${escapeHtml(upcastFormula)})` : ''}</span>`;
+                    return `
+                        <button type="button" class="upcast-slot-btn ${extra > 0 ? 'upcast-boost' : ''}" data-upcast-level="${x.s.level}" ${x.avail <= 0 ? 'disabled' : ''} onclick="executeCastKnownSpell('${escapeHtml(sp.id)}', ${x.s.level})">
+                            <div style="display:flex; flex-direction:column; gap:3px;">
+                                <strong style="font-size:13px; color:${extra > 0 ? 'var(--gold-bright)' : '#e9d5ff'};">اسلات سطح ${x.s.level}</strong>
+                                <div style="display:flex; gap:5px; align-items:center; flex-wrap:wrap;">${upcastTag}</div>
+                            </div>
+                            <span class="tag ${x.avail > 0 ? 'tag-good' : 'tag-penalty'} mono num-ltr" style="font-size:11px;">${x.avail}/${x.s.max} خالی</span>
+                        </button>
+                    `;
+                }).join('');
+            }
+            if (typeof playUiOpenSfx === 'function') playUiOpenSfx();
+            const m = document.getElementById('spellUpcastModal');
+            if (m) m.classList.remove('hidden');
+        }
+
+        function castKnownSpell(spellId, forcedSlotLevel = null) {
             if (typeof blockSpectatorAction === 'function' && blockSpectatorAction()) return;
+            const c = getActiveChar();
+            const sp = getCharKnownSpells(c).find(s => s.id === spellId);
+            if (!sp) return;
+            if (sp.level > 0 && forcedSlotLevel === null) {
+                openSpellUpcastModal(spellId);
+                return;
+            }
+            executeCastKnownSpell(spellId, forcedSlotLevel);
+        }
+
+        function executeCastKnownSpell(spellId, chosenSlotLevel = null) {
+            if (typeof blockSpectatorAction === 'function' && blockSpectatorAction()) return;
+            closeSpellUpcastModal();
             const c = getActiveChar();
             const sp = getCharKnownSpells(c).find(s => s.id === spellId);
             if (!sp) return;
@@ -11448,17 +12168,21 @@
             let usedSlotIdx = -1;
             if (sp.level > 0) {
                 const slots = c.combat.spellSlots || [];
-                // Find lowest available slot >= sp.level
                 const candidates = slots
                     .map((s, idx) => ({ s, idx }))
                     .filter(x => x.s.level >= sp.level && (x.s.max - x.s.used) > 0)
                     .sort((a, b) => a.s.level - b.s.level);
 
-                if (!candidates.length) {
-                    showToast('اسلات جادو کافی نیست!', `اسلات سطح ${sp.level} یا بالاتر خالی نداری — استراحت کن یا «⚡ خودکار کلاس» را بزن.`, '✕', 'nat1');
+                let picked = null;
+                if (chosenSlotLevel !== null) {
+                    picked = candidates.find(x => x.s.level === Number(chosenSlotLevel)) || null;
+                } else {
+                    picked = candidates[0] || null;
+                }
+                if (!picked) {
+                    showToast('اسلات جادو کافی نیست!', `اسلات سطح ${chosenSlotLevel || sp.level} خالی نداری — استراحت کن یا «⚡ خودکار کلاس» را بزن.`, '✕', 'nat1');
                     return;
                 }
-                const picked = candidates[0];
                 picked.s.used = Math.min(picked.s.max, picked.s.used + 1);
                 usedSlotLevel = picked.s.level;
                 usedSlotIdx = picked.idx;
@@ -11473,7 +12197,9 @@
             if (usedSlotIdx >= 0) pulseSpellCrystal(usedSlotIdx);
             schedulePlayerSync();
 
-            const slotNote = sp.level === 0 ? 'Cantrip (رایگان)' : `مصرف اسلات سطح ${usedSlotLevel}`;
+            const extraLevels = sp.level > 0 ? Math.max(0, usedSlotLevel - sp.level) : 0;
+            const upcastNote = extraLevels > 0 ? ` ⚡ Upcast (+${extraLevels})` : '';
+            const slotNote = sp.level === 0 ? 'Cantrip (رایگان)' : `مصرف اسلات سطح ${usedSlotLevel}${upcastNote}`;
             const concNote = sp.concentration ? ' • 🧠 تمرکز فعال شد' : '';
             showToast(`✨ اجرای ${sp.fa}`, `${slotNote}${concNote}`, sp.level === 0 ? '0' : `L${usedSlotLevel}`, 'nat20', 'cast_spell');
 
@@ -11483,12 +12209,30 @@
 
             // Trigger 3D Dice automatically when spell has attack or damage/heal dice
             const info = getCharSpellcastingInfo(c);
+            const effectiveDmg = sp.damage ? scaleFormulaForUpcast(sp.damage, extraLevels) : '';
             if (sp.rollType === 'attack') {
-                triggerRoll(`حمله: ${sp.fa} (${sp.en})`, info.attackBonus, '1d20');
-            } else if (sp.rollType === 'heal' && sp.damage) {
-                triggerRoll(`درمان: ${sp.fa}`, info.mod, sp.damage);
-            } else if (sp.damage && /^\d+d\d+/i.test(sp.damage.trim())) {
-                triggerRoll(`اثر جادو: ${sp.fa}`, 0, sp.damage.trim());
+                triggerRoll(`حمله: ${sp.fa} (${sp.en})${upcastNote}`, info.attackBonus, '1d20', null, effectiveDmg ? {
+                    attackName: sp.fa + upcastNote,
+                    damageRaw: effectiveDmg
+                } : null);
+            } else if (sp.rollType === 'heal' && effectiveDmg) {
+                triggerRoll(`درمان: ${sp.fa}${upcastNote}`, info.mod, parseDamageFormula(effectiveDmg));
+            } else if (effectiveDmg && /\d+\s*d\s*\d+/i.test(String(effectiveDmg))) {
+                triggerRoll(`اثر جادو: ${sp.fa}${upcastNote}`, 0, parseDamageFormula(effectiveDmg));
+            }
+        }
+
+        function rollSpellDamage(spellId) {
+            if (typeof blockSpectatorAction === 'function' && blockSpectatorAction()) return;
+            const c = getActiveChar();
+            const sp = getCharKnownSpells(c).find(s => s.id === spellId);
+            if (!sp || !sp.damage) return;
+            const info = getCharSpellcastingInfo(c);
+            const cleanDmg = parseDamageFormula(sp.damage);
+            if (sp.rollType === 'heal') {
+                triggerRoll(`درمان جادو: ${sp.fa}`, info.mod, cleanDmg);
+            } else {
+                triggerRoll(`آسیب جادو: ${sp.fa}`, 0, cleanDmg);
             }
         }
 
@@ -12459,7 +13203,7 @@
         const tmapUi = {
             open: false,
             bound: false,
-            tool: 'move', // 'move' | 'ruler' | 'pan' | 'fog_hide' | 'fog_reveal'
+            tool: 'move', // 'move' | 'ruler' | 'pan' | 'fog_hide' | 'fog_reveal' | 'aoe_circle' | 'aoe_cone' | 'aoe_line'
             zoom: 1,
             panX: 0,
             panY: 0,
@@ -12475,6 +13219,13 @@
             panOriginY: 0,
             rulerStart: null,
             rulerEnd: null,
+            aoeStart: null,
+            aoeEnd: null,
+            pings: [],
+            animRafId: null,
+            longPressTimer: null,
+            longPressStart: null,
+            longPressFired: false,
             paintingFog: false,
             fogDirty: false,
             clearConfirmAt: 0,
@@ -12493,7 +13244,8 @@
                 gridVisible: true,
                 fogEnabled: false,
                 fogCells: [],
-                tokens: []
+                tokens: [],
+                aoes: []
             };
         }
 
@@ -12511,11 +13263,24 @@
                 size: [1, 2, 3].includes(Number(t.size)) ? Number(t.size) : 1,
                 color: typeof t.color === 'string' && t.color ? t.color : (TMAP_TOKEN_COLORS[t.type] || '#10b981'),
                 hidden: !!t.hidden,
-                ownerToken: String(t.ownerToken || '')
+                ownerToken: String(t.ownerToken || ''),
+                enemyId: String(t.enemyId || ''),
+                hpCurrent: t.hpCurrent !== undefined && t.hpCurrent !== null && Number.isFinite(Number(t.hpCurrent)) ? Number(t.hpCurrent) : null,
+                hpMax: t.hpMax !== undefined && t.hpMax !== null && Number.isFinite(Number(t.hpMax)) ? Number(t.hpMax) : null
             })) : [];
             const fogCells = Array.isArray(raw.fogCells)
                 ? [...new Set(raw.fogCells.filter(c => typeof c === 'string' && /^\d+,\d+$/.test(c)))]
                 : [];
+            const aoes = Array.isArray(raw.aoes) ? raw.aoes.slice(0, 12).map(a => ({
+                id: String(a.id || ('aoe_' + Math.random().toString(36).slice(2, 7))),
+                type: ['circle', 'cone', 'line'].includes(a.type) ? a.type : 'circle',
+                x: Number.isFinite(Number(a.x)) ? Number(a.x) : 0,
+                y: Number.isFinite(Number(a.y)) ? Number(a.y) : 0,
+                tx: Number.isFinite(Number(a.tx)) ? Number(a.tx) : (Number(a.x) || 0) + 1,
+                ty: Number.isFinite(Number(a.ty)) ? Number(a.ty) : (Number(a.y) || 0),
+                radiusFt: Math.max(5, Math.min(60, Number(a.radiusFt) || (a.type === 'cone' ? 15 : a.type === 'line' ? 30 : 20))),
+                color: typeof a.color === 'string' && a.color ? a.color : ''
+            })) : [];
             return {
                 bg: typeof raw.bg === 'string' ? raw.bg : 'preset:dungeon',
                 cols,
@@ -12523,7 +13288,8 @@
                 gridVisible: raw.gridVisible !== false,
                 fogEnabled: !!raw.fogEnabled,
                 fogCells,
-                tokens
+                tokens,
+                aoes
             };
         }
 
@@ -12621,6 +13387,7 @@
             syncTmapUiControls();
             resizeTmapCanvas();
             renderTmapAll();
+            if (typeof ensureTmapAnimLoop === 'function') ensureTmapAnimLoop();
             if (onlineState.connected && (onlineState.mapDirty || !onlineState.lastMapSyncedAt) && typeof fetchRoomMapState === 'function') {
                 fetchRoomMapState();
             }
@@ -12635,6 +13402,10 @@
             tmapUi.panning = false;
             tmapUi.rulerStart = null;
             tmapUi.rulerEnd = null;
+            tmapUi.aoeStart = null;
+            tmapUi.aoeEnd = null;
+            if (tmapUi.longPressTimer) { clearTimeout(tmapUi.longPressTimer); tmapUi.longPressTimer = null; }
+            if (tmapUi.animRafId) { cancelAnimationFrame(tmapUi.animRafId); tmapUi.animRafId = null; }
         }
 
         function toggleTmapPanel(which) {
@@ -12654,13 +13425,15 @@
             tmapUi.tool = tool;
             tmapUi.rulerStart = null;
             tmapUi.rulerEnd = null;
+            tmapUi.aoeStart = null;
+            tmapUi.aoeEnd = null;
             document.querySelectorAll('[data-tmap-tool]').forEach(btn => {
                 btn.classList.toggle('active', btn.getAttribute('data-tmap-tool') === tool);
             });
             const canvas = document.getElementById('tacticalMapCanvas');
             if (canvas) {
                 canvas.classList.remove('mode-ruler', 'mode-fog');
-                if (tool === 'ruler') canvas.classList.add('mode-ruler');
+                if (tool === 'ruler' || (tool && tool.startsWith('aoe_'))) canvas.classList.add('mode-ruler');
                 if (tool === 'fog_hide' || tool === 'fog_reveal') canvas.classList.add('mode-fog');
             }
             updateTmapHudBadge();
@@ -12684,6 +13457,7 @@
             show('tmapFogClearAllBtn', isDm && st.fogEnabled);
             show('tmapImportPlayersBtn', isDm && onlineState.connected && onlineState.players.length > 0);
             show('tmapImportEnemiesBtn', isDm && Array.isArray(dmEnemies) && dmEnemies.length > 0);
+            show('tmapClearAoeBtn', Array.isArray(st.aoes) && st.aoes.length > 0);
             if (!isDm) {
                 const sp = document.getElementById('tmapSettingsPanel');
                 if (sp) sp.classList.add('hidden');
@@ -12701,6 +13475,7 @@
             // Selected token bar
             const selBar = document.getElementById('tmapSelectedBar');
             const selToken = st.tokens.find(t => t.id === tmapUi.selectedTokenId);
+            const hpCtrlEl = document.getElementById('tmapSelectedHpControls');
             if (selBar) {
                 if (selToken && (isDm || canMoveTmapToken(selToken))) {
                     selBar.classList.remove('hidden');
@@ -12709,9 +13484,42 @@
                         const hiddenTag = selToken.hidden ? ' (مخفی از بازیکن)' : '';
                         info.textContent = `${selToken.name} • ${selToken.size}×${selToken.size}${hiddenTag}`;
                     }
+                    if (hpCtrlEl) {
+                        let hpCur = null, hpMax = null;
+                        let adjustFn = '';
+                        if (isDm && selToken.enemyId && Array.isArray(dmEnemies)) {
+                            const linkedE = dmEnemies.find(e => e.id === selToken.enemyId);
+                            if (linkedE) {
+                                hpCur = Number(linkedE.hp_current) || 0;
+                                hpMax = Number(linkedE.hp_max) || 1;
+                                adjustFn = `tmapAdjustSelectedTokenHp('${escapeHtml(selToken.id)}', `;
+                            }
+                        } else if (isDm && selToken.ownerToken && onlineState.connected) {
+                            const linkedP = (onlineState.players || []).find(p => p.player_token === selToken.ownerToken);
+                            if (linkedP) {
+                                hpCur = Number(linkedP.hp_current) || 0;
+                                hpMax = Number(linkedP.hp_max) || 1;
+                                adjustFn = `tmapAdjustSelectedTokenHp('${escapeHtml(selToken.id)}', `;
+                            }
+                        }
+                        if (hpCur !== null && adjustFn) {
+                            hpCtrlEl.classList.remove('hidden');
+                            hpCtrlEl.innerHTML = `
+                                <span class="tag tag-penalty mono num-ltr" style="font-size:10.5px;">HP ${hpCur}/${hpMax}</span>
+                                <button type="button" class="btn btn-sm btn-ruby mono num-ltr" style="min-height:26px; padding:1px 7px;" onclick="${adjustFn}-5)">-5</button>
+                                <button type="button" class="btn btn-sm btn-ruby mono num-ltr" style="min-height:26px; padding:1px 7px;" onclick="${adjustFn}-1)">-1</button>
+                                <button type="button" class="btn btn-sm btn-emerald mono num-ltr" style="min-height:26px; padding:1px 7px;" onclick="${adjustFn}1)">+1</button>
+                                <button type="button" class="btn btn-sm btn-emerald mono num-ltr" style="min-height:26px; padding:1px 7px;" onclick="${adjustFn}5)">+5</button>
+                            `;
+                        } else {
+                            hpCtrlEl.classList.add('hidden');
+                            hpCtrlEl.innerHTML = '';
+                        }
+                    }
                     show('tmapToggleHiddenBtn', isDm);
                 } else {
                     selBar.classList.add('hidden');
+                    if (hpCtrlEl) { hpCtrlEl.classList.add('hidden'); hpCtrlEl.innerHTML = ''; }
                 }
             }
             updateTmapHudBadge();
@@ -12726,10 +13534,13 @@
             }
             const st = getActiveMapState();
             if (tmapUi.tool === 'ruler') hud.textContent = '📏 بکش تا فاصله به فوت محاسبه شود';
+            else if (tmapUi.tool === 'aoe_circle') hud.textContent = '🔴 روی نقشه کلیک کن تا دایره 20ft قرار بگیرد';
+            else if (tmapUi.tool === 'aoe_cone') hud.textContent = '🔺 بکش تا جهت مخروط 15ft مشخص شود';
+            else if (tmapUi.tool === 'aoe_line') hud.textContent = '⚡ بکش تا جهت خط 30ft مشخص شود';
             else if (tmapUi.tool === 'fog_hide') hud.textContent = '🌫️ روی خانه‌ها بکش تا مه بکشی';
             else if (tmapUi.tool === 'fog_reveal') hud.textContent = '✨ روی خانه‌های مه‌آلود بکش تا باز شوند';
             else if (tmapUi.tool === 'pan') hud.textContent = '✋ نقشه را بکش تا جابه‌جا شود';
-            else hud.textContent = `شبکه ${st.cols}×${st.rows} • هر خانه = 5 ft`;
+            else hud.textContent = `شبکه ${st.cols}×${st.rows} • هر خانه = 5 ft • راست‌کلیک/نگه‌داشتن = Ping 📍`;
         }
 
         function adjustTmapZoom(delta) {
@@ -12866,14 +13677,21 @@
             const existingOwners = new Set(st.tokens.map(t => t.ownerToken).filter(Boolean));
             const nextTokens = [...st.tokens];
             let added = 0;
+            const perRow = Math.max(1, Math.floor((st.cols - 1) / 2));
+            let spawnSlot = 0;
             onlineState.players.forEach((p, idx) => {
                 if (p.player_token && existingOwners.has(p.player_token)) return;
+                const colStep = spawnSlot % perRow;
+                const rowStep = Math.floor(spawnSlot / perRow);
+                const tx = Math.min(st.cols - 1, 1 + colStep * 2);
+                const ty = Math.max(0, st.rows - 2 - rowStep * 2);
+                spawnSlot++;
                 nextTokens.push({
                     id: 'tk_p_' + (p.id || idx) + '_' + Date.now().toString(36).slice(-3),
                     name: String(p.char_name || 'بازیکن').slice(0, 28),
                     type: 'hero',
-                    x: Math.min(st.cols - 1, 1 + (idx % Math.max(1, st.cols - 2))),
-                    y: Math.max(0, st.rows - 2),
+                    x: tx,
+                    y: ty,
                     size: 1,
                     color: TMAP_TOKEN_COLORS.hero,
                     hidden: false,
@@ -12881,41 +13699,81 @@
                 });
                 added++;
             });
+            const importBtn = document.getElementById('tmapImportPlayersBtn');
+            if (importBtn) {
+                importBtn.classList.remove('active', 'btn-gold');
+                importBtn.blur();
+            }
             if (added === 0) {
                 showToast('همه روی نقشه هستند', 'مهره بازیکنان قبلاً اضافه شده است', '✓', 'gold');
                 return;
             }
             persistMapState({ ...st, tokens: nextTokens });
-            showToast('بازیکنان اضافه شدند', `${added} مهره قهرمان روی نقشه قرار گرفت`, '👥', 'nat20');
+            showToast('بازیکنان اضافه شدند', `${added} مهره قهرمان با فاصله استاندارد روی نقشه قرار گرفت`, '👥', 'nat20');
         }
 
         function tmapImportDmEnemies() {
             if (!isTmapDmControl() || !Array.isArray(dmEnemies) || dmEnemies.length === 0) return;
             const st = getActiveMapState();
+            const existingEnemyIds = new Set(st.tokens.map(t => t.enemyId).filter(Boolean));
             const existingNames = new Set(st.tokens.filter(t => t.type === 'enemy').map(t => t.name));
             const nextTokens = [...st.tokens];
             let added = 0;
+            const perRow = Math.max(1, Math.floor((st.cols - 1) / 2));
+            let spawnSlot = st.tokens.filter(t => t.type === 'enemy').length;
             dmEnemies.forEach((e, idx) => {
-                if (existingNames.has(e.name)) return;
+                if ((e.id && existingEnemyIds.has(e.id)) || existingNames.has(e.name)) return;
+                const colStep = spawnSlot % perRow;
+                const rowStep = Math.floor(spawnSlot / perRow);
+                const tx = Math.min(st.cols - 1, 1 + colStep * 2);
+                const ty = Math.min(st.rows - 1, 1 + rowStep * 2);
+                spawnSlot++;
                 nextTokens.push({
-                    id: 'tk_e_' + idx + '_' + Date.now().toString(36).slice(-3),
+                    id: 'tk_e_' + (e.id || idx) + '_' + Date.now().toString(36).slice(-3),
                     name: String(e.name || 'دشمن').slice(0, 28),
                     type: 'enemy',
-                    x: Math.min(st.cols - 1, 1 + (idx % Math.max(1, st.cols - 2))),
-                    y: 1,
-                    size: 1,
+                    x: tx,
+                    y: ty,
+                    size: [1, 2, 3].includes(Number(e.size)) ? Number(e.size) : 1,
                     color: TMAP_TOKEN_COLORS.enemy,
                     hidden: false,
-                    ownerToken: ''
+                    ownerToken: '',
+                    enemyId: String(e.id || ''),
+                    hpCurrent: Number(e.hp_current) || 0,
+                    hpMax: Math.max(1, Number(e.hp_max) || 1)
                 });
                 added++;
             });
+            const btn = document.getElementById('tmapImportEnemiesBtn');
+            if (btn) btn.blur();
             if (added === 0) {
                 showToast('همه دشمنان روی نقشه هستند', 'مهره دشمنان قبلاً اضافه شده است', '✓', 'gold');
                 return;
             }
             persistMapState({ ...st, tokens: nextTokens });
-            showToast('دشمنان اضافه شدند', `${added} مهره دشمن روی نقشه قرار گرفت`, '👹', 'nat20');
+            showToast('دشمنان اضافه شدند', `${added} مهره دشمن با لینک زنده HP روی نقشه قرار گرفت`, '👹', 'nat20');
+        }
+
+        function tmapClearAllAoes() {
+            const st = getActiveMapState();
+            if (!Array.isArray(st.aoes) || !st.aoes.length) return;
+            persistMapState({ ...st, aoes: [] });
+            showToast('🧹 شابلون‌ها پاک شد', 'تمام الگوهای AoE از نقشه حذف شدند', '✓', 'gold');
+        }
+
+        function tmapAdjustSelectedTokenHp(tokenId, delta) {
+            if (!isTmapDmControl()) return;
+            const st = getActiveMapState();
+            const tok = st.tokens.find(t => t.id === tokenId);
+            if (!tok) return;
+            if (tok.enemyId) {
+                dmAdjustEnemyHp(tok.enemyId, delta);
+                return;
+            }
+            if (tok.ownerToken && onlineState.connected) {
+                const p = (onlineState.players || []).find(pl => pl.player_token === tok.ownerToken);
+                if (p) dmAdjustPlayerHp(p.id, delta);
+            }
         }
 
         function toggleSelectedTmapTokenHidden() {
@@ -13104,6 +13962,106 @@
             ctx.strokeRect(geo.originX, geo.originY, geo.boardW, geo.boardH);
 
             const fogSet = new Set(st.fogEnabled ? st.fogCells : []);
+            const nowMs = Date.now();
+            const pulseT = 0.5 + 0.5 * Math.sin(nowMs / 260);
+            const activeCs = typeof normalizeCombatState === 'function' ? normalizeCombatState(onlineState.combatState) : { active: false, entries: [], turn_index: 0 };
+            const activeCombatant = (activeCs.active && activeCs.entries.length > 0) ? activeCs.entries[activeCs.turn_index] : null;
+
+            // Draw Persisted AoE Templates + Live AoE Preview
+            const drawAoeTemplate = (aoe, isPreview = false) => {
+                if (!aoe) return;
+                const ax = geo.originX + (aoe.x + 0.5) * geo.cell;
+                const ay = geo.originY + (aoe.y + 0.5) * geo.cell;
+                const bx = geo.originX + ((aoe.tx != null ? aoe.tx : aoe.x + 1) + 0.5) * geo.cell;
+                const by = geo.originY + ((aoe.ty != null ? aoe.ty : aoe.y) + 0.5) * geo.cell;
+                ctx.save();
+                ctx.globalAlpha = isPreview ? 0.85 : 0.72;
+                if (aoe.type === 'circle') {
+                    const radPx = ((aoe.radiusFt || 20) / 5) * geo.cell;
+                    const grad = ctx.createRadialGradient(ax, ay, radPx * 0.1, ax, ay, radPx);
+                    grad.addColorStop(0, 'rgba(251, 146, 60, 0.42)');
+                    grad.addColorStop(0.7, 'rgba(225, 29, 72, 0.28)');
+                    grad.addColorStop(1, 'rgba(225, 29, 72, 0.08)');
+                    ctx.fillStyle = grad;
+                    ctx.strokeStyle = '#fb923c';
+                    ctx.lineWidth = 2.2;
+                    if (isPreview) ctx.setLineDash([6, 4]);
+                    ctx.beginPath();
+                    ctx.arc(ax, ay, radPx, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.stroke();
+                    ctx.setLineDash([]);
+                    ctx.fillStyle = '#fff6d6';
+                    ctx.font = '800 11px sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(`🔴 ${aoe.radiusFt || 20} ft`, ax, ay);
+                } else if (aoe.type === 'cone') {
+                    const lenPx = ((aoe.radiusFt || 15) / 5) * geo.cell;
+                    const ang = (bx === ax && by === ay) ? 0 : Math.atan2(by - ay, bx - ax);
+                    const halfSpread = Math.atan(0.5); // 5e 53.13 deg cone (width = length)
+                    const grad = ctx.createRadialGradient(ax, ay, 4, ax, ay, lenPx);
+                    grad.addColorStop(0, 'rgba(245, 158, 11, 0.55)');
+                    grad.addColorStop(1, 'rgba(239, 68, 68, 0.18)');
+                    ctx.fillStyle = grad;
+                    ctx.strokeStyle = '#fbbf24';
+                    ctx.lineWidth = 2.2;
+                    if (isPreview) ctx.setLineDash([6, 4]);
+                    ctx.beginPath();
+                    ctx.moveTo(ax, ay);
+                    ctx.arc(ax, ay, lenPx, ang - halfSpread, ang + halfSpread);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.stroke();
+                    ctx.setLineDash([]);
+                    const lx = ax + Math.cos(ang) * lenPx * 0.62;
+                    const ly = ay + Math.sin(ang) * lenPx * 0.62;
+                    ctx.fillStyle = '#fef3c7';
+                    ctx.font = '800 11px sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(`🔺 ${aoe.radiusFt || 15} ft`, lx, ly);
+                } else if (aoe.type === 'line') {
+                    const rawDist = Math.hypot(bx - ax, by - ay);
+                    const minLen = ((aoe.radiusFt || 30) / 5) * geo.cell;
+                    const lenPx = Math.max(minLen, rawDist);
+                    const ang = rawDist < 4 ? 0 : Math.atan2(by - ay, bx - ax);
+                    const halfW = geo.cell * 0.5;
+                    ctx.translate(ax, ay);
+                    ctx.rotate(ang);
+                    const grad = ctx.createLinearGradient(0, 0, lenPx, 0);
+                    grad.addColorStop(0, 'rgba(56, 189, 248, 0.45)');
+                    grad.addColorStop(1, 'rgba(139, 92, 246, 0.28)');
+                    ctx.fillStyle = grad;
+                    ctx.strokeStyle = '#38bdf8';
+                    ctx.lineWidth = 2.2;
+                    if (isPreview) ctx.setLineDash([6, 4]);
+                    ctx.fillRect(0, -halfW, lenPx, halfW * 2);
+                    ctx.strokeRect(0, -halfW, lenPx, halfW * 2);
+                    ctx.setLineDash([]);
+                    ctx.fillStyle = '#e0f2fe';
+                    ctx.font = '800 11px sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    const shownFt = Math.max(5, Math.round((lenPx / geo.cell) * 5));
+                    ctx.fillText(`⚡ ${shownFt} ft`, lenPx * 0.5, 0);
+                }
+                ctx.restore();
+            };
+
+            (st.aoes || []).forEach(a => drawAoeTemplate(a, false));
+            if (tmapUi.aoeStart && tmapUi.tool && tmapUi.tool.startsWith('aoe_')) {
+                const aType = tmapUi.tool.replace('aoe_', '');
+                const endPt = tmapUi.aoeEnd || { x: tmapUi.aoeStart.x + 1, y: tmapUi.aoeStart.y };
+                drawAoeTemplate({
+                    type: aType,
+                    x: tmapUi.aoeStart.x,
+                    y: tmapUi.aoeStart.y,
+                    tx: endPt.x,
+                    ty: endPt.y,
+                    radiusFt: aType === 'cone' ? 15 : aType === 'line' ? 30 : 20
+                }, true);
+            }
 
             // Draw Tokens
             st.tokens.forEach(tok => {
@@ -13119,8 +14077,45 @@
                     : geo.originY + (tok.y + tok.size * 0.5) * geo.cell;
                 const rad = Math.max(10, geo.cell * tok.size * 0.42);
 
+                // Determine if this token has the active turn in Combat Tracker
+                const isActiveTurn = !!(activeCombatant && (
+                    (tok.enemyId && tok.enemyId === activeCombatant.id) ||
+                    (tok.ownerToken && tok.ownerToken === activeCombatant.id) ||
+                    (tok.name && activeCombatant.name && tok.name.trim() === activeCombatant.name.trim())
+                ));
+
+                // Resolve live HP for synced mini-bar (DM sees all; players see heroes only)
+                let liveHpCur = null, liveHpMax = null;
+                if (tok.type === 'hero' && tok.ownerToken && onlineState.connected) {
+                    const lp = (onlineState.players || []).find(pl => pl.player_token === tok.ownerToken);
+                    if (lp) { liveHpCur = Number(lp.hp_current) || 0; liveHpMax = Math.max(1, Number(lp.hp_max) || 1); }
+                } else if (isDm && tok.enemyId && Array.isArray(dmEnemies)) {
+                    const le = dmEnemies.find(en => en.id === tok.enemyId);
+                    if (le) { liveHpCur = Number(le.hp_current) || 0; liveHpMax = Math.max(1, Number(le.hp_max) || 1); }
+                    else if (tok.hpMax) { liveHpCur = Number(tok.hpCurrent) || 0; liveHpMax = Math.max(1, Number(tok.hpMax) || 1); }
+                }
+
                 ctx.save();
                 if (tok.hidden) ctx.globalAlpha = 0.52;
+
+                // Active Turn Luminous Golden Halo!
+                if (isActiveTurn) {
+                    const haloRad = rad + 6 + pulseT * 5;
+                    const haloGrad = ctx.createRadialGradient(px, py, rad * 0.8, px, py, haloRad + 5);
+                    haloGrad.addColorStop(0, 'rgba(240, 201, 110, 0.58)');
+                    haloGrad.addColorStop(0.7, 'rgba(245, 158, 11, 0.25)');
+                    haloGrad.addColorStop(1, 'rgba(240, 201, 110, 0)');
+                    ctx.fillStyle = haloGrad;
+                    ctx.beginPath();
+                    ctx.arc(px, py, haloRad + 5, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.strokeStyle = `rgba(255, 236, 170, ${0.65 + pulseT * 0.35})`;
+                    ctx.lineWidth = 2.8;
+                    ctx.beginPath();
+                    ctx.arc(px, py, rad + 4 + pulseT * 2.5, 0, Math.PI * 2);
+                    ctx.stroke();
+                }
 
                 // Shadow
                 ctx.fillStyle = 'rgba(0,0,0,0.45)';
@@ -13129,7 +14124,8 @@
                 ctx.fill();
 
                 // Token body
-                ctx.fillStyle = tok.color || '#10b981';
+                const isDefeated = liveHpCur !== null && liveHpCur <= 0;
+                ctx.fillStyle = isDefeated ? '#3f3f46' : (tok.color || '#10b981');
                 ctx.beginPath();
                 if (tok.type === 'prop') {
                     ctx.rect(px - rad * 0.85, py - rad * 0.85, rad * 1.7, rad * 1.7);
@@ -13140,26 +14136,45 @@
 
                 // Ring
                 const isSel = tmapUi.selectedTokenId === tok.id;
-                ctx.strokeStyle = isSel ? '#fff6d6' : 'rgba(255,255,255,0.78)';
-                ctx.lineWidth = isSel ? 3 : 1.8;
+                ctx.strokeStyle = isActiveTurn ? '#fff6d6' : (isSel ? '#f0c96e' : 'rgba(255,255,255,0.78)');
+                ctx.lineWidth = isActiveTurn ? 3.2 : (isSel ? 3 : 1.8);
                 ctx.stroke();
 
                 // Initials
-                const shortLabel = tok.name.trim().slice(0, 2).toUpperCase();
+                const shortLabel = isDefeated ? '💀' : tok.name.trim().slice(0, 2).toUpperCase();
                 ctx.fillStyle = '#ffffff';
                 ctx.font = `900 ${Math.max(10, Math.round(rad * 0.72))}px sans-serif`;
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
                 ctx.fillText(shortLabel, px, py + 1);
 
+                // Mini synced HP bar above token
+                if (liveHpCur !== null && liveHpMax > 0) {
+                    const barW = Math.max(24, rad * 1.9);
+                    const barH = 4.5;
+                    const bx0 = px - barW * 0.5;
+                    const by0 = py - rad - 8;
+                    const hpRatio = Math.max(0, Math.min(1, liveHpCur / liveHpMax));
+                    ctx.fillStyle = 'rgba(8, 6, 15, 0.88)';
+                    ctx.fillRect(bx0 - 1, by0 - 1, barW + 2, barH + 2);
+                    ctx.fillStyle = hpRatio > 0.45 ? '#10b981' : hpRatio > 0.2 ? '#f59e0b' : '#e11d48';
+                    ctx.fillRect(bx0, by0, barW * hpRatio, barH);
+                }
+
                 // Name pill below token
                 const pillFont = Math.max(9, Math.min(12, Math.round(geo.cell * 0.28)));
                 ctx.font = `700 ${pillFont}px sans-serif`;
-                const tw = ctx.measureText(tok.name).width + 8;
-                ctx.fillStyle = 'rgba(8, 6, 15, 0.84)';
+                const dispName = isActiveTurn ? `▶ ${tok.name}` : tok.name;
+                const tw = ctx.measureText(dispName).width + 8;
+                ctx.fillStyle = isActiveTurn ? 'rgba(42, 30, 8, 0.94)' : 'rgba(8, 6, 15, 0.84)';
                 ctx.fillRect(px - tw * 0.5, py + rad + 2, tw, pillFont + 5);
-                ctx.fillStyle = '#f8fafc';
-                ctx.fillText(tok.name, px, py + rad + 2 + (pillFont + 5) * 0.5);
+                if (isActiveTurn) {
+                    ctx.strokeStyle = '#f0c96e';
+                    ctx.lineWidth = 1;
+                    ctx.strokeRect(px - tw * 0.5, py + rad + 2, tw, pillFont + 5);
+                }
+                ctx.fillStyle = isActiveTurn ? '#fff6d6' : '#f8fafc';
+                ctx.fillText(dispName, px, py + rad + 2 + (pillFont + 5) * 0.5);
                 ctx.restore();
             });
 
@@ -13225,7 +14240,109 @@
                 ctx.restore();
             }
 
+            // Animated Tactical Map Pings (Broadcast / Local)
+            if (Array.isArray(tmapUi.pings) && tmapUi.pings.length > 0) {
+                const pingNow = Date.now();
+                tmapUi.pings = tmapUi.pings.filter(p => (pingNow - p.startedAt) < 2600);
+                tmapUi.pings.forEach(p => {
+                    const age = pingNow - p.startedAt;
+                    const prog = Math.min(1, age / 2600);
+                    const px = geo.originX + (p.x + 0.5) * geo.cell;
+                    const py = geo.originY + (p.y + 0.5) * geo.cell;
+                    const col = p.color || '#f0c96e';
+                    ctx.save();
+                    for (let ring = 0; ring < 2; ring++) {
+                        const rProg = ((age + ring * 550) % 1300) / 1300;
+                        const rPx = Math.max(6, geo.cell * (0.25 + rProg * 1.45));
+                        ctx.globalAlpha = (1 - rProg) * (1 - prog * 0.55);
+                        ctx.strokeStyle = col;
+                        ctx.lineWidth = 3 - rProg * 1.6;
+                        ctx.beginPath();
+                        ctx.arc(px, py, rPx, 0, Math.PI * 2);
+                        ctx.stroke();
+                    }
+                    ctx.globalAlpha = Math.max(0, 1 - prog * 0.85);
+                    ctx.fillStyle = col;
+                    ctx.beginPath();
+                    ctx.arc(px, py, 5.5, 0, Math.PI * 2);
+                    ctx.fill();
+                    if (p.sender) {
+                        const tagText = `📍 ${p.sender}`;
+                        ctx.font = '800 11px sans-serif';
+                        const tw = ctx.measureText(tagText).width + 12;
+                        ctx.fillStyle = 'rgba(10, 8, 18, 0.9)';
+                        ctx.strokeStyle = col;
+                        ctx.lineWidth = 1.2;
+                        ctx.fillRect(px - tw * 0.5, py - 26, tw, 18);
+                        ctx.strokeRect(px - tw * 0.5, py - 26, tw, 18);
+                        ctx.fillStyle = '#fff6d6';
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = 'middle';
+                        ctx.fillText(tagText, px, py - 17);
+                    }
+                    ctx.restore();
+                });
+            }
+
             ctx.restore();
+        }
+
+        function ensureTmapAnimLoop() {
+            if (tmapUi.animRafId) return;
+            const step = () => {
+                tmapUi.animRafId = null;
+                if (!tmapUi.open) return;
+                const cs = typeof normalizeCombatState === 'function' ? normalizeCombatState(onlineState.combatState) : { active: false, entries: [] };
+                const hasActiveTurn = !!(cs.active && cs.entries.length > 0);
+                const now = Date.now();
+                tmapUi.pings = (tmapUi.pings || []).filter(p => (now - p.startedAt) < 2600);
+                const hasPings = tmapUi.pings.length > 0;
+                if (!hasActiveTurn && !hasPings) return;
+                renderTmapCanvas();
+                tmapUi.animRafId = requestAnimationFrame(step);
+            };
+            tmapUi.animRafId = requestAnimationFrame(step);
+        }
+
+        function spawnLocalTmapPing(x, y, sender, color) {
+            tmapUi.pings = (tmapUi.pings || []).slice(-6);
+            tmapUi.pings.push({
+                x: Number(x) || 0,
+                y: Number(y) || 0,
+                sender: String(sender || 'بازیکن').slice(0, 22),
+                color: color || '#f0c96e',
+                startedAt: Date.now()
+            });
+            if (typeof playUiOpenSfx === 'function') playUiOpenSfx();
+            if (tmapUi.open) {
+                renderTmapCanvas();
+                ensureTmapAnimLoop();
+            }
+        }
+
+        async function sendTmapPing(gridX, gridY) {
+            if (onlineState.connected && onlineState.role === 'spectator') return;
+            const sender = typeof getMySenderName === 'function' ? getMySenderName() : 'بازیکن';
+            const color = isTmapDmControl() ? '#f0c96e' : '#38bdf8';
+            spawnLocalTmapPing(gridX, gridY, sender, color);
+            if (onlineState.connected && onlineState.channel && typeof onlineState.channel.send === 'function') {
+                try {
+                    await onlineState.channel.send({
+                        type: 'broadcast',
+                        event: 'tmap_ping',
+                        payload: { x: gridX, y: gridY, sender, color, ts: Date.now() }
+                    });
+                } catch (_) {}
+            }
+        }
+
+        function handleIncomingTmapPing(payload) {
+            if (!payload || payload.x === undefined || payload.y === undefined) return;
+            const myName = typeof getMySenderName === 'function' ? getMySenderName() : '';
+            spawnLocalTmapPing(payload.x, payload.y, payload.sender || 'هم‌تیمی', payload.color || '#38bdf8');
+            if (!tmapUi.open && payload.sender && payload.sender !== myName) {
+                showToast('📍 Ping روی نقشه تاکتیکی', `${payload.sender} نقطه‌ای را روی نقشه علامت‌گذاری کرد.`, '📍', 'gold', 'tmap_ping', 3600);
+            }
         }
 
         function pixelToTmapCell(px, py, geo) {
@@ -13273,13 +14390,53 @@
                 return { px: ev.clientX - r.left, py: ev.clientY - r.top };
             };
 
+            canvas.addEventListener('contextmenu', (ev) => {
+                if (!tmapUi.open) return;
+                ev.preventDefault();
+                const geo = getTmapGeometry();
+                if (!geo) return;
+                const { px, py } = getLocalXY(ev);
+                const cell = pixelToTmapCell(px, py, geo);
+                sendTmapPing(cell.x, cell.y);
+            });
+
+            const clearLongPress = () => {
+                if (tmapUi.longPressTimer) {
+                    clearTimeout(tmapUi.longPressTimer);
+                    tmapUi.longPressTimer = null;
+                }
+            };
+
             canvas.addEventListener('pointerdown', (ev) => {
                 if (!tmapUi.open) return;
+                if (ev.button === 2) return; // handled by contextmenu Ping
                 try { canvas.setPointerCapture(ev.pointerId); } catch (_) {}
                 const geo = getTmapGeometry();
                 if (!geo) return;
                 const { px, py } = getLocalXY(ev);
                 const cell = pixelToTmapCell(px, py, geo);
+
+                // Long-press Ping (~460ms stationary hold)
+                clearLongPress();
+                tmapUi.longPressFired = false;
+                tmapUi.longPressStart = { px, py, cell };
+                if (tmapUi.tool === 'move' || tmapUi.tool === 'pan') {
+                    tmapUi.longPressTimer = setTimeout(() => {
+                        tmapUi.longPressTimer = null;
+                        tmapUi.longPressFired = true;
+                        tmapUi.panning = false;
+                        tmapUi.draggingTokenId = null;
+                        tmapUi.dragStartCell = null;
+                        sendTmapPing(cell.x, cell.y);
+                    }, 460);
+                }
+
+                if (tmapUi.tool === 'aoe_circle' || tmapUi.tool === 'aoe_cone' || tmapUi.tool === 'aoe_line') {
+                    tmapUi.aoeStart = cell;
+                    tmapUi.aoeEnd = { x: Math.min(geo.cols - 1, cell.x + 2), y: cell.y };
+                    renderTmapCanvas();
+                    return;
+                }
 
                 if (tmapUi.tool === 'pan') {
                     tmapUi.panning = true;
@@ -13331,6 +14488,22 @@
                 if (!geo) return;
                 const { px, py } = getLocalXY(ev);
 
+                if (tmapUi.longPressStart && Math.hypot(px - tmapUi.longPressStart.px, py - tmapUi.longPressStart.py) > 8) {
+                    clearLongPress();
+                }
+                if (tmapUi.longPressFired) return;
+
+                if (tmapUi.aoeStart && tmapUi.tool && tmapUi.tool.startsWith('aoe_')) {
+                    const curCell = pixelToTmapCell(px, py, geo);
+                    if (tmapUi.tool === 'aoe_circle') {
+                        tmapUi.aoeStart = curCell;
+                    } else {
+                        tmapUi.aoeEnd = curCell;
+                    }
+                    renderTmapCanvas();
+                    return;
+                }
+
                 if (tmapUi.panning) {
                     tmapUi.panX = tmapUi.panOriginX + (px - tmapUi.panStartX);
                     tmapUi.panY = tmapUi.panOriginY + (py - tmapUi.panStartY);
@@ -13354,6 +14527,31 @@
             });
 
             const endPointer = () => {
+                clearLongPress();
+                if (tmapUi.longPressFired) {
+                    tmapUi.longPressFired = false;
+                    return;
+                }
+                if (tmapUi.aoeStart && tmapUi.tool && tmapUi.tool.startsWith('aoe_')) {
+                    const aType = tmapUi.tool.replace('aoe_', '');
+                    const startC = tmapUi.aoeStart;
+                    const endC = tmapUi.aoeEnd || { x: startC.x + 2, y: startC.y };
+                    tmapUi.aoeStart = null;
+                    tmapUi.aoeEnd = null;
+                    const st = getActiveMapState();
+                    const nextAoes = [...(Array.isArray(st.aoes) ? st.aoes : []), {
+                        id: 'aoe_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 5),
+                        type: aType,
+                        x: startC.x,
+                        y: startC.y,
+                        tx: endC.x,
+                        ty: endC.y,
+                        radiusFt: aType === 'cone' ? 15 : aType === 'line' ? 30 : 20,
+                        color: ''
+                    }].slice(-10);
+                    persistMapState({ ...st, aoes: nextAoes });
+                    return;
+                }
                 if (tmapUi.panning) {
                     tmapUi.panning = false;
                 }
@@ -13975,7 +15173,11 @@
                     showToast('اتاق پیدا نشد', `اتاقی با کد ${code} فعال نیست`, '✕', 'nat1');
                     return;
                 }
-                const list = Array.isArray(room.spectator_requests) ? [...room.spectator_requests] : [];
+                if (normalizeRoomIsClosed(room.is_closed)) {
+                    showToast('اتاق بسته شده', '🎲 این جلسه توسط DM به پایان رسیده و اتاق بسته شده است.', '🚪', 'gold', 'room_closed_spec', 9000);
+                    return;
+                }
+                const list = normalizeSpectatorRequests(room.spectator_requests);
                 const existing = list.find(r => r.token === specTok);
                 if (existing && existing.status === 'approved') {
                     await enterRoomAsSpectator(room, guestName);
@@ -14017,11 +15219,20 @@
                 try {
                     const { data: roomMeta } = await sbClient
                         .from('rooms')
-                        .select('spectator_requests')
+                        .select('spectator_requests, is_closed')
                         .eq('code', code)
                         .maybeSingle();
                     if (!roomMeta) return;
-                    const req = (Array.isArray(roomMeta.spectator_requests) ? roomMeta.spectator_requests : []).find(r => r.token === specTok);
+                    if (normalizeRoomIsClosed(roomMeta.is_closed)) {
+                        clearInterval(spectatorPollTimer);
+                        spectatorPollTimer = null;
+                        pendingSpectatorRoomCode = '';
+                        const pendingBox = document.getElementById('spectatorPendingBox');
+                        if (pendingBox) pendingBox.textContent = '🚪 این اتاق توسط DM بسته شده است.';
+                        showToast('اتاق بسته شده', '🎲 جلسه این اتاق توسط DM به پایان رسید.', '🚪', 'gold');
+                        return;
+                    }
+                    const req = normalizeSpectatorRequests(roomMeta.spectator_requests).find(r => r.token === specTok);
                     if (!req) return;
                     if (req.status === 'approved') {
                         clearInterval(spectatorPollTimer);
@@ -14046,7 +15257,6 @@
         }
 
         async function enterRoomAsSpectator(room, guestName) {
-            onlineState.spectatorRequests = Array.isArray(room.spectator_requests) ? room.spectator_requests : [];
             onlineState.spectatorName = guestName;
             await enterRoomState({
                 roomCode: room.code,
@@ -14056,6 +15266,10 @@
                 playerRowId: null,
                 combatState: room.combat_state,
                 mapState: room.map_state,
+                spectatorRequests: room.spectator_requests,
+                kickedPlayers: room.kicked_players,
+                ambientMeta: room.ambient_meta,
+                isClosed: room.is_closed,
                 roomLastActive: room.last_active || ''
             });
             closeOnlineModal();
@@ -14064,36 +15278,49 @@
         }
 
         function applyIncomingSpectatorRequests(list) {
-            onlineState.spectatorRequests = Array.isArray(list) ? list : [];
-            if (onlineState.connected && onlineState.role !== 'dm' && onlineState.spectatorRequests.some(r => r && r.status === 'room_closed')) {
-                if (typeof handleRoomClosedByDm === 'function') handleRoomClosedByDm();
-                return;
-            }
-            if (onlineState.connected && onlineState.role === 'player') {
-                const myTok = getOrCreateToken(PLAYER_TOKEN_KEY, 'pl');
-                if (typeof isTokenKickedFromRoom === 'function' && isTokenKickedFromRoom(onlineState.spectatorRequests, myTok)) {
-                    if (typeof handleSelfKickedByDm === 'function') handleSelfKickedByDm();
-                    return;
-                }
-            }
+            onlineState.spectatorRequests = normalizeSpectatorRequests(list);
             if (onlineState.connected && onlineState.role === 'spectator') {
                 const myTok = getOrCreateToken(SPECTATOR_TOKEN_KEY, 'sp');
-                const mine = onlineState.spectatorRequests.find(r => r.token === myTok && r.status !== 'kicked');
+                const mine = onlineState.spectatorRequests.find(r => r.token === myTok);
                 if (!mine || mine.status !== 'approved') {
                     showToast('دسترسی تماشاگر پایان یافت', 'گیم‌مستر دسترسی تماشا را بست', '👁️', 'gold');
                     leaveRoom();
                     return;
                 }
             }
-            if (onlineState.connected && onlineState.role !== 'dm' && typeof syncAmbientFromRoomMeta === 'function') {
-                syncAmbientFromRoomMeta(onlineState.spectatorRequests);
+            if (isDmDashboardOpen()) renderDmDashboard();
+        }
+
+        function applyIncomingKickedPlayers(list) {
+            onlineState.kickedPlayers = normalizeKickedPlayers(list);
+            if (onlineState.connected && onlineState.role === 'player') {
+                const myTok = getOrCreateToken(PLAYER_TOKEN_KEY, 'pl');
+                if (typeof isTokenKickedFromRoom === 'function' && isTokenKickedFromRoom(onlineState.kickedPlayers, myTok)) {
+                    if (typeof handleSelfKickedByDm === 'function') handleSelfKickedByDm();
+                    return true;
+                }
             }
             if (isDmDashboardOpen()) renderDmDashboard();
+            const dmPanelEl = document.getElementById('dmPanelModal');
+            if (dmPanelEl && !dmPanelEl.classList.contains('hidden') && !isUserTypingInModal('dmPanelModal')) {
+                renderDmPanel();
+            }
+            return false;
+        }
+
+        function applyIncomingRoomClosed(isClosedRaw) {
+            const closed = normalizeRoomIsClosed(isClosedRaw);
+            onlineState.isClosed = closed;
+            if (closed && onlineState.connected && onlineState.role !== 'dm') {
+                if (typeof handleRoomClosedByDm === 'function') handleRoomClosedByDm();
+                return true;
+            }
+            return false;
         }
 
         async function dmRespondSpectator(token, decision) {
             if (!onlineState.connected || onlineState.role !== 'dm' || !sbClient) return;
-            const list = Array.isArray(onlineState.spectatorRequests) ? [...onlineState.spectatorRequests] : [];
+            const list = normalizeSpectatorRequests(onlineState.spectatorRequests);
             const target = list.find(r => r.token === token);
             if (!target) return;
             const updated = decision === 'revoke'
@@ -14161,10 +15388,75 @@
             if (!msg || !checkChatAntiSpam(msg)) return;
             inp.value = '';
             await postFeedEvent('chat', msg);
-            if (onlineState.connected && onlineState.role !== 'dm' && typeof syncAmbientFromRoomMeta === 'function') {
-                syncAmbientFromRoomMeta(onlineState.spectatorRequests);
-            }
             if (isDmDashboardOpen()) renderDmDashboard();
+        }
+
+        let dmDashPartyToolsOpen = false;
+        let dmDashOpenPlayerMenuId = null;
+
+        function toggleDmDashPartyTools() {
+            dmDashPartyToolsOpen = !dmDashPartyToolsOpen;
+            if (isDmDashboardOpen()) renderDmDashboard();
+        }
+
+        function toggleDmDashPlayerMenu(playerId, ev) {
+            if (ev && typeof ev.stopPropagation === 'function') ev.stopPropagation();
+            dmDashOpenPlayerMenuId = (String(dmDashOpenPlayerMenuId) === String(playerId)) ? null : String(playerId);
+            if (isDmDashboardOpen()) renderDmDashboard();
+        }
+
+        document.addEventListener('click', e => {
+            if (!dmDashOpenPlayerMenuId) return;
+            if (e.target && e.target.closest && e.target.closest('.dm-card-menu-wrap')) return;
+            dmDashOpenPlayerMenuId = null;
+            if (typeof isDmDashboardOpen === 'function' && isDmDashboardOpen()) renderDmDashboard();
+        });
+
+        async function dmDashApplyCustomPlayerHp(playerId, sign) {
+            const inp = document.getElementById('dmDashHpInp_' + playerId);
+            if (!inp) return;
+            const val = parseInt(inp.value, 10);
+            if (!val || val <= 0) return;
+            inp.value = '';
+            await dmAdjustPlayerHp(playerId, sign * val);
+        }
+
+        function dmDashAddQuickEnemy() {
+            loadDmEnemies();
+            const nameEl = document.getElementById('dmDashEnemyNameInp');
+            const hpEl = document.getElementById('dmDashEnemyHpInp');
+            const acEl = document.getElementById('dmDashEnemyAcInp');
+            const name = nameEl ? nameEl.value.trim() : '';
+            if (!name) {
+                showToast('نام دشمن خالی است', 'لطفاً نام دشمن را وارد کن', '⚠️', 'nat1');
+                return;
+            }
+            const hpMax = Math.max(1, parseInt(hpEl && hpEl.value, 10) || 12);
+            const ac = Math.max(1, parseInt(acEl && acEl.value, 10) || 12);
+            const initVal = 1 + Math.floor(Math.random() * 20);
+            dmEnemies.push({
+                id: 'npc_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6),
+                name,
+                hp_current: hpMax,
+                hp_max: hpMax,
+                ac,
+                initiative: initVal,
+                note: ''
+            });
+            saveDmEnemies();
+            if (nameEl) nameEl.value = '';
+            if (hpEl) hpEl.value = '';
+            if (acEl) acEl.value = '';
+            if (isDmDashboardOpen()) renderDmDashboard();
+            showToast('👹 دشمن اضافه شد', `${name} (HP ${hpMax} • AC ${ac})`, String(hpMax), 'gold');
+        }
+
+        function dmDashApplyCustomEnemyHp(enemyId, sign) {
+            const inp = document.getElementById('dmDashEnemyDelta_' + enemyId);
+            const val = parseInt(inp && inp.value, 10);
+            if (!val || val <= 0) return;
+            if (inp) inp.value = '';
+            dmAdjustEnemyHp(enemyId, sign * val);
         }
 
         function renderDmDashboard() {
@@ -14179,6 +15471,26 @@
             if (typeof renderWhisperUis === 'function') renderWhisperUis();
             const acc = getLoggedInDmAccount();
             if (accBadge) accBadge.textContent = acc ? `(${acc.display_name})` : `(${onlineState.dmName || 'DM'})`;
+
+            // Live Turn & Round Strip inside Topbar
+            const turnStrip = document.getElementById('dmDashTurnStrip');
+            if (turnStrip && typeof normalizeCombatState === 'function') {
+                const cs = normalizeCombatState(onlineState.combatState);
+                if (cs.active && cs.entries.length > 0) {
+                    const cur = cs.entries[cs.turn_index] || cs.entries[0];
+                    const isEnemyTurn = cur && (cur.type === 'enemy' || cur.isEnemy);
+                    turnStrip.classList.remove('hidden');
+                    turnStrip.innerHTML = `
+                        <span class="tag tag-good mono num-ltr" style="font-size:10.5px;">راند ${Number(cs.round) || 1}</span>
+                        <span style="font-weight:800; color:${isEnemyTurn ? '#fda4af' : '#6ee7b7'}; max-width:170px;" class="truncate">▶ ${escapeHtml(cur ? cur.name : '—')}</span>
+                        <button type="button" id="dmDashNextTurnBtn" class="btn btn-sm btn-gold" style="min-height:26px; padding:2px 8px; font-size:10.5px;" onclick="dmAdvanceTurn(1)">نوبت بعدی ◀</button>
+                    `;
+                } else {
+                    turnStrip.classList.add('hidden');
+                    turnStrip.innerHTML = '';
+                }
+            }
+
             if (lockBtn) {
                 lockBtn.textContent = onlineState.globalLock ? '🔒 میز قفل است' : '🔓 قفل میز';
                 lockBtn.className = onlineState.globalLock ? 'btn btn-sm btn-ruby' : 'btn btn-sm btn-surface';
@@ -14233,69 +15545,90 @@
             const playersBody = document.getElementById('dmDashPlayersBody');
             if (playersBody) {
                 const kickedHtml = typeof renderDmKickedListHtml === 'function' ? renderDmKickedListHtml() : '';
-                const dmRestBarIfEmpty = `
-                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:8px;">
-                        <button type="button" id="dmDashShortRestBtn" class="btn btn-sm btn-arcane" onclick="dmOfferPartyRest('short')">🏕️ اعلام استراحت کوتاه</button>
-                        <button type="button" id="dmDashLongRestBtn" class="btn btn-sm btn-gold" onclick="dmOfferPartyRest('long')">🌙 اعلام استراحت طولانی</button>
+                const partyToolsHtml = `
+                    <div class="dm-party-tools-box">
+                        <button type="button" id="dmDashPartyToolsToggleBtn" class="dm-party-tools-toggle" onclick="toggleDmDashPartyTools()" aria-expanded="${dmDashPartyToolsOpen ? 'true' : 'false'}">
+                            <span>⭐ ابزارهای گروهی (XP • لول‌آپ • استراحت)</span>
+                            <span class="mono" style="font-size:11px; color:var(--text-muted);">${dmDashPartyToolsOpen ? '▲ بستن' : '▼ باز کردن'}</span>
+                        </button>
+                        ${dmDashPartyToolsOpen ? `
+                            <div class="dm-party-tools-body">
+                                ${onlineState.players.length > 0 ? `
+                                    <div style="display:flex; gap:5px; flex-wrap:wrap; align-items:center;">
+                                        <button type="button" class="btn btn-sm btn-surface mono num-ltr" onclick="openDmXpGrantModal('__party__', 100)">+100 XP</button>
+                                        <button type="button" class="btn btn-sm btn-surface mono num-ltr" onclick="openDmXpGrantModal('__party__', 300)">+300 XP</button>
+                                        <button type="button" class="btn btn-sm btn-surface mono num-ltr" onclick="openDmXpGrantModal('__party__', 500)">+500 XP</button>
+                                        <button type="button" class="btn btn-sm btn-gold" onclick="openDmXpGrantModal('__party__', 0)">⭐ XP دلخواه</button>
+                                        <button type="button" class="btn btn-sm btn-emerald" onclick="dmGrantMilestone('__party__')">⬆️ لول‌آپ گروه</button>
+                                    </div>
+                                ` : ''}
+                                <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; padding-top:4px; border-top:1px solid rgba(255,255,255,0.08);">
+                                    <button type="button" id="dmDashShortRestBtn" class="btn btn-sm btn-arcane" onclick="dmOfferPartyRest('short')">🏕️ اعلام استراحت کوتاه</button>
+                                    <button type="button" id="dmDashLongRestBtn" class="btn btn-sm btn-gold" onclick="dmOfferPartyRest('long')">🌙 اعلام استراحت طولانی</button>
+                                </div>
+                            </div>
+                        ` : ''}
                     </div>
                 `;
                 if (onlineState.players.length === 0) {
-                    playersBody.innerHTML = dmRestBarIfEmpty + `<div style="text-align:center; padding:24px; color:var(--text-dim); font-size:12px;">هنوز بازیکنی وارد میز #${escapeHtml(onlineState.roomCode)} نشده است.</div>` + kickedHtml;
+                    playersBody.innerHTML = partyToolsHtml + `<div style="text-align:center; padding:24px; color:var(--text-dim); font-size:12px;">هنوز بازیکنی وارد میز #${escapeHtml(onlineState.roomCode)} نشده است.</div>` + kickedHtml;
                 } else {
-                    const partyXpBarHtml = `
-                        <div style="padding:10px; border-radius:10px; background:linear-gradient(135deg, rgba(212,175,55,0.12), rgba(16,185,129,0.08)); border:1px solid rgba(212,175,55,0.45); display:flex; flex-direction:column; gap:8px; margin-bottom:8px;">
-                            <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap;">
-                                <strong style="font-size:12.5px; color:var(--gold-bright);">⭐ اهدای XP و لول‌آپ گروهی (D&D 5e)</strong>
-                                <span style="font-size:10.5px; color:var(--text-muted);">${onlineState.players.length} بازیکن فعال</span>
-                            </div>
-                            <div style="display:flex; gap:5px; flex-wrap:wrap; align-items:center;">
-                                <button type="button" class="btn btn-sm btn-surface mono num-ltr" onclick="openDmXpGrantModal('__party__', 100)">+100 XP</button>
-                                <button type="button" class="btn btn-sm btn-surface mono num-ltr" onclick="openDmXpGrantModal('__party__', 300)">+300 XP</button>
-                                <button type="button" class="btn btn-sm btn-surface mono num-ltr" onclick="openDmXpGrantModal('__party__', 500)">+500 XP</button>
-                                <button type="button" class="btn btn-sm btn-gold" onclick="openDmXpGrantModal('__party__', 0)">⭐ XP دلخواه گروهی</button>
-                                <button type="button" class="btn btn-sm btn-emerald" onclick="dmGrantMilestone('__party__')">⬆️ لول‌آپ کل گروه (Milestone)</button>
-                            </div>
-                            <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; padding-top:4px; border-top:1px solid rgba(255,255,255,0.08);">
-                                <button type="button" id="dmDashShortRestBtn" class="btn btn-sm btn-arcane" onclick="dmOfferPartyRest('short')">🏕️ اعلام استراحت کوتاه</button>
-                                <button type="button" id="dmDashLongRestBtn" class="btn btn-sm btn-gold" onclick="dmOfferPartyRest('long')">🌙 اعلام استراحت طولانی</button>
-                            </div>
-                        </div>
-                    `;
-                    playersBody.innerHTML = partyXpBarHtml + onlineState.players.map(p => {
+                    playersBody.innerHTML = partyToolsHtml + onlineState.players.map(p => {
                         const pct = p.hp_max > 0 ? Math.max(0, Math.min(100, Math.round((p.hp_current / p.hp_max) * 100))) : 0;
-                        const conds = Array.isArray(p.conditions) ? p.conditions : [];
+                        const isM = typeof isPlayerMutedByDmInUi === 'function' && isPlayerMutedByDmInUi(p.player_token);
+                        const menuOpen = String(dmDashOpenPlayerMenuId) === String(p.id);
+                        const condBadgesHtml = typeof renderDmPlayerConditionBadges === 'function' ? renderDmPlayerConditionBadges(p) : '';
+                        const tempTag = (Number(p.hp_temp) || 0) > 0 ? `<span class="tag tag-high mono num-ltr" style="font-size:9.5px;">+${Number(p.hp_temp)} Temp</span>` : '';
                         return `
-                            <div style="padding:10px; border-radius:10px; background:var(--bg-obsidian); border:1px solid var(--border-gold); display:flex; flex-direction:column; gap:6px;">
+                            <div class="dm-dash-pcard">
                                 <div style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
-                                    <div style="min-width:0; display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-                                        <strong style="font-size:13px; color:var(--gold-bright);">${escapeHtml(p.char_name)}</strong>
-                                        <span style="font-size:11px; color:var(--text-muted);"> • ${escapeHtml(p.char_class || '')} LVL ${Number(p.char_level) || 1}</span>
-                                        ${(() => {
-                                            const isM = typeof isPlayerMutedByDmInUi === 'function' && isPlayerMutedByDmInUi(p.player_token);
-                                            return `<button type="button" class="btn btn-sm btn-dm-mute ${isM ? 'is-muted' : ''}" onclick="dmTogglePlayerVoiceMute('${escapeHtml(p.id)}')" title="${isM ? 'رفع محدودیت میکروفون بازیکن' : 'بی‌صدا کردن میکروفون بازیکن'}">${isM ? '🔊 رفع بی‌صدا' : '🔇 بی‌صدا (Mute)'}</button>`;
-                                        })()}
-                                        <button type="button" class="btn btn-sm btn-kick" onclick="openKickPlayerConfirmModal('${escapeHtml(p.id)}')" title="اخراج بازیکن از میز">🚫 اخراج (Kick)</button>
+                                    <div style="min-width:0; display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
+                                        <strong style="font-size:12.5px; color:var(--gold-bright);">${escapeHtml(p.char_name)}</strong>
+                                        <span style="font-size:10.5px; color:var(--text-muted);">${escapeHtml(p.char_class || '')} <span class="mono num-ltr">L${Number(p.char_level) || 1}</span></span>
+                                        ${isM ? '<span class="tag tag-penalty" style="font-size:9.5px;">🔇 بی‌صدا</span>' : ''}
                                     </div>
-                                    <span class="tag mono">AC ${Number(p.ac) || 10}</span>
+                                    <div style="display:flex; align-items:center; gap:5px; flex-shrink:0;">
+                                        <span class="tag mono num-ltr" style="white-space:nowrap;">AC ${Number(p.ac) || 10}</span>
+                                        <div class="dm-card-menu-wrap">
+                                            <button type="button" id="dmDashMoreBtn_${escapeHtml(p.id)}" class="btn btn-sm ${isM ? 'btn-locked' : 'btn-surface'} dm-card-more-btn" onclick="toggleDmDashPlayerMenu('${escapeHtml(p.id)}', event)" title="گزینه‌های مدیریت (بی‌صدا / اخراج)" aria-label="گزینه‌های بازیکن">⋯</button>
+                                            ${menuOpen ? `
+                                                <div class="dm-card-menu" role="menu">
+                                                    <button type="button" class="btn btn-sm ${isM ? 'btn-locked' : 'btn-surface'}" onclick="dmDashOpenPlayerMenuId=null; dmTogglePlayerVoiceMute('${escapeHtml(p.id)}');">${isM ? '🔊 رفع بی‌صدا (Unmute)' : '🔇 بی‌صدا (Mute)'}</button>
+                                                    <button type="button" class="btn btn-sm btn-ruby" onclick="dmDashOpenPlayerMenuId=null; openKickPlayerConfirmModal('${escapeHtml(p.id)}');">🚫 اخراج (Kick)</button>
+                                                    <button type="button" class="btn btn-sm btn-surface" onclick="dmDashOpenPlayerMenuId=null; openDmPanelClassic();">🎛️ پنل کلاسیک کامل</button>
+                                                </div>
+                                            ` : ''}
+                                        </div>
+                                    </div>
                                 </div>
-                                <div style="display:flex; align-items:center; gap:8px;">
-                                    <div style="flex:1; height:8px; border-radius:999px; background:rgba(255,255,255,0.08); overflow:hidden;">
+                                <div style="display:flex; align-items:center; gap:7px;">
+                                    <div style="flex:1; height:7px; border-radius:999px; background:rgba(255,255,255,0.08); overflow:hidden;">
                                         <div style="width:${pct}%; height:100%; background:${pct > 45 ? '#10b981' : pct > 20 ? '#f59e0b' : '#e11d48'};"></div>
                                     </div>
-                                    <span class="mono" style="font-size:12px; font-weight:800;">${Number(p.hp_current) || 0}/${Number(p.hp_max) || 0}</span>
+                                    ${tempTag}
+                                    <span class="mono num-ltr" style="font-size:11.5px; font-weight:800;">${Number(p.hp_current) || 0}/${Number(p.hp_max) || 0}</span>
                                 </div>
-                                <div style="display:flex; flex-wrap:wrap; gap:4px; align-items:center;">
-                                    ${p.inspiration ? '<span class="tag tag-good">✨ الهام</span>' : ''}
-                                    ${p.concentration_spell ? `<span class="tag tag-high">🧠 ${escapeHtml(p.concentration_spell)}</span>` : ''}
-                                    ${conds.map(c => `<span class="tag tag-low">${escapeHtml(c)}</span>`).join('')}
+                                ${(p.inspiration || condBadgesHtml) ? `
+                                    <div style="display:flex; flex-wrap:wrap; gap:4px; align-items:center;">
+                                        ${p.inspiration ? '<span class="tag tag-good" style="font-size:10px;">✨ الهام</span>' : ''}
+                                        ${condBadgesHtml}
+                                    </div>
+                                ` : ''}
+                                <div class="dm-dash-hp-row">
+                                    <button type="button" class="btn btn-sm btn-ruby mono num-ltr" onclick="dmAdjustPlayerHp('${escapeHtml(p.id)}', -5)">-5</button>
+                                    <button type="button" class="btn btn-sm btn-ruby mono num-ltr" onclick="dmAdjustPlayerHp('${escapeHtml(p.id)}', -1)">-1</button>
+                                    <button type="button" class="btn btn-sm btn-emerald mono num-ltr" onclick="dmAdjustPlayerHp('${escapeHtml(p.id)}', 1)">+1</button>
+                                    <button type="button" class="btn btn-sm btn-emerald mono num-ltr" onclick="dmAdjustPlayerHp('${escapeHtml(p.id)}', 5)">+5</button>
+                                    <input id="dmDashHpInp_${escapeHtml(p.id)}" type="number" min="1" max="999" placeholder="عدد" class="field mono num-ltr dm-dash-hp-inp" onkeydown="if(event.key==='Enter') dmDashApplyCustomPlayerHp('${escapeHtml(p.id)}', -1)">
+                                    <button type="button" class="btn btn-sm btn-ruby" onclick="dmDashApplyCustomPlayerHp('${escapeHtml(p.id)}', -1)" title="کسر آسیب دلخواه">⚔️</button>
+                                    <button type="button" class="btn btn-sm btn-emerald" onclick="dmDashApplyCustomPlayerHp('${escapeHtml(p.id)}', 1)" title="افزودن درمان دلخواه">💚</button>
                                 </div>
-                                <div style="display:flex; gap:5px; flex-wrap:wrap;">
-                                    <button type="button" class="btn btn-sm btn-ruby" onclick="dmAdjustPlayerHp('${escapeHtml(p.id)}', -5)">-5 HP</button>
-                                    <button type="button" class="btn btn-sm btn-emerald" onclick="dmAdjustPlayerHp('${escapeHtml(p.id)}', 5)">+5 HP</button>
-                                    <button type="button" class="btn btn-sm btn-surface" onclick="dmTogglePlayerInspiration('${escapeHtml(p.id)}')">${p.inspiration ? 'لغو الهام' : '✨ الهام'}</button>
+                                <div class="dm-dash-hp-row">
+                                    <button type="button" class="btn btn-sm btn-arcane" onclick="openDmConditionsModal('${escapeHtml(p.id)}')">🩹 وضعیت‌ها</button>
+                                    <button type="button" class="btn btn-sm btn-gold" onclick="openDmLootModal('${escapeHtml(p.id)}')">🎁 Loot</button>
+                                    <button type="button" class="btn btn-sm ${p.inspiration ? 'btn-locked' : 'btn-surface'}" onclick="dmTogglePlayerInspiration('${escapeHtml(p.id)}')">${p.inspiration ? 'لغو الهام' : '✨ الهام'}</button>
                                     <button type="button" class="btn btn-sm btn-gold" onclick="openDmXpGrantModal('${escapeHtml(p.id)}', 300)">⭐ +XP</button>
                                     <button type="button" class="btn btn-sm btn-emerald" onclick="dmGrantMilestone('${escapeHtml(p.id)}')">⬆️ لول‌آپ</button>
-                                    <button type="button" class="btn btn-sm btn-surface" onclick="openDmPanelClassic()">🎁 کنترل کامل</button>
                                 </div>
                             </div>
                         `;
@@ -14306,20 +15639,46 @@
             const combatBody = document.getElementById('dmDashCombatBody');
             if (combatBody) {
                 const enemies = Array.isArray(dmEnemies) ? dmEnemies : [];
+                const enemyFormHtml = `
+                    <div class="dm-dash-enemy-form">
+                        <input id="dmDashEnemyNameInp" type="text" class="field" placeholder="نام دشمن (مثلاً گابلین)" onkeydown="if(event.key==='Enter') dmDashAddQuickEnemy()">
+                        <input id="dmDashEnemyHpInp" type="number" min="1" max="999" class="field mono num-ltr" placeholder="HP" onkeydown="if(event.key==='Enter') dmDashAddQuickEnemy()">
+                        <input id="dmDashEnemyAcInp" type="number" min="1" max="35" class="field mono num-ltr" placeholder="AC" onkeydown="if(event.key==='Enter') dmDashAddQuickEnemy()">
+                        <button type="button" id="dmDashAddEnemyBtn" class="btn btn-sm btn-gold" style="min-height:32px; padding:4px 9px;" onclick="dmDashAddQuickEnemy()">+ افزودن</button>
+                    </div>
+                `;
                 const enemiesHtml = enemies.length === 0
-                    ? `<div style="font-size:11px; color:var(--text-dim); padding:10px; text-align:center;">دشمنی در لیست خصوصی DM ثبت نشده است. از «پنل کامل» دشمن اضافه کن.</div>`
+                    ? `<div style="font-size:11px; color:var(--text-dim); padding:8px; text-align:center;">هنوز دشمنی ثبت نشده — از فرم بالا سریع اضافه کن.</div>`
                     : enemies.map(e => {
                         const eHpCur = e.hp_current != null ? Number(e.hp_current) : (Number(e.hpCurrent) || 0);
                         const eHpMax = e.hp_max != null ? Number(e.hp_max) : (Number(e.hpMax) || 0);
-                        return `
-                        <div style="padding:8px 10px; border-radius:9px; background:rgba(136,19,55,0.18); border:1px solid rgba(244,63,94,0.35); display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap;">
-                            <div>
-                                <strong style="font-size:12px; color:#fda4af;">${escapeHtml(e.name)}</strong>
-                                <span class="mono" style="font-size:11px; color:var(--text-muted);"> • HP ${eHpCur}/${eHpMax} • AC ${Number(e.ac) || 10}</span>
+                        const atkHtml = Array.isArray(e.attacks) && e.attacks.length ? `
+                            <div style="display:flex; flex-wrap:wrap; gap:4px; align-items:center;">
+                                ${e.speed ? `<span class="tag mono num-ltr" style="font-size:9.5px;">🏃 ${escapeHtml(e.speed)}</span>` : ''}
+                                ${e.attacks.map((atk, aIdx) => `<button type="button" class="enemy-atk-chip" onclick="dmRollEnemyAttack('${escapeHtml(e.id)}', ${aIdx})" title="پرتاب فوری حمله + آسیب مخفی DM">⚔️ ${escapeHtml(atk.name)} <span class="mono num-ltr">(${escapeHtml(atk.hit)} / ${escapeHtml(atk.dmg)})</span></button>`).join('')}
                             </div>
-                            <div style="display:flex; gap:4px;">
-                                <button type="button" class="btn btn-sm btn-ruby" onclick="dmAdjustEnemyHp('${escapeHtml(e.id)}', -5)">-5</button>
-                                <button type="button" class="btn btn-sm btn-emerald" onclick="dmAdjustEnemyHp('${escapeHtml(e.id)}', 5)">+5</button>
+                        ` : '';
+                        return `
+                        <div style="padding:8px 9px; border-radius:9px; background:rgba(136,19,55,0.18); border:1px solid rgba(244,63,94,0.35); display:flex; flex-direction:column; gap:5px;">
+                            <div style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
+                                <div class="truncate">
+                                    <strong style="font-size:12px; color:#fda4af;">${eHpCur <= 0 ? '💀 ' : ''}${escapeHtml(e.name)}</strong>
+                                    <span class="mono num-ltr" style="font-size:11px; color:var(--text-muted);"> • HP ${eHpCur}/${eHpMax} • AC ${Number(e.ac) || 10}</span>
+                                </div>
+                                <div style="display:flex; align-items:center; gap:4px; flex-shrink:0;">
+                                    <button type="button" class="btn btn-sm btn-emerald" style="min-height:24px; padding:1px 6px; font-size:10px;" onclick="dmDeployEnemyToCombat('${escapeHtml(e.id)}')" title="افزودن یک‌کلیکی به نوبت‌دهی و نقشه">⚔️🗺️</button>
+                                    <button type="button" class="btn-icon-del" style="padding:1px 6px; font-size:11px;" onclick="dmRemoveEnemy('${escapeHtml(e.id)}')" title="حذف دشمن">✕</button>
+                                </div>
+                            </div>
+                            ${atkHtml}
+                            <div class="dm-dash-hp-row">
+                                <button type="button" class="btn btn-sm btn-ruby mono num-ltr" onclick="dmAdjustEnemyHp('${escapeHtml(e.id)}', -5)">-5</button>
+                                <button type="button" class="btn btn-sm btn-ruby mono num-ltr" onclick="dmAdjustEnemyHp('${escapeHtml(e.id)}', -1)">-1</button>
+                                <button type="button" class="btn btn-sm btn-emerald mono num-ltr" onclick="dmAdjustEnemyHp('${escapeHtml(e.id)}', 1)">+1</button>
+                                <button type="button" class="btn btn-sm btn-emerald mono num-ltr" onclick="dmAdjustEnemyHp('${escapeHtml(e.id)}', 5)">+5</button>
+                                <input id="dmDashEnemyDelta_${escapeHtml(e.id)}" type="number" min="1" max="999" placeholder="عدد" class="field mono num-ltr dm-dash-hp-inp" onkeydown="if(event.key==='Enter') dmDashApplyCustomEnemyHp('${escapeHtml(e.id)}', -1)">
+                                <button type="button" class="btn btn-sm btn-ruby" onclick="dmDashApplyCustomEnemyHp('${escapeHtml(e.id)}', -1)" title="آسیب دقیق">⚔️</button>
+                                <button type="button" class="btn btn-sm btn-emerald" onclick="dmDashApplyCustomEnemyHp('${escapeHtml(e.id)}', 1)" title="درمان دقیق">💚</button>
                             </div>
                         </div>
                     `;
@@ -14367,7 +15726,12 @@
                         ${latestHtml}
                         ${historyHtml}
                     </div>
-                    <div style="font-size:12px; font-weight:800; color:#fda4af; margin-top:4px;">👹 دشمنان خصوصی (${enemies.length})</div>
+                    <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-top:4px; flex-wrap:wrap;">
+                        <div style="font-size:12px; font-weight:800; color:#fda4af;">👹 دشمنان خصوصی (${enemies.length})</div>
+                        ${enemies.length ? `<button type="button" class="btn btn-sm btn-emerald" style="min-height:24px; padding:2px 8px; font-size:10px;" onclick="dmDeployAllEnemiesToCombat()">⚔️🗺️ همه به نبرد+نقشه</button>` : ''}
+                    </div>
+                    ${typeof renderDmBestiaryDrawerHtml === 'function' ? renderDmBestiaryDrawerHtml('dash') : ''}
+                    ${enemyFormHtml}
                     ${enemiesHtml}
                 `;
             }
@@ -16241,6 +17605,7 @@
                 return !!(el && !el.classList.contains('hidden'));
             };
             const orderedClosers = [
+                ['spellUpcastModal', () => typeof closeSpellUpcastModal === 'function' && closeSpellUpcastModal()],
                 ['commandPaletteOverlay', () => typeof closeCommandPalette === 'function' && closeCommandPalette()],
                 ['closeRoomConfirmModal', () => typeof closeCloseRoomConfirmModal === 'function' && closeCloseRoomConfirmModal()],
                 ['dmRestOfferModal', () => typeof closeDmRestOfferModal === 'function' && closeDmRestOfferModal()],
@@ -16524,10 +17889,10 @@
             return true;
         }
 
-        /* ----- DM KICK PLAYER & ROOM BAN MANAGEMENT ----- */
+        /* ----- DM KICK PLAYER & ROOM BAN MANAGEMENT (ISOLATED IN rooms.kicked_players) ----- */
         function getRoomKickedList(list) {
-            const arr = Array.isArray(list) ? list : (Array.isArray(onlineState.spectatorRequests) ? onlineState.spectatorRequests : []);
-            return arr.filter(r => r && r.status === 'kicked' && r.token);
+            const raw = list !== undefined ? list : onlineState.kickedPlayers;
+            return typeof normalizeKickedPlayers === 'function' ? normalizeKickedPlayers(raw) : (Array.isArray(raw) ? raw.filter(r => r && r.token) : []);
         }
 
         function isTokenKickedFromRoom(list, token) {
@@ -16597,12 +17962,11 @@
             if (btn) btn.disabled = true;
 
             try {
-                // 1. Add player_token to room's kicked list (stored cleanly in rooms.spectator_requests JSONB)
-                const curList = Array.isArray(onlineState.spectatorRequests) ? [...onlineState.spectatorRequests] : [];
-                const nextList = curList.filter(r => !(r && r.status === 'kicked' && String(r.token) === String(target.player_token)));
+                // 1. Add player_token to room's isolated kicked_players column
+                const curList = getRoomKickedList();
+                const nextList = curList.filter(r => String(r.token) !== String(target.player_token));
                 if (target.player_token) {
                     nextList.push({
-                        status: 'kicked',
                         token: String(target.player_token),
                         name: String(target.char_name || 'بازیکن').slice(0, 60),
                         kicked_at: new Date().toISOString()
@@ -16611,10 +17975,10 @@
 
                 const { error: roomUpErr } = await sbClient
                     .from('rooms')
-                    .update({ spectator_requests: nextList, last_active: new Date().toISOString() })
+                    .update({ kicked_players: nextList, last_active: new Date().toISOString() })
                     .eq('code', onlineState.roomCode);
                 if (roomUpErr) throw roomUpErr;
-                onlineState.spectatorRequests = nextList;
+                onlineState.kickedPlayers = nextList;
 
                 // 2. Remove player from room_players
                 await sbClient.from('room_players').delete().eq('id', target.id);
@@ -16655,15 +18019,15 @@
 
         async function dmUnbanKickedPlayer(token) {
             if (!sbClient || !onlineState.connected || onlineState.role !== 'dm' || !token) return;
-            const curList = Array.isArray(onlineState.spectatorRequests) ? [...onlineState.spectatorRequests] : [];
-            const nextList = curList.filter(r => !(r && r.status === 'kicked' && String(r.token) === String(token)));
+            const curList = getRoomKickedList();
+            const nextList = curList.filter(r => String(r.token) !== String(token));
             try {
                 const { error } = await sbClient
                     .from('rooms')
-                    .update({ spectator_requests: nextList, last_active: new Date().toISOString() })
+                    .update({ kicked_players: nextList, last_active: new Date().toISOString() })
                     .eq('code', onlineState.roomCode);
                 if (error) throw error;
-                onlineState.spectatorRequests = nextList;
+                onlineState.kickedPlayers = nextList;
                 if (typeof isDmDashboardOpen === 'function' && isDmDashboardOpen()) renderDmDashboard();
                 const dmPanelEl = document.getElementById('dmPanelModal');
                 if (dmPanelEl && !dmPanelEl.classList.contains('hidden')) renderDmPanel();
@@ -17175,17 +18539,16 @@
             // 2. Broadcast live over Supabase Realtime
             await dmBroadcastCurrentAmbientSync(true);
 
-            // 3. Persist latest track in rooms.spectator_requests JSONB for late-joining players (no DB schema change)
+            // 3. Persist latest track in isolated rooms.ambient_meta JSONB column for late-joining players
             if (sbClient && onlineState.roomCode) {
                 try {
-                    const curList = Array.isArray(onlineState.spectatorRequests) ? [...onlineState.spectatorRequests] : [];
-                    const cleaned = curList.filter(r => !(r && r.status === 'ambient_meta'));
-                    if (nextId) {
-                        cleaned.push({ status: 'ambient_meta', track: nextId, updated_at: new Date().toISOString() });
-                    }
-                    onlineState.spectatorRequests = cleaned;
+                    const nowIso = new Date().toISOString();
+                    const nextMeta = nextId
+                        ? { track: nextId, playing: true, started_at: nowIso, updated_at: nowIso }
+                        : { track: null, playing: false, started_at: null, updated_at: nowIso };
+                    onlineState.ambientMeta = nextMeta;
                     sbClient.from('rooms')
-                        .update({ spectator_requests: cleaned, last_active: new Date().toISOString() })
+                        .update({ ambient_meta: nextMeta, last_active: nowIso })
                         .eq('code', onlineState.roomCode)
                         .then(() => {});
                 } catch (_) {}
@@ -17231,14 +18594,28 @@
             } catch (_) {}
         }
 
-        function syncAmbientFromRoomMeta(list) {
-            if (!Array.isArray(list)) return;
-            const meta = list.find(r => r && r.status === 'ambient_meta');
-            const remoteTrack = (meta && meta.track && AMBIENT_MUSIC_TRACKS[meta.track]) ? meta.track : null;
+        function applyIncomingAmbientMeta(rawMeta) {
+            const meta = typeof normalizeAmbientMeta === 'function'
+                ? normalizeAmbientMeta(rawMeta)
+                : (rawMeta && typeof rawMeta === 'object' && !Array.isArray(rawMeta) ? rawMeta : {});
+            onlineState.ambientMeta = meta;
+            const isPlaying = meta.playing !== false && !!(meta.track && AMBIENT_MUSIC_TRACKS[meta.track]);
+            const remoteTrack = isPlaying ? meta.track : null;
+            if (onlineState.role === 'dm') {
+                if (remoteTrack !== onlineState.ambientTrack && !onlineState.ambientTrack && remoteTrack) {
+                    onlineState.ambientTrack = remoteTrack;
+                    refreshAmbientUiEverywhere();
+                }
+                return;
+            }
             if (remoteTrack !== onlineState.ambientTrack) {
                 onlineState.ambientTrack = remoteTrack;
                 setAmbientTrackLocal(remoteTrack, { fromRemote: true, silentBlockToast: false });
             }
+        }
+
+        function syncAmbientFromRoomMeta(rawMeta) {
+            applyIncomingAmbientMeta(rawMeta);
         }
 
         function handleIncomingDmAmbientMusic(payload) {
@@ -17329,27 +18706,24 @@
                 // Brief yield so the Realtime frame flushes before DB cleanup & channel teardown
                 await new Promise(resolve => setTimeout(resolve, 100));
 
-                // 2. Clean up players, feed, and close/remove the room in Supabase (without touching RLS/schema)
+                // 2. Mark room closed in isolated rooms.is_closed, clean up players/feed, and delete room if permitted
                 if (sbClient && code) {
+                    const closedAtIso = new Date().toISOString();
+                    try {
+                        await sbClient.from('rooms')
+                            .update({
+                                is_closed: true,
+                                global_lock: true,
+                                last_active: closedAtIso
+                            })
+                            .eq('code', code);
+                    } catch (_) {}
+                    onlineState.isClosed = true;
                     try { await sbClient.from('room_players').delete().eq('room_code', code); } catch (_) {}
                     try { await sbClient.from('room_feed').delete().eq('room_code', code); } catch (_) {}
-                    let roomDeleted = false;
                     try {
-                        const { error: delErr } = await sbClient.from('rooms').delete().eq('code', code);
-                        if (!delErr) roomDeleted = true;
+                        await sbClient.from('rooms').delete().eq('code', code);
                     } catch (_) {}
-                    if (!roomDeleted) {
-                        // Fallback if room deletion is restricted: mark closed inside existing JSONB metadata
-                        try {
-                            await sbClient.from('rooms')
-                                .update({
-                                    global_lock: true,
-                                    spectator_requests: [{ status: 'room_closed', closed_at: new Date().toISOString() }],
-                                    last_active: new Date().toISOString()
-                                })
-                                .eq('code', code);
-                        } catch (_) {}
-                    }
                 }
 
                 // 3. Disconnect DM voice/music/channel and return cleanly to lobby
@@ -17797,11 +19171,49 @@
                         icon: '💥',
                         title: `آسیب: ${a.name}`,
                         sub: `Damage Roll (${a.damage})`,
-                        badge: String(a.damage || '1d6').split(/\s+/)[0],
+                        badge: typeof parseDamageFormula === 'function' ? parseDamageFormula(a.damage) : String(a.damage || '1d6').split(/\s+/)[0],
                         keywords: `damage آسیب دمیج ${a.name} ${a.damage}`,
                         run: () => rollAttackDmg(idx)
                     });
                 });
+
+                // Known Spells (Spellbook)
+                if (typeof getCharKnownSpells === 'function') {
+                    getCharKnownSpells(c).forEach(sp => {
+                        items.push({
+                            icon: '✨',
+                            title: `جادو: ${sp.fa} (${sp.en})`,
+                            sub: sp.level === 0 ? 'Cantrip • اجرای مستقیم' : `سطح ${sp.level}${sp.concentration ? ' • تمرکزی' : ''}`,
+                            badge: sp.level === 0 ? 'C' : `L${sp.level}`,
+                            keywords: `spell جادو ${sp.fa} ${sp.en} ${sp.damage || ''}`,
+                            run: () => castKnownSpell(sp.id)
+                        });
+                        if (sp.damage && /\d+\s*d\s*\d+/i.test(String(sp.damage))) {
+                            items.push({
+                                icon: '🎲',
+                                title: `تاس جادو: ${sp.fa}`,
+                                sub: `${sp.damage} ${sp.damageType || ''}`.trim(),
+                                badge: parseDamageFormula(sp.damage),
+                                keywords: `spell damage آسیب جادو ${sp.fa} ${sp.en} ${sp.damage}`,
+                                run: () => rollSpellDamage(sp.id)
+                            });
+                        }
+                    });
+                }
+
+                // Consumable Backpack Items (e.g. Healing Potion)
+                if (typeof getCharItems === 'function') {
+                    getCharItems(c).filter(it => it && it.category === 'consumable' && (Number(it.qty) || 0) > 0).forEach(it => {
+                        items.push({
+                            icon: '🧪',
+                            title: `مصرف آیتم: ${it.name}`,
+                            sub: it.effect ? `اثر: ${it.effect}` : 'آیتم مصرفی کوله‌پشتی',
+                            badge: `×${Number(it.qty) || 1}`,
+                            keywords: `item potion consumable مصرف معجون آیتم ${it.name} ${it.effect || ''}`,
+                            run: () => useConsumableItem(it.id)
+                        });
+                    });
+                }
 
                 // Core Actions
                 items.push(
@@ -18152,6 +19564,529 @@
                 } catch (_) {}
             }
             showToast('🛡️ نگهبانی ثبت شد', `${charName} از استراحت صرف‌نظر کرد و نگهبانی داد (HP و اسلات‌ها بدون تغییر ماندند).`, '🛡️', 'gold', 'rest_declined', 6500);
+        }
+
+        /* =====================================================================
+           PHASE 3 — V2.0 TABLETOP ENGINES:
+           1) 3-Way Combat Sync (DM Enemies <-> Initiative <-> Tactical Map)
+           2) D&D 5e SRD Bestiary Library + Clickable Monster Attacks
+           3) Action Economy Bar (Auto-Reset on Turn) + Class Resources Tracker
+           ===================================================================== */
+
+        // 1. UNIFIED 3-WAY COMBAT SYNC
+        function syncEnemyHpToMapAndInit(enemy) {
+            if (!enemy || !enemy.id) return;
+            // Sync to Tactical Map token if linked
+            if (typeof getActiveMapState === 'function' && typeof persistMapState === 'function') {
+                const st = getActiveMapState();
+                let changed = false;
+                const nextTokens = (st.tokens || []).map(t => {
+                    if (t.enemyId && t.enemyId === enemy.id) {
+                        const nh = Number(enemy.hp_current) || 0;
+                        const nm = Math.max(1, Number(enemy.hp_max) || 1);
+                        if (t.hpCurrent !== nh || t.hpMax !== nm) {
+                            changed = true;
+                            return { ...t, hpCurrent: nh, hpMax: nm };
+                        }
+                    }
+                    return t;
+                });
+                if (changed) {
+                    persistMapState({ ...st, tokens: nextTokens });
+                } else if (typeof tmapUi !== 'undefined' && tmapUi.open && typeof renderTmapAll === 'function') {
+                    renderTmapAll();
+                }
+            }
+            // Refresh Initiative Tracker if open
+            const initModal = document.getElementById('initiativeModal');
+            if (initModal && !initModal.classList.contains('hidden') && typeof renderInitiativeModal === 'function') {
+                renderInitiativeModal();
+            }
+        }
+
+        function spawnSingleEnemyOnTmap(enemy, silent = true) {
+            if (!enemy || typeof getActiveMapState !== 'function' || typeof persistMapState !== 'function') return false;
+            const st = getActiveMapState();
+            const existingIdx = (st.tokens || []).findIndex(t => (t.enemyId && t.enemyId === enemy.id) || (t.type === 'enemy' && t.name === enemy.name));
+            const nextTokens = [...(st.tokens || [])];
+            if (existingIdx >= 0) {
+                nextTokens[existingIdx] = {
+                    ...nextTokens[existingIdx],
+                    enemyId: enemy.id,
+                    hpCurrent: Number(enemy.hp_current) || 0,
+                    hpMax: Math.max(1, Number(enemy.hp_max) || 1)
+                };
+                persistMapState({ ...st, tokens: nextTokens });
+                return false;
+            }
+            const perRow = Math.max(1, Math.floor((st.cols - 1) / 2));
+            const enemyCount = nextTokens.filter(t => t.type === 'enemy').length;
+            const colStep = enemyCount % perRow;
+            const rowStep = Math.floor(enemyCount / perRow);
+            const tx = Math.min(st.cols - 1, 1 + colStep * 2);
+            const ty = Math.min(st.rows - 1, 1 + rowStep * 2);
+            nextTokens.push({
+                id: 'tk_e_' + enemy.id + '_' + Date.now().toString(36).slice(-3),
+                name: String(enemy.name || 'دشمن').slice(0, 28),
+                type: 'enemy',
+                x: tx,
+                y: ty,
+                size: [1, 2, 3].includes(Number(enemy.size)) ? Number(enemy.size) : 1,
+                color: (typeof TMAP_TOKEN_COLORS !== 'undefined' && TMAP_TOKEN_COLORS.enemy) || '#e11d48',
+                hidden: false,
+                ownerToken: '',
+                enemyId: String(enemy.id),
+                hpCurrent: Number(enemy.hp_current) || 0,
+                hpMax: Math.max(1, Number(enemy.hp_max) || 1)
+            });
+            persistMapState({ ...st, tokens: nextTokens });
+            if (!silent) showToast('🗺️ روی نقشه قرار گرفت', `مهره «${enemy.name}» با لینک HP اضافه شد`, '👹', 'gold');
+            return true;
+        }
+
+        async function dmDeployEnemyToCombat(enemyId) {
+            loadDmEnemies();
+            const e = dmEnemies.find(x => x.id === enemyId);
+            if (!e) return;
+            spawnSingleEnemyOnTmap(e, true);
+            if (onlineState.connected && onlineState.role === 'dm') {
+                const cs = normalizeCombatState(onlineState.combatState);
+                const activeId = (cs.active && cs.entries[cs.turn_index]) ? cs.entries[cs.turn_index].id : null;
+                const entry = {
+                    id: e.id,
+                    name: e.name,
+                    type: 'enemy',
+                    initiative: Number(e.initiative) || 10,
+                    dex_mod: Number(e.initMod) || 0,
+                    portrait_url: ''
+                };
+                const idx = cs.entries.findIndex(x => x.id === e.id);
+                if (idx >= 0) cs.entries[idx] = entry;
+                else cs.entries.push(entry);
+                cs.entries = sortCombatEntries(cs.entries);
+                if (activeId) {
+                    const newIdx = cs.entries.findIndex(x => x.id === activeId);
+                    if (newIdx >= 0) cs.turn_index = newIdx;
+                }
+                await saveCombatStateToRoom(cs);
+            }
+            if (typeof isDmDashboardOpen === 'function' && isDmDashboardOpen()) renderDmDashboard();
+            showToast('⚔️🗺️ وارد نبرد و نقشه شد', `«${e.name}» (Init ${e.initiative}) هم‌زمان به ترتیب نوبت و نقشه تاکتیکی اضافه شد.`, String(e.initiative), 'nat20');
+        }
+
+        async function dmDeployAllEnemiesToCombat() {
+            loadDmEnemies();
+            const living = dmEnemies.filter(e => (Number(e.hp_current) || 0) > 0);
+            if (!living.length) {
+                showToast('دشمن زنده‌ای نیست', 'ابتدا از فرم یا کتابخانه هیولاها یک دشمن اضافه کن', '⚠️', 'nat1');
+                return;
+            }
+            living.forEach(e => spawnSingleEnemyOnTmap(e, true));
+            if (onlineState.connected && onlineState.role === 'dm') {
+                await dmPushAllEnemiesToInit();
+            } else {
+                showToast('🗺️ مهره‌ها روی نقشه قرار گرفتند', `${living.length} دشمن به نقشه تاکتیکی اضافه شد`, String(living.length), 'nat20');
+            }
+        }
+
+        // 2. D&D 5E SRD BESTIARY LIBRARY
+        const SRD_BESTIARY = [
+            { id: 'goblin', fa: 'گابلین', en: 'Goblin', cr: '1/4', ac: 15, hp: 7, speed: '30 ft', initMod: 2, size: 1, note: 'Nimble Escape (Disengage/Hide Bonus)', attacks: [{ name: 'شمشیر کوتاه', hit: '+4', dmg: '1d6+2', type: 'Slashing' }, { name: 'کمان کوتاه', hit: '+4', dmg: '1d6+2', type: 'Piercing' }] },
+            { id: 'skeleton', fa: 'اسکلت', en: 'Skeleton', cr: '1/4', ac: 13, hp: 13, speed: '30 ft', initMod: 2, size: 1, note: 'آسیب‌پذیر به Bludgeoning', attacks: [{ name: 'شمشیر کوتاه', hit: '+4', dmg: '1d6+2', type: 'Piercing' }, { name: 'کمان کوتاه', hit: '+4', dmg: '1d6+2', type: 'Piercing' }] },
+            { id: 'zombie', fa: 'زامبی', en: 'Zombie', cr: '1/4', ac: 8, hp: 22, speed: '20 ft', initMod: -2, size: 1, note: 'Undead Fortitude (CON Save)', attacks: [{ name: 'ضربه سنگین', hit: '+3', dmg: '1d6+1', type: 'Bludgeoning' }] },
+            { id: 'bandit', fa: 'راهزن', en: 'Bandit', cr: '1/8', ac: 12, hp: 11, speed: '30 ft', initMod: 1, size: 1, note: 'انسان‌نما • راهزن جاده', attacks: [{ name: 'شمشیر', hit: '+3', dmg: '1d6+1', type: 'Slashing' }, { name: 'کمان صلیبی سبک', hit: '+3', dmg: '1d8+1', type: 'Piercing' }] },
+            { id: 'wolf', fa: 'گرگ', en: 'Wolf', cr: '1/4', ac: 13, hp: 11, speed: '40 ft', initMod: 2, size: 1, note: 'Pack Tactics • DC 11 STR یا افتاده', attacks: [{ name: 'گاز گرفتن', hit: '+4', dmg: '2d4+2', type: 'Piercing' }] },
+            { id: 'orc', fa: 'اورک', en: 'Orc', cr: '1/2', ac: 13, hp: 15, speed: '30 ft', initMod: 1, size: 1, note: 'Aggressive (حرکت Bonus به سمت دشمن)', attacks: [{ name: 'تبر بزرگ', hit: '+5', dmg: '1d12+3', type: 'Slashing' }, { name: 'زوبین', hit: '+5', dmg: '1d6+3', type: 'Piercing' }] },
+            { id: 'bugbear', fa: 'باگ‌بر', en: 'Bugbear', cr: '1', ac: 16, hp: 27, speed: '30 ft', initMod: 2, size: 1, note: 'Surprise Attack (+2d6 دور اول)', attacks: [{ name: 'گرز خاردار', hit: '+4', dmg: '2d8+2', type: 'Piercing' }, { name: 'زوبین', hit: '+4', dmg: '2d6+2', type: 'Piercing' }] },
+            { id: 'dire_wolf', fa: 'گرگ وحشی', en: 'Dire Wolf', cr: '1', ac: 14, hp: 37, speed: '50 ft', initMod: 2, size: 2, note: 'بزرگ (2×2) • Pack Tactics • DC 13 STR', attacks: [{ name: 'گاز سهمگین', hit: '+5', dmg: '2d6+3', type: 'Piercing' }] },
+            { id: 'ogre', fa: 'غول (Ogre)', en: 'Ogre', cr: '2', ac: 11, hp: 59, speed: '40 ft', initMod: -1, size: 2, note: 'بزرگ (2×2) • غول وحشی', attacks: [{ name: 'چماق عظیم', hit: '+6', dmg: '2d8+4', type: 'Bludgeoning' }, { name: 'زوبین', hit: '+6', dmg: '2d6+4', type: 'Piercing' }] },
+            { id: 'owlbear', fa: 'جغدخرس', en: 'Owlbear', cr: '3', ac: 13, hp: 59, speed: '40 ft', initMod: 1, size: 2, note: 'بزرگ (2×2) • Multiattack (منقار + چنگال)', attacks: [{ name: 'منقار', hit: '+7', dmg: '1d10+5', type: 'Piercing' }, { name: 'چنگال', hit: '+7', dmg: '2d8+5', type: 'Slashing' }] },
+            { id: 'kobold', fa: 'کوبولد', en: 'Kobold', cr: '1/8', ac: 12, hp: 5, speed: '30 ft', initMod: 2, size: 1, note: 'Pack Tactics • حساس به نور آفتاب', attacks: [{ name: 'خنجر', hit: '+4', dmg: '1d4+2', type: 'Piercing' }, { name: 'قلاب‌سنگ', hit: '+4', dmg: '1d4+2', type: 'Bludgeoning' }] },
+            { id: 'cultist', fa: 'فرقه‌گرا', en: 'Cultist', cr: '1/8', ac: 12, hp: 9, speed: '30 ft', initMod: 1, size: 1, note: 'Dark Devotion (Adv برابر Charmed/Frightened)', attacks: [{ name: 'شمشیر', hit: '+3', dmg: '1d6+1', type: 'Slashing' }] }
+        ];
+
+        let dmBestiaryOpen = false;
+        let dmBestiaryQuery = '';
+
+        function toggleDmBestiary() {
+            dmBestiaryOpen = !dmBestiaryOpen;
+            if (typeof isDmDashboardOpen === 'function' && isDmDashboardOpen()) renderDmDashboard();
+            const dmP = document.getElementById('dmPanelModal');
+            if (dmP && !dmP.classList.contains('hidden')) renderDmPanel();
+        }
+
+        function setDmBestiarySearch(val) {
+            dmBestiaryQuery = String(val || '').trim();
+            if (typeof isDmDashboardOpen === 'function' && isDmDashboardOpen()) renderDmDashboard();
+            const dmP = document.getElementById('dmPanelModal');
+            if (dmP && !dmP.classList.contains('hidden')) renderDmPanel();
+            setTimeout(() => {
+                const inp = document.getElementById('dmBestiarySearch_dash') || document.getElementById('dmBestiarySearch_panel');
+                if (inp) { inp.focus(); try { inp.setSelectionRange(inp.value.length, inp.value.length); } catch (_) {} }
+            }, 0);
+        }
+
+        function renderDmBestiaryDrawerHtml(scope = 'dash') {
+            const q = dmBestiaryQuery.toLowerCase();
+            const filtered = SRD_BESTIARY.filter(m => !q || m.fa.toLowerCase().includes(q) || m.en.toLowerCase().includes(q) || m.cr.includes(q));
+            return `
+                <div class="bestiary-box">
+                    <button type="button" id="dmBestiaryToggleBtn_${scope}" class="bestiary-toggle" onclick="toggleDmBestiary()" aria-expanded="${dmBestiaryOpen ? 'true' : 'false'}">
+                        <span>📖 کتابخانه هیولاهای ۵e (SRD Bestiary • ${SRD_BESTIARY.length})</span>
+                        <span class="mono" style="font-size:10.5px; color:var(--text-muted);">${dmBestiaryOpen ? '▲ بستن' : '▼ انتخاب سریع'}</span>
+                    </button>
+                    ${dmBestiaryOpen ? `
+                        <div class="bestiary-body">
+                            <input id="dmBestiarySearch_${scope}" type="search" class="field" value="${escapeHtml(dmBestiaryQuery)}" placeholder="🔍 جستجوی هیولا (مثلاً Goblin، گرگ، Owlbear)..." oninput="setDmBestiarySearch(this.value)" style="min-height:32px; padding:4px 8px; font-size:11.5px;">
+                            <div class="bestiary-list">
+                                ${filtered.map(m => `
+                                    <div class="bestiary-card">
+                                        <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap;">
+                                            <div style="min-width:0;">
+                                                <strong style="font-size:12px; color:#fecdd3;">${escapeHtml(m.fa)}</strong>
+                                                <span class="mono" style="font-size:10px; color:var(--text-muted);"> (${escapeHtml(m.en)} • CR ${escapeHtml(m.cr)})</span>
+                                            </div>
+                                            <div style="display:flex; gap:4px; flex-shrink:0;">
+                                                <button type="button" class="btn btn-sm btn-surface" style="min-height:24px; padding:1px 7px; font-size:10px;" onclick="dmSpawnFromBestiary('${escapeHtml(m.id)}', false)">+ لیست</button>
+                                                <button type="button" class="btn btn-sm btn-gold" style="min-height:24px; padding:1px 7px; font-size:10px;" onclick="dmSpawnFromBestiary('${escapeHtml(m.id)}', true)">⚔️ وارد نبرد</button>
+                                            </div>
+                                        </div>
+                                        <div class="mono num-ltr" style="font-size:10.5px; color:var(--text-muted);">AC ${m.ac} • HP ${m.hp} • 🏃 ${m.speed} • Init ${m.initMod >= 0 ? '+' + m.initMod : m.initMod}</div>
+                                        <div style="display:flex; flex-wrap:wrap; gap:4px;">
+                                            ${m.attacks.map(a => `<span class="tag tag-penalty" style="font-size:9.5px;">⚔️ ${escapeHtml(a.name)} (${escapeHtml(a.hit)} / ${escapeHtml(a.dmg)})</span>`).join('')}
+                                        </div>
+                                    </div>
+                                `).join('') || `<div style="font-size:11px; color:var(--text-dim); text-align:center; padding:8px;">هیولایی با این نام پیدا نشد.</div>`}
+                            </div>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+        }
+
+        async function dmSpawnFromBestiary(monsterId, deployNow = true) {
+            const m = SRD_BESTIARY.find(x => x.id === monsterId);
+            if (!m) return;
+            loadDmEnemies();
+            const sameCount = dmEnemies.filter(e => e.bestiaryId === m.id || String(e.name).startsWith(m.fa)).length;
+            const numberedName = sameCount > 0 ? `${m.fa} ${sameCount + 1}` : m.fa;
+            const initRoll = Math.max(1, (1 + Math.floor(Math.random() * 20)) + (Number(m.initMod) || 0));
+            const newEnemy = {
+                id: 'npc_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6),
+                bestiaryId: m.id,
+                name: numberedName,
+                hp_current: m.hp,
+                hp_max: m.hp,
+                ac: m.ac,
+                speed: m.speed,
+                size: m.size || 1,
+                initMod: m.initMod || 0,
+                initiative: initRoll,
+                note: m.note || '',
+                attacks: (m.attacks || []).map(a => ({ ...a }))
+            };
+            dmEnemies.push(newEnemy);
+            saveDmEnemies();
+            if (deployNow) {
+                await dmDeployEnemyToCombat(newEnemy.id);
+            } else {
+                showToast('📖 هیولا اضافه شد', `${numberedName} (HP ${m.hp} • AC ${m.ac} • Init ${initRoll})`, String(initRoll), 'gold');
+            }
+            if (typeof isDmDashboardOpen === 'function' && isDmDashboardOpen()) renderDmDashboard();
+            const dmP = document.getElementById('dmPanelModal');
+            if (dmP && !dmP.classList.contains('hidden')) renderDmPanel();
+        }
+
+        function rollSimpleDiceFormula(formula) {
+            const clean = parseDamageFormula(formula || '1d6');
+            const m = clean.match(/^(\d+)d(\d+)([+-]\d+)?$/i);
+            if (!m) return { total: 1, breakdown: clean, rolls: [1] };
+            const count = Math.min(20, Math.max(1, parseInt(m[1], 10) || 1));
+            const sides = Math.max(2, parseInt(m[2], 10) || 6);
+            const mod = m[3] ? parseInt(m[3], 10) : 0;
+            const rolls = [];
+            let sum = 0;
+            for (let i = 0; i < count; i++) {
+                const r = 1 + Math.floor(Math.random() * sides);
+                rolls.push(r);
+                sum += r;
+            }
+            const total = Math.max(1, sum + mod);
+            const modStr = mod > 0 ? ` + ${mod}` : mod < 0 ? ` - ${Math.abs(mod)}` : '';
+            return { total, breakdown: `[${rolls.join('+')}]${modStr}`, rolls };
+        }
+
+        function dmRollEnemyAttack(enemyId, atkIdx) {
+            loadDmEnemies();
+            const e = dmEnemies.find(x => x.id === enemyId);
+            if (!e || !Array.isArray(e.attacks) || !e.attacks[atkIdx]) return;
+            const atk = e.attacks[atkIdx];
+            const hitBonus = parseInt(String(atk.hit || '0').replace(/\s+/g, ''), 10) || 0;
+            const d20 = 1 + Math.floor(Math.random() * 20);
+            const hitTotal = d20 + hitBonus;
+            const isCrit = d20 === 20;
+            const isFumble = d20 === 1;
+            const dmgFormula = isCrit && typeof doubleDiceForCrit === 'function' ? doubleDiceForCrit(atk.dmg) : atk.dmg;
+            const dmgRes = rollSimpleDiceFormula(dmgFormula);
+            const state = isCrit ? 'nat20' : isFumble ? 'nat1' : '';
+
+            if (typeof loadDmSecretLog === 'function') loadDmSecretLog();
+            if (typeof dmSecretLog !== 'undefined' && Array.isArray(dmSecretLog)) {
+                const nowStr = new Date().toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+                dmSecretLog.unshift({
+                    label: `👹 ${e.name} • ${atk.name}${isCrit ? ' (CRIT!)' : ''}`,
+                    breakdown: `Hit d20(${d20})${hitBonus >= 0 ? '+' + hitBonus : hitBonus}=${hitTotal} | Dmg ${dmgRes.breakdown}=${dmgRes.total} ${atk.type || ''}`,
+                    total: hitTotal,
+                    state,
+                    time: nowStr
+                });
+                dmSecretLog = dmSecretLog.slice(0, 20);
+                if (typeof saveDmSecretLog === 'function') saveDmSecretLog();
+            }
+            if (typeof playClack === 'function') playClack(0.55, isCrit);
+            showToast(
+                `👹 ${e.name}: ${atk.name}${isCrit ? ' ✨ CRIT!' : isFumble ? ' 💀 Nat 1' : ''}`,
+                `اصابت: ${hitTotal} (d20=${d20}) • آسیب: ${dmgRes.total} ${atk.type || ''} (${dmgRes.breakdown})`,
+                String(hitTotal),
+                isCrit ? 'nat20' : isFumble ? 'nat1' : 'gold'
+            );
+            if (typeof isDmDashboardOpen === 'function' && isDmDashboardOpen()) renderDmDashboard();
+        }
+
+        // 3. ACTION ECONOMY BAR (AUTO-RESETS ON TURN)
+        function ensureActionEconomy(char) {
+            if (!char || !char.combat) return { action: false, bonus: false, reaction: false, movement: false };
+            if (!char.combat.actionEconomy || typeof char.combat.actionEconomy !== 'object') {
+                char.combat.actionEconomy = { action: false, bonus: false, reaction: false, movement: false };
+            }
+            return char.combat.actionEconomy;
+        }
+
+        function renderActionEconomyBar(char) {
+            const bar = document.getElementById('actionEconomyBar');
+            if (!bar || !char) return;
+            const ae = ensureActionEconomy(char);
+            ['action', 'bonus', 'reaction', 'movement'].forEach(key => {
+                const btn = bar.querySelector(`[data-ae="${key}"]`);
+                if (!btn) return;
+                const used = !!ae[key];
+                btn.classList.toggle('used', used);
+                btn.setAttribute('aria-pressed', used ? 'true' : 'false');
+            });
+        }
+
+        function toggleActionEconomy(key) {
+            if (typeof blockSpectatorAction === 'function' && blockSpectatorAction()) return;
+            const char = getActiveChar();
+            if (!char) return;
+            const ae = ensureActionEconomy(char);
+            ae[key] = !ae[key];
+            if (typeof playUiOpenSfx === 'function') playUiOpenSfx();
+            safeSave();
+            renderActionEconomyBar(char);
+        }
+
+        function resetActionEconomy(silent = false, targetChar = null) {
+            if (!silent && typeof blockSpectatorAction === 'function' && blockSpectatorAction()) return;
+            const char = targetChar || getActiveChar();
+            if (!char) return;
+            char.combat.actionEconomy = { action: false, bonus: false, reaction: false, movement: false };
+            safeSave();
+            renderActionEconomyBar(char);
+            if (!silent) showToast('↺ اکشن‌های نوبت ریست شد', 'Action • Bonus • Reaction • Movement همگی آماده شدند', '✓', 'gold');
+        }
+
+        // 4. CLASS RESOURCES TRACKER (AUTO-RECOVER ON SHORT / LONG REST)
+        function getDefaultClassResources(char) {
+            const cls = String((char && char.identity && char.identity.class) || '');
+            const lvl = Math.max(1, Number(char && char.identity && char.identity.level) || 1);
+            const prof = typeof getProf === 'function' ? getProf(lvl) : 2;
+            const chaMod = char && char.abilities && char.abilities.cha ? Math.max(1, getMod(char.abilities.cha.base + char.abilities.cha.bonus)) : 2;
+            const res = [];
+            if (cls === 'Fighter') {
+                res.push({ id: 'res_second_wind', name: 'Second Wind (نفس تازه)', max: 1, used: 0, rest: 'short' });
+                if (lvl >= 2) res.push({ id: 'res_action_surge', name: 'Action Surge (موج اکشن)', max: lvl >= 17 ? 2 : 1, used: 0, rest: 'short' });
+            } else if (cls === 'Barbarian') {
+                const rages = lvl >= 17 ? 6 : lvl >= 12 ? 5 : lvl >= 6 ? 4 : lvl >= 3 ? 3 : 2;
+                res.push({ id: 'res_rage', name: 'Rage (خشم بربر)', max: rages, used: 0, rest: 'long' });
+            } else if (cls === 'Monk') {
+                if (lvl >= 2) res.push({ id: 'res_ki', name: 'Ki Points (امتیاز کی)', max: lvl, used: 0, rest: 'short' });
+            } else if (cls === 'Bard') {
+                res.push({ id: 'res_bardic', name: 'Bardic Inspiration (الهام)', max: chaMod, used: 0, rest: lvl >= 5 ? 'short' : 'long' });
+            } else if (cls === 'Sorcerer') {
+                if (lvl >= 2) res.push({ id: 'res_sorcery', name: 'Sorcery Points (جادوگری)', max: lvl, used: 0, rest: 'long' });
+            } else if (cls === 'Cleric') {
+                if (lvl >= 2) res.push({ id: 'res_cd_cleric', name: 'Channel Divinity (نیروی الهی)', max: lvl >= 18 ? 3 : lvl >= 6 ? 2 : 1, used: 0, rest: 'short' });
+            } else if (cls === 'Paladin') {
+                res.push({ id: 'res_lay_hands', name: 'Lay on Hands (درمان دستی)', max: lvl * 5, used: 0, rest: 'long' });
+                if (lvl >= 3) res.push({ id: 'res_cd_paladin', name: 'Channel Divinity (نیروی الهی)', max: 1, used: 0, rest: 'short' });
+            } else if (cls === 'Druid') {
+                if (lvl >= 2) res.push({ id: 'res_wild_shape', name: 'Wild Shape (تغییر شکل)', max: 2, used: 0, rest: 'short' });
+            } else if (cls === 'Wizard') {
+                res.push({ id: 'res_arcane_rec', name: 'Arcane Recovery (بازیابی جادو)', max: 1, used: 0, rest: 'long' });
+            } else if (cls === 'Ranger') {
+                res.push({ id: 'res_favored', name: 'Favored Foe / ویژگی شکارچی', max: prof, used: 0, rest: 'long' });
+            } else if (cls === 'Warlock') {
+                res.push({ id: 'res_patron', name: 'ویژگی پیمان (Patron Feature)', max: 1, used: 0, rest: 'short' });
+            } else if (cls === 'Rogue') {
+                res.push({ id: 'res_rogue_luck', name: 'تخصص / شانس (Rogue Resource)', max: 1, used: 0, rest: 'short' });
+            }
+            return res;
+        }
+
+        function ensureClassResources(char) {
+            if (!char || !char.combat) return [];
+            if (!Array.isArray(char.combat.resources)) {
+                char.combat.resources = getDefaultClassResources(char);
+            }
+            return char.combat.resources;
+        }
+
+        function renderClassResources(char) {
+            const list = document.getElementById('classResourcesList');
+            if (!list || !char) return;
+            const resources = ensureClassResources(char);
+            if (!resources.length) {
+                list.innerHTML = `<div style="font-size:11.5px; color:var(--text-dim); text-align:center; padding:8px;">منبع کلاسی ثبت نشده — روی «⚡ خودکار کلاس» یا «+ منبع جدید» بزن.</div>`;
+                return;
+            }
+            list.innerHTML = resources.map(r => {
+                const maxVal = Math.max(1, Number(r.max) || 1);
+                const usedVal = Math.max(0, Math.min(maxVal, Number(r.used) || 0));
+                const availVal = maxVal - usedVal;
+                const restBadge = r.rest === 'short'
+                    ? `<span class="tag tag-good" style="font-size:9.5px;">⛺ استراحت کوتاه</span>`
+                    : `<span class="tag tag-high" style="font-size:9.5px;">🌙 استراحت طولانی</span>`;
+                let pipsHtml = '';
+                if (maxVal <= 12) {
+                    pipsHtml = '<div class="res-pips">';
+                    for (let i = 0; i < maxVal; i++) {
+                        const isAvail = i < availVal;
+                        pipsHtml += `<button type="button" class="res-pip ${isAvail ? 'avail' : 'used'}" onclick="toggleClassResourcePip('${escapeHtml(r.id)}', ${i})" title="${isAvail ? 'کلیک برای مصرف' : 'کلیک برای بازیابی'}"></button>`;
+                    }
+                    pipsHtml += '</div>';
+                }
+                return `
+                    <div class="res-row" data-res-id="${escapeHtml(r.id)}">
+                        <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap;">
+                            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                                <strong style="font-size:12px; color:var(--gold-bright);">${escapeHtml(r.name)}</strong>
+                                ${restBadge}
+                            </div>
+                            <div style="display:flex; align-items:center; gap:4px;">
+                                <span class="mono num-ltr" style="font-size:11.5px; font-weight:800; color:#fff;">${availVal}/${maxVal}</span>
+                                <button type="button" class="btn btn-sm btn-ruby mono num-ltr" style="min-height:24px; padding:1px 7px;" onclick="adjustClassResource('${escapeHtml(r.id)}', -1)" title="مصرف ۱ واحد">−</button>
+                                <button type="button" class="btn btn-sm btn-emerald mono num-ltr" style="min-height:24px; padding:1px 7px;" onclick="adjustClassResource('${escapeHtml(r.id)}', 1)" title="بازیابی ۱ واحد">+</button>
+                                <button type="button" class="btn-icon-del" style="padding:1px 5px; font-size:10.5px;" onclick="removeClassResource('${escapeHtml(r.id)}')" title="حذف منبع">✕</button>
+                            </div>
+                        </div>
+                        ${pipsHtml}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function toggleClassResourcePip(resId, pipIndex) {
+            if (typeof blockSpectatorAction === 'function' && blockSpectatorAction()) return;
+            const char = getActiveChar();
+            const res = ensureClassResources(char).find(r => r.id === resId);
+            if (!res) return;
+            const avail = Math.max(0, res.max - res.used);
+            if (pipIndex < avail) {
+                res.used = Math.min(res.max, res.used + 1);
+            } else {
+                res.used = Math.max(0, res.used - 1);
+            }
+            safeSave();
+            renderClassResources(char);
+        }
+
+        function adjustClassResource(resId, delta) {
+            if (typeof blockSpectatorAction === 'function' && blockSpectatorAction()) return;
+            const char = getActiveChar();
+            const res = ensureClassResources(char).find(r => r.id === resId);
+            if (!res) return;
+            // delta < 0 consumes (increases used); delta > 0 recovers (decreases used)
+            res.used = Math.max(0, Math.min(res.max, (Number(res.used) || 0) - delta));
+            safeSave();
+            renderClassResources(char);
+        }
+
+        function autoSyncClassResources() {
+            if (typeof blockSpectatorAction === 'function' && blockSpectatorAction()) return;
+            const char = getActiveChar();
+            const defs = getDefaultClassResources(char);
+            const cur = ensureClassResources(char);
+            const byId = new Map(cur.map(r => [r.id, r]));
+            defs.forEach(d => {
+                if (byId.has(d.id)) {
+                    const prev = byId.get(d.id);
+                    prev.max = d.max;
+                    prev.rest = d.rest;
+                    prev.used = Math.min(prev.used, d.max);
+                } else {
+                    cur.push(d);
+                }
+            });
+            char.combat.resources = cur;
+            safeSave();
+            renderClassResources(char);
+            showToast('⚡ منابع کلاسی همگام شد', `منابع استاندارد کلاس ${char.identity.class} (لول ${char.identity.level}) تنظیم شد`, '⚡', 'gold');
+        }
+
+        function toggleAddResourceForm() {
+            const f = document.getElementById('addResourceForm');
+            if (f) f.classList.toggle('hidden');
+        }
+
+        function addCustomResource() {
+            if (typeof blockSpectatorAction === 'function' && blockSpectatorAction()) return;
+            const nameEl = document.getElementById('newResName');
+            const maxEl = document.getElementById('newResMax');
+            const restEl = document.getElementById('newResRest');
+            const name = nameEl ? nameEl.value.trim() : '';
+            if (!name) {
+                showToast('نام منبع خالی است', 'مثلاً Ki Points یا Rage وارد کن', '⚠️', 'nat1');
+                return;
+            }
+            const max = Math.max(1, Math.min(99, parseInt(maxEl && maxEl.value, 10) || 1));
+            const rest = (restEl && restEl.value === 'long') ? 'long' : 'short';
+            const char = getActiveChar();
+            const cur = ensureClassResources(char);
+            cur.push({
+                id: 'res_custom_' + Date.now().toString(36),
+                name,
+                max,
+                used: 0,
+                rest
+            });
+            if (nameEl) nameEl.value = '';
+            if (maxEl) maxEl.value = '2';
+            const f = document.getElementById('addResourceForm');
+            if (f) f.classList.add('hidden');
+            safeSave();
+            renderClassResources(char);
+            showToast('⚡ منبع اضافه شد', `${name} (${max}/${max})`, String(max), 'gold');
+        }
+
+        function removeClassResource(resId) {
+            if (typeof blockSpectatorAction === 'function' && blockSpectatorAction()) return;
+            const char = getActiveChar();
+            char.combat.resources = ensureClassResources(char).filter(r => r.id !== resId);
+            safeSave();
+            renderClassResources(char);
+        }
+
+        function recoverClassResourcesOnRest(char, restKind) {
+            if (!char || !Array.isArray(char.combat && char.combat.resources)) return [];
+            const recovered = [];
+            char.combat.resources.forEach(r => {
+                if ((restKind === 'long' || r.rest === 'short') && (Number(r.used) || 0) > 0) {
+                    r.used = 0;
+                    recovered.push(r.name);
+                }
+            });
+            return recovered;
         }
 
         // Boot atmospheric embers on startup

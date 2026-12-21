@@ -1,82 +1,93 @@
 <div align="center">
 
-# ✦ Arcane VTT
+# 🎲 Arcane VTT
+### میز بازی آنلاین فارسی D&D 5e | Persian-First D&D 5e Virtual Tabletop
 
-**A Zero-Dependency, Single-File, Offline-First Virtual Tabletop (VTT) for D&D 5e**  
-*Built from scratch through **Vibe Coding** (AI-Assisted Development) — Crafted with an Obsidian & Gold aesthetic.*
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-gold?style=for-the-badge&logo=github)](https://soult2244.github.io/arcane-vtt/)
+[![Zero Dependency](https://img.shields.io/badge/Architecture-Single--File%20Zero--Dependency-blueviolet?style=for-the-badge)](#)
+[![Built With](https://img.shields.io/badge/Built%20With-Vibe%20Coding-emerald?style=for-the-badge)](#)
 
-[🇬🇧 English](#-english) • [🇮🇷 فارسی](#-فارسی) • [🚀 Live Demo](https://soult2244.github.io/arcane-vtt/)
+[🇮🇷 نسخه فارسی](#-معرفی-پروژه-فارسی) • [🇬🇧 English Version](#-about-the-project-english)
 
 </div>
-
----
-
-## 🇬🇧 English
-
-### About the Project
-**Arcane VTT** started from a simple need at the gaming table: a fast, mobile-friendly, RTL-ready Virtual Tabletop without heavy frameworks or complex setups. Built entirely using **Vibe Coding** workflows, it packs over **15,000 lines of vanilla HTML, CSS, and JavaScript** into a single self-contained file—combining a custom 3D physics dice engine, real-time multiplayer sync, voice chat, synced ambient music, tactical maps, and full DM moderation tools.
-
-### ✨ Key Features (v1.0)
-* **Smart D&D 5e Character Sheet:** Error-proof 4-step character creation wizard (Point Buy, Standard Array, 4d6), automatic stat/modifier calculations, bilingual Spellbook, inventory management, Short/Long Rest mechanics, and automated Death Saving Throws.
-* **Custom 3D Dice Engine (Zero External Libraries):** Powered by pure Canvas 2D vector & quaternion math, supporting up to 12 simultaneous 3D dice (with overflow handling for high-dice spells like *Fireball*), procedural Web Audio API sound effects, and mobile shake-to-roll.
-* **Online Table & DM Dashboard:** Real-time synchronization via **Supabase Realtime**, built-in voice chat (**LiveKit**), Fullscreen & Classic DM Dashboards, Initiative tracker, 2D Tactical Map with Fog of War, group/individual XP & Milestone controls, and server-secured private Whispers.
-* **Synced Ambient Music & Atmosphere:** Built-in royalty-free soundscapes (*Combat*, *Tavern*, *Dungeon*, *Adventure*) controlled by the DM and synced across all players via Realtime Broadcast, featuring smooth **2-second crossfades**, browser autoplay handling, and an **independent player volume slider** (separate from voice chat).
-* **Table Moderation & Room Lifecycle:**
-  * **Smart Bilingual Profanity Filter:** Normalizes Persian/Arabic characters and English leetspeak to block inappropriate messages before they hit the database, sending silent DM-only alerts.
-  * **DM Kick & Unban:** Instantly disconnects a player from LiveKit voice chat, removes them from the room, and prevents immediate re-entry (with an unban option).
-  * **DM Voice Controls:** Individual player **Mute/Unmute** and **Mute All** for storytelling moments, with privacy-preserving unmute (unlocks the mic without auto-enabling it).
-  * **End Session & Auto-Cleanup:** DMs can cleanly close a room at the end of a session (disconnecting voice/music and returning players to the lobby), backed by an automated **Supabase `pg_cron`** midnight job that purges abandoned/inactive rooms.
-* **Responsive Mobile & Desktop UX:** Native RTL layout, fixed mobile bottom navigation bar, desktop keyboard shortcuts, and an in-app 5e quick-reference cheat sheet.
-
-### 🛠 Architecture & Engineering Highlights
-* **Single-File Architecture:** Zero build tools, zero npm dependencies—runs directly on GitHub Pages.
-* **Backend & Security:** Powered by Supabase (PostgreSQL, Realtime Broadcast, Edge Functions, `pg_cron`) with strict **Row Level Security (RLS)** and `SECURITY DEFINER` RPC functions.
-* **Traffic Optimization:** Adaptive polling and incremental tactical map syncing, reducing database egress by **over 98%**.
-
-### 🚀 Roadmap
-* **v2.0 — Platform & World Builder:**
-  * [ ] Separate Player & DM accounts and dashboards
-  * [ ] Campaign & One-Shot discovery and session booking system
-  * [ ] **Scenario & World Builder:** Create custom Homebrew worlds with custom races, classes, spells, and leveling systems beyond D&D 5e
-  * [ ] Full multi-language support (English / Persian toggle)
-* **v3.0 — Arcane Map Maker:**
-  * [ ] Interactive drag-to-draw map studio (forests, rivers, roads, mountains)
-  * [ ] One-click dynamic terrain transformations (e.g., turning a mountain into an active volcano mid-session) and live weather/lighting effects
 
 ---
 
 <div dir="rtl">
 
-## 🇮🇷 فارسی
+## 🇮🇷 معرفی پروژه (فارسی)
 
-### درباره پروژه
-**Arcane VTT** از یک نیاز واقعی سر میز بازی‌های نقش‌آفرینی متولد شد: یک میز بازی مجازی (Virtual Tabletop) سریع، فارسی، راست‌به‌چپ و کاملاً بهینه برای موبایل و دسکتاپ بدون نیاز به نصب و تنظیمات پیچیده. این پروژه به‌طور کامل با رویکرد **وایب کدینگ (Vibe Coding)** و کمک ایجنت‌های هوش مصنوعی ساخته شده و بیش از **۱۵٬۰۰۰ خط کد** را در یک فایل تک‌صفحه‌ای (Single-File) با تم *Obsidian & Gold* یکپارچه کرده است.
+**Arcane VTT** یک میز بازی مجازی (Virtual Tabletop) رایگان، فارسی (RTL) و بهینه برای موبایل و دسکتاپ است که بدون نیاز به نصب یا ثبت‌نام، مستقیم در مرورگر اجرا می‌شود.
 
-### ✨ امکانات نسخه ۱.۰
-* **شیت کاراکتر هوشمند D&D 5e:** ویزارد ۴ مرحله‌ای ضدخطا (Point Buy، Standard Array و 4d6)، محاسبات خودکار Modifierها، کتاب جادو (Spellbook) دوزبانه، مدیریت کوله‌پشتی، استراحت کوتاه/طولانی و ردیاب خودکار Death Saving Throws.
-* **موتور تاس‌ریزی سه‌بعدی (بدون کتابخانه خارجی):** پیاده‌سازی‌شده با ریاضیات برداری و Quaternion روی Canvas 2D، پشتیبانی تا ۱۲ تاس هم‌زمان (همراه با محاسبه سرریز برای جادوهای پرتاس مثل Fireball)، افکت‌های صوتی رویه‌ای (Web Audio API) و پرتاب تاس با تکان دادن موبایل.
-* **میز آنلاین و داشبورد DM:** همگام‌سازی زنده با **Supabase Realtime**، چت صوتی داخلی (**LiveKit**)، داشبورد تمام‌صفحه و کلاسیک DM، مدیریت Initiative، نقشه تاکتیکی دوبعدی با Fog of War، سیستم مدیریت XP گروهی/فردی و Milestone، و پیام‌های مخفی (Whispers) امن‌شده در سمت سرور.
-* **موسیقی اتمسفریک هماهنگ (Synced Ambient Music):** پخش ترک‌های اختصاصی و بدون کپی‌رایت برای حال‌وهوای مختلف بازی (*مبارزه حماسی، میخانه، دانجن ترسناک و ماجراجویی*) با کنترل یک‌کلیک توسط DM، تغییر نرم **Crossfade دو ثانیه‌ای** و اسلایدر ولوم مستقل برای هر بازیکن (جدا از صدای ویس‌چت).
-* **ابزارهای مدیریت، امنیت و چرخه عمر اتاق:**
-  * **فیلتر هوشمند کلمات نامناسب (فارسی و انگلیسی):** نرمال‌سازی حروف عربی/فارسی و جایگزینی‌های عددی انگلیسی، مسدودسازی پیام قبل از ثبت در دیتابیس و ارسال هشدار مخفی فقط برای DM.
-  * **اخراج بازیکن (Kick):** قطع فوری ویس‌چت LiveKit، خروج بازیکن از میز و جلوگیری از ورود مجدد (همراه با لیست اخراجی‌ها و دکمه رفع اخراج).
-  * **کنترل ویس‌چت توسط DM:** بی‌صدا کردن تکی (Mute) و **سکوت جمعی (Mute All)** هنگام روایت داستان، همراه با حفظ حریم خصوصی (در حالت رفع بی‌صدا، میکروفون خودکار روشن نمی‌شود و فقط قفلش باز می‌شود).
-  * **پایان جلسه و پاک‌سازی خودکار:** امکان بستن کامل اتاق توسط DM در پایان بازی (قطع ویس‌چت و موزیک و بازگشت بازیکن‌ها به لابی) به همراه جاب خودکار نیمه‌شب (**Supabase `pg_cron`**) برای پاک‌سازی اتاق‌های غیرفعال و رهاشده.
-* **تجربه کاربری موبایل و دسکتاپ:** طراحی استاندارد RTL، نوار تب ثابت پایین صفحه در موبایل، کلیدهای میانبر دسکتاپ و برگه تقلب قوانین ۵e.
+🔗 **نسخه زنده (Live Demo):** [soult2244.github.io/arcane-vtt](https://soult2244.github.io/arcane-vtt/)
 
-### 🛠 معماری و نکات فنی
-* **معماری تک‌فایل (Single-File):** بدون نیاز به فریم‌ورک یا Build Tool؛ آماده اجرا روی GitHub Pages.
-* **بک‌اند و امنیت:** استفاده از Supabase (Postgres + Realtime Broadcast + Edge Functions + `pg_cron`) با سیاست‌های سخت‌گیرانه **RLS** و توابع `SECURITY DEFINER` RPC.
-* **بهینه‌سازی ترافیک:** Polling تطبیقی و حذف دانلود تکراری نقشه تاکتیکی با بیش از **۹۸٪ کاهش مصرف ترافیک (Egress)**.
+### ✨ داستان ساخت
+کل این پلتفرم با رویکرد **Vibe Coding** و بدون استفاده از هیچ فریم‌ورک یا کتابخانه خارجی (**Zero-Dependency**) در قالب یک فایل تک‌صفحه‌ای خالص HTML / CSS / JavaScript ساخته شده است تا بیشترین سرعت، سادگی و روانی را روی گوشی و دسکتاپ ارائه دهد.
 
-### 🚀 نقشه راه (Roadmap)
-* **نسخه ۲.۰ — پلتفرم جامع و سناریوسازی:**
-  * [ ] ثبت‌نام و داشبورد اختصاصی برای **بازیکنان** و **DMها**
-  * [ ] بخش معرفی و **رزرو کمپین‌ها و وان‌شات‌ها**
-  * [ ] **استودیوی سناریوسازی (World Builder):** ساخت دنیای اختصاصی با نژادها، کلاس‌ها، جادوها و سیستم لول‌بندی دلخواه خارج از محدودیت‌های ۵e
-  * [ ] پشتیبانی کامل از حالت دوزبانه (فارسی / انگلیسی)
-* **نسخه ۳.۰ — استودیوی مپ‌سازی تعاملی (Arcane Map Maker):**
-  * [ ] کشیدن سریع جنگل، رودخانه، جاده و کوه با موس یا لمس انگشت
-  * [ ] تغییرات پویا با یک کلیک (مثل تبدیل کوه به آتشفشان فعال وسط بازی) و افکت‌های آب‌وهوا و نورپردازی
+### 🚀 قابلیت‌های کلیدی
+
+#### ⚔️ تجربه بازیکن (Player Experience)
+* **شیت کاراکتر هوشمند 5e:** ساخت کاراکتر ۴ مرحله‌ای ضدخطا، مدیریت HP/AC، مهارت‌ها، کوله‌پشتی و یادداشت‌ها.
+* **نوار اکشن شناور دسکتاپ:** طراحی‌شده با الهام از *Baldur's Gate 3* برای دسترسی سریع به حملات و جادوها، همراه با فرمان سریع (`Ctrl + K`) برای جستجوی حملات، جادوها، مهارت‌ها و معجون‌ها.
+* **موتور تاس‌ریزی سه‌بعدی اختصاصی:** پیاده‌سازی‌شده روی Canvas 2D با فیزیک زنده، افکت‌های سینمایی برای `Nat 20` و `Nat 1`، پرتاب ۱-کلیکی آسیب و کریتیکال (`×2`) مستقیم از نتیجه تاس و ثبت خودکار حتی در صورت بستن زودهنگام سینی.
+* **مدیریت حرفه‌ای مبارزه و جادو:** نوار **Action Economy** (اکشن، فرعی، واکنش، حرکت با ریست خودکار در شروع نوبت)، ردیاب منابع کلاسی (Ki، Rage، Action Surge، Sorcery Points و...) با بازیابی خودکار در استراحت کوتاه/طولانی، و پشتیبانی از **Upcasting** جادوها.
+
+#### 🐉 داشبورد تمام‌صفحه دانجن‌مستر (DM Dashboard)
+* **کنترل زنده نبرد از هدر:** نمایش راند و نوبت فعلی با دکمه ۱-کلیکی پیش‌روی نوبت بدون نیاز به جابه‌جایی بین پنجره‌ها.
+* **کتابخانه هیولاهای آماده ۵e (SRD Bestiary):** دسترسی سریع به هیولاهای پرکاربرد ۵e با Stat Block کوتاه، حملات کلیک‌پذیر (در تاس مخفی DM) و اعزام ۱-کلیکی به لیست Initiative و نقشه تاکتیکی.
+* **همگام‌سازی سه‌طرفه HP:** تغییر جان دشمنان یا بازیکنان از هر یک از بخش‌های داشبورد DM، لیست Initiative یا نقشه تاکتیکی، هر سه بخش را هم‌زمان آپدیت می‌کند.
+* **مدیریت کامل میز:** تغییر دقیق HP، اعمال وضعیت‌های فارسی (Conditions)، ارسال Loot، اهدای XP، اعلام استراحت کوتاه/طولانی و کنترل ویس‌چت (Mute / Kick).
+
+#### 🗺️ نقشه تاکتیکی و اتمسفر زنده
+* **ابزارهای تاکتیکی نقشه:** Fog of War، شابلون‌های آماده **AoE** (دایره 20ft، مخروط 15ft، خط 30ft)، هاله طلایی روی توکنِ نوبت فعلی و قابلیت **Ping** زنده برای همه اعضای اتاق.
+* **ویس‌چت و موسیقی هماهنگ:** چت صوتی داخلی (LiveKit) و پخش موسیقی اتمسفریک (مبارزه، میخانه، دانجن) با تغییر نرم (Crossfade) و کنترل ولوم مستقل برای هر بازیکن.
+
+### 💡 بازخورد و گزارش باگ
+پیشنهادها، ایده‌ها و گزارش باگ‌ها را می‌توانید مستقیماً از طریق دکمه **«🐛 گزارش باگ / پیشنهاد»** داخل خود برنامه یا در بخش Issues همین ریپازیتوری ثبت کنید.
 
 </div>
+
+---
+
+## 🇬🇧 About the Project (English)
+
+**Arcane VTT** is a free, browser-based, mobile-first **D&D 5e Virtual Tabletop (VTT)** designed with full Persian (RTL) support—requiring zero installation or account registration.
+
+🔗 **Live Demo:** [soult2244.github.io/arcane-vtt](https://soult2244.github.io/arcane-vtt/)
+
+### ✨ Built with Vibe Coding
+The entire platform was built iteratively through **Vibe Coding** as a **single-file, zero-dependency** vanilla HTML5 / CSS3 / JavaScript application (~15,000+ lines) for instant loading and smooth performance on both mobile and desktop browsers.
+
+### 🚀 Key Features
+
+#### ⚔️ Player Experience
+* **Smart 5e Character Sheet:** Error-proof 4-step character creator, HP/AC tracking, skills, inventory, and session notes.
+* **BG3-Inspired Floating Hotbar & Command Palette:** Quick-access desktop action bar and a `Ctrl + K` command palette to search and trigger attacks, spells, skills, and consumables.
+* **Custom 3D Dice Engine:** Physics-driven 3D dice rendered on Canvas 2D with cinematic `Nat 20` / `Nat 1` effects, 1-click follow-up **Damage & Critical (`×2`)** rolls directly from the hit result, and auto-finalization if the tray is closed early.
+* **Combat & Magic Tracking:** **Action Economy** tracker (Action, Bonus, Reaction, Movement—auto-resetting on turn start), **Class Resources** tracker (Ki, Rage, Action Surge, Sorcery Points, etc.) with automatic Short/Long Rest recovery, and **Spell Upcasting** slot selection.
+
+#### 🐉 Fullscreen Dungeon Master Dashboard
+* **Live Turn Control:** Compact round & active turn strip directly in the DM topbar with 1-click turn advancement.
+* **Built-in 5e SRD Bestiary:** Searchable library of common 5e monsters with compact stat blocks, clickable attacks (rolled privately for the DM), and 1-click deployment to both Initiative and the Tactical Map.
+* **3-Way Live HP Sync:** Updating HP in the DM Dashboard, Initiative Tracker, or Tactical Map instantly synchronizes across all three views.
+* **Full Table Management:** Exact HP adjustments, localized 5e Conditions, Loot distribution, party XP & Rest offers, and Voice Chat moderation (Mute / Kick).
+
+#### 🗺️ Tactical Map & Live Atmosphere
+* **Tactical Tools:** Fog of War, built-in **AoE Templates** (20ft sphere, 15ft cone, 30ft line), golden active-turn token aura, and real-time **Map Pings** via Realtime Broadcast.
+* **Synced Voice & Audio:** Built-in LiveKit WebRTC voice chat and DM-controlled atmospheric music (Combat, Tavern, Dungeon) with smooth crossfading and per-player volume control.
+
+---
+
+## 🛠️ Tech Stack & Architecture
+
+* **Frontend:** Single-File Vanilla HTML5 / CSS3 / JavaScript (Zero-Dependency)
+* **Realtime & Database:** Supabase Realtime & PostgreSQL (Row-Level Security, isolated Realtime columns to prevent race conditions)
+* **Automated Maintenance:** Scheduled inactive room cleanup via `pg_cron`
+* **Voice Communication:** LiveKit WebRTC
+* **Hosting:** GitHub Pages
+
+---
+
+## 🤝 Feedback & Contributions
+
+Have an idea for v2.0 or found a bug? Submit it directly using the in-app **Bug Report / Suggestion** button or open an issue in this repository.
